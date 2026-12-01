@@ -1,5 +1,6 @@
 'use client';
 import { z } from 'zod';
+import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { MdOutlineKeyboardArrowDown } from 'react-icons/md';
@@ -8,6 +9,7 @@ import { Box, Button, MenuItem, Typography } from '@mui/material';
 import { MyRangeSlider } from '../Slider/RangeSlider';
 // hhok
 import FormProvider, { RHFSelect } from '../hook-form';
+import StateCityTreeCombo from './StateCityTreeCombo';
 
 const propertiesSchema = z.object({
   city: z.string().optional(),
@@ -44,6 +46,7 @@ function MresalatUsersSettings({ handleOpen }: { handleOpen: () => void }) {
     reset,
     formState: { isSubmitting },
   } = methods;
+  const [cityIds, setCityIds] = useState<string[]>([]);
 
   async function onSubmit(values: propertiesFormSchemaType) {
     console.log(values);
@@ -73,39 +76,9 @@ function MresalatUsersSettings({ handleOpen }: { handleOpen: () => void }) {
         <Box display='flex' gap={1} width='100%'>
           <Box display='flex' flexDirection='column' gap='8px' width='75%'>
             <Typography variant='subtitle2' fontWeight='700'>
-              شهر/استان:
+              استان و شهر:
             </Typography>
-            <Box
-              sx={{
-                display: 'flex',
-                flexDirection: 'column',
-                height: '100%',
-                direction: 'ltr',
-                width: '100%',
-                paddingX: 0.5,
-                '& .MuiFormControl-root, & .MuiInputBase-root': {
-                  borderRadius: '10px',
-                },
-              }}>
-              <RHFSelect
-                disabled
-                fullWidth
-                name='city'
-                sx={{
-                  '& .MuiInputBase-root': {
-                    bgcolor: '#fff',
-                  },
-                }}>
-                {[
-                  { value: 'male', label: 'مرد' },
-                  { value: 'female', label: 'زن' },
-                ].map((item) => (
-                  <MenuItem key={item.value} value={item.value}>
-                    {item.label}
-                  </MenuItem>
-                ))}
-              </RHFSelect>
-            </Box>
+            <StateCityTreeCombo value={cityIds} onChange={setCityIds} />
           </Box>
           <Box display='flex' flexDirection='column' gap='8px' width='25%'>
             <Box display='flex' flexDirection='column' gap='8px' width='100%'>
@@ -339,6 +312,7 @@ function MresalatUsersSettings({ handleOpen }: { handleOpen: () => void }) {
           onClick={() => {
             handleOpen();
             reset();
+            setCityIds([]);
           }}>
           انصراف
         </Button>

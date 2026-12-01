@@ -92,7 +92,7 @@ export default function PublishSettingsTabValue({ handleOpen, formId, formData }
           <Tab disableRipple label="عمومی" value="general" />
           <Tab disableRipple label="انفرادی" value="individual" />
           <Tab disableRipple label="گروهی" value="group" />
-          <Tab disableRipple label="اعضای ام‌رسالت" value="mresalat" disabled />
+          <Tab disableRipple label="اعضای ام‌رسالت" value="mresalat" />
         </Tabs>
 
       </Box>

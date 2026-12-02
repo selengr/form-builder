@@ -9,8 +9,9 @@ import usePreview from '@/hooks/usePreview';
 // templates
 import PreviewQuestion from '@/templates/preview/PreviewQuestion';
 import PreviewProgress from '@/templates/preview/PreviewProgress';
-import { ParticipateLoadingSkeleton } from '@/app/(participate)/form/[slug]/components/participateSkeleton';
+// componnets 
 import BuilderLoadErrorState from '@/components/builder/BuilderLoadErrorState';
+import { ParticipateLoadingSkeleton } from '@/app/(participate)/form/[slug]/components/participateSkeleton';
 
 function getBuilderBackHref(paramId: string | string[], from: string | null, admin: boolean) {
   if (from === 'data-collection') return '/data-collection';

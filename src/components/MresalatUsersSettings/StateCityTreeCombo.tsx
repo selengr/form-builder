@@ -224,40 +224,50 @@ export default function StateCityTreeCombo({
 
               return (
                 <Box key={state.value}>
-                  <Box sx={{ display: 'flex', alignItems: 'center', minHeight: 40, gap: 0.5 }}>
-                    <Typography
-                      component="button"
-                      type="button"
-                      onClick={() => void toggleExpanded(state.value)}
-                      sx={{
-                        flex: 1,
-                        border: 0,
-                        bgcolor: 'transparent',
-                        textAlign: 'right',
-                        cursor: 'pointer',
-                        font: 'inherit',
-                        color: '#393939',
-                        minWidth: 0,
-                      }}>
-                      {state.caption}
-                    </Typography>
-                    <IconButton size="small" aria-label="شهرها" onClick={() => void toggleExpanded(state.value)} sx={{ flexShrink: 0 }}>
-                      {loading ? (
-                        <CircularProgress size={16} />
-                      ) : (
-                        <MdOutlineKeyboardArrowDown
-                          size={20}
-                          style={{ transform: isOpen ? 'rotate(180deg)' : undefined, transition: 'transform 160ms' }}
-                        />
-                      )}
-                    </IconButton>
+                  <Box
+                    sx={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      width: '100%',
+                      minHeight: 40,
+                      gap: 1,
+                    }}>
+                    <Box sx={{ display: 'flex', alignItems: 'center', minWidth: 0, flexShrink: 1 }}>
+                      <Typography
+                        component="button"
+                        type="button"
+                        onClick={() => void toggleExpanded(state.value)}
+                        sx={{
+                          border: 0,
+                          bgcolor: 'transparent',
+                          textAlign: 'right',
+                          cursor: 'pointer',
+                          font: 'inherit',
+                          color: '#393939',
+                          minWidth: 0,
+                          p: 0,
+                        }}>
+                        {state.caption}
+                      </Typography>
+                      <IconButton size="small" aria-label="شهرها" onClick={() => void toggleExpanded(state.value)} sx={{ flexShrink: 0 }}>
+                        {loading ? (
+                          <CircularProgress size={16} />
+                        ) : (
+                          <MdOutlineKeyboardArrowDown
+                            size={20}
+                            style={{ transform: isOpen ? 'rotate(180deg)' : undefined, transition: 'transform 160ms' }}
+                          />
+                        )}
+                      </IconButton>
+                    </Box>
                     <Checkbox
                       size="small"
                       checked={allSelected}
                       indeterminate={!allSelected && selectedCount > 0}
                       onChange={() => void toggleState(state)}
                       inputProps={{ 'aria-label': state.caption }}
-                      sx={{ flexShrink: 0, p: 0.5 }}
+                      sx={{ flexShrink: 0, p: 0.5, ml: 'auto' }}
                     />
                   </Box>
 
@@ -267,14 +277,23 @@ export default function StateCityTreeCombo({
                         <Typography sx={{ color: '#637381', fontSize: 12, py: 0.5 }}>شهری برای این استان نیست</Typography>
                       )}
                       {visibleCities.map((city) => (
-                        <Box key={city.value} sx={{ display: 'flex', alignItems: 'center', minHeight: 36, gap: 0.5 }}>
-                          <Typography sx={{ flex: 1, fontSize: 14, color: '#393939', textAlign: 'right' }}>{city.caption}</Typography>
+                        <Box
+                          key={city.value}
+                          sx={{
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'space-between',
+                            width: '100%',
+                            minHeight: 36,
+                            gap: 1,
+                          }}>
+                          <Typography sx={{ fontSize: 14, color: '#393939', textAlign: 'right', minWidth: 0 }}>{city.caption}</Typography>
                           <Checkbox
                             size="small"
                             checked={selected.has(city.value)}
                             onChange={() => toggleCity(city.value)}
                             inputProps={{ 'aria-label': city.caption }}
-                            sx={{ flexShrink: 0, p: 0.5 }}
+                            sx={{ flexShrink: 0, p: 0.5, ml: 'auto' }}
                           />
                         </Box>
                       ))}

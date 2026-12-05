@@ -10,6 +10,7 @@ import { MyRangeSlider } from '../Slider/RangeSlider';
 // hhok
 import FormProvider, { RHFSelect } from '../hook-form';
 import StateCityTreeCombo from './StateCityTreeCombo';
+import MresalatBirthDateRangeField from './MresalatBirthDateRangeField';
 import { useMresalatProfileCombos } from './useMresalatProfileCombos';
 
 const selectFieldSx = {
@@ -24,14 +25,32 @@ const MRESALAT_GENDER_OPTIONS = [
   { value: 'FEMALE', label: 'زن' },
 ] as const;
 
-const propertiesSchema = z.object({
-  city: z.string().optional(),
-  education: z.string().optional(),
-  age: z.string().optional(),
-  gender: z.string().optional(),
-  job: z.string().optional(),
-  show: z.boolean().default(false).optional(),
-});
+const propertiesSchema = z
+  .object({
+    city: z.string().optional(),
+    education: z.string().optional(),
+    startDate: z.string().optional(),
+    endDate: z.string().optional(),
+    gender: z.string().optional(),
+    job: z.string().optional(),
+    show: z.boolean().default(false).optional(),
+  })
+  .superRefine((data, ctx) => {
+    if (data.endDate && !data.startDate) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: 'ابتدا تاریخ «از» را انتخاب کنید',
+        path: ['endDate'],
+      });
+    }
+    if (data.startDate && data.endDate && data.endDate < data.startDate) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: 'تاریخ «تا» نمی‌تواند قبل از «از» باشد',
+        path: ['endDate'],
+      });
+    }
+  });
 
 type propertiesFormSchemaType = z.infer<typeof propertiesSchema>;
 
@@ -47,7 +66,8 @@ function MresalatUsersSettings({ handleOpen }: { handleOpen: () => void }) {
     defaultValues: {
       city: '',
       education: '',
-      age: '',
+      startDate: '',
+      endDate: '',
       gender: '',
       job: '',
       show: false,
@@ -127,44 +147,9 @@ function MresalatUsersSettings({ handleOpen }: { handleOpen: () => void }) {
             </Box>
           </Box>
         </Box>
+        <MresalatBirthDateRangeField />
         <Box display='flex' gap={1} width='100%'>
-          <Box display='flex' flexDirection='column' gap='8px' width='100%'>
-            <Typography variant='subtitle2' fontWeight='700'>
-              بازه سنی:
-            </Typography>
-            <Box
-              sx={{
-                display: 'flex',
-                flexDirection: 'column',
-                height: '100%',
-                direction: 'ltr',
-                width: '100%',
-                paddingX: 0.5,
-                '& .MuiFormControl-root, & .MuiInputBase-root': {
-                  borderRadius: '10px',
-                },
-              }}>
-              <RHFSelect
-                disabled
-                fullWidth
-                name='age'
-                sx={{
-                  '& .MuiInputBase-root': {
-                    bgcolor: '#fff',
-                  },
-                }}>
-                {[
-                  { value: 'male', label: 'مرد' },
-                  { value: 'female', label: 'زن' },
-                ].map((item) => (
-                  <MenuItem key={item.value} value={item.value}>
-                    {item.label}
-                  </MenuItem>
-                ))}
-              </RHFSelect>
-            </Box>
-          </Box>
-          <Box display='flex' flexDirection='column' gap='8px' width='100%'>
+          <Box display='flex' flexDirection='column' gap='8px' width='100%' flex={1}>
             <Typography variant='subtitle2' fontWeight='700'>
               جنسیت:
             </Typography>
@@ -190,7 +175,7 @@ function MresalatUsersSettings({ handleOpen }: { handleOpen: () => void }) {
               </RHFSelect>
             </Box>
           </Box>
-          <Box display='flex' flexDirection='column' gap='8px' width='100%'>
+          <Box display='flex' flexDirection='column' gap='8px' width='100%' flex={1}>
             <Typography variant='subtitle2' fontWeight='700'>
               شغل:
             </Typography>

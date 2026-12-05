@@ -1,22 +1,23 @@
 'use client';
 
 /**
- * ─── Jira / داخلی (موقت تا ثبت در ابزار شرکت) ───
- * تاریخ شروع: 1404/09/01 (2025-11-22)
- * نام تسک: توسعه تب «اعضای ام‌رسالت» در تنظیمات انتشار فرم (بیلدر)
- * Task (EN): Mresalat member allocation tab in form publish settings
+ * 05/12
+ * Add Mresalat member allocation tab in form publish settings (builder)
+ * Status: in progress — testing and completing the modules
+ * estimated: 2 weeks – Day 5
  *
- * وضعیت: در حال انجام — تست و تکمیل ماژول‌ها
- * برآورد: ۲ هفته (۱۴ روز کاری) — روز ۵
+ * Task:
+ * Add Mresalat member allocation tab in form publish settings (builder)
  *
  * Subtasks:
- * [x] ST-1  فعال‌سازی تب + کمبوی درختی استان/شهر (API geo، انتخاب کل استان یا شهرهای تکی)
- * [x] ST-2  کمبوهای تحصیلات و شغل از API (caption از بک‌اند)
- * [ ] ST-3  جنسیت و بازه سنی (+ نگاشت سنی به startDate/endDate برای API)
- * [ ] ST-4  POST mresalat-method-count و نمایش تعداد فیلترشده / ظرفیت باقی‌مانده
- * [ ] ST-5  اسلایدر انتخاب تعداد + سوییچ «نمایش نتیجه به پاسخ‌دهنده»
- * [ ] ST-6  تأیید و کسر ظرفیت / افزودن به سبد (add-cart) + پیام خطای ظرفیت — تست یکپارچه
- * ─────────────────────────────────────────────
+ * - [x] Enable tab; state/city tree combo (geo APIs; select whole state or individual cities)
+ * - [x] Education and job combos from API (display backend caption as-is)
+ * - [ ] Gender and age range filters (map age range to startDate/endDate for API)
+ * - [ ] Integrate mresalat-method-count; show filtered count and remaining capacity
+ * - [ ] Selection slider + “show result to responder” toggle
+ * - [ ] Confirm capacity / add-to-cart flow + over-capacity error — end-to-end test
+ *
+ * (Temporary tracker — remove after Jira/Filen registration.)
  */
 
 import { useEffect } from 'react';

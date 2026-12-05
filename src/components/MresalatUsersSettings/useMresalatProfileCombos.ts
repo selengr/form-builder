@@ -11,7 +11,7 @@ async function fetchEducationCombo(): Promise<ComboOption[]> {
   if (!result.success) {
     throw new Error(result.message || 'تحصیلات دریافت نشد');
   }
-  return readCustomComboList(result.data, 'education');
+  return readCustomComboList(result.data);
 }
 
 async function fetchJobCombo(): Promise<ComboOption[]> {
@@ -19,7 +19,7 @@ async function fetchJobCombo(): Promise<ComboOption[]> {
   if (!result.success) {
     throw new Error(result.message || 'شغل‌ها دریافت نشد');
   }
-  return readCustomComboList(result.data, 'job');
+  return readCustomComboList(result.data);
 }
 
 export function useMresalatProfileCombos() {

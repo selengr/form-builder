@@ -1,11 +1,9 @@
-import { formatMresalatProfileCaption } from '@/lib/mresalatProfileLabels';
-
 export type ComboOption = {
   value: string;
   label: string;
 };
 
-export function readCustomComboList(raw: unknown, labelKind?: 'education' | 'job'): ComboOption[] {
+export function readCustomComboList(raw: unknown): ComboOption[] {
   const source =
     raw && typeof raw === 'object' && 'dataList' in raw
       ? (raw as { dataList?: unknown }).dataList
@@ -20,9 +18,6 @@ export function readCustomComboList(raw: unknown, labelKind?: 'education' | 'job
     const caption = typeof row.caption === 'string' ? row.caption.trim() : '';
     if (!value || !caption || caption === 'null') return [];
 
-    const label =
-      labelKind != null ? formatMresalatProfileCaption(caption, value, labelKind) : caption;
-
-    return [{ value, label }];
+    return [{ value, label: caption }];
   });
 }

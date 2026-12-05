@@ -4,22 +4,45 @@ import { useEffect } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { toast } from 'sonner';
 import { getMresalatEducationComboAction, getMresalatJobComboAction } from '@actions/publish/mresalatProfileCombo';
-import { readCustomComboList, type ComboOption } from '@/lib/customComboList';
 
-async function fetchEducationCombo(): Promise<ComboOption[]> {
+export type ProfileComboOption = {
+  value: string;
+  label: string;
+};
+
+function readProfileComboList(raw: unknown): ProfileComboOption[] {
+  const source =
+    raw && typeof raw === 'object' && 'dataList' in raw
+      ? (raw as { dataList?: unknown }).dataList
+      : raw;
+
+  if (!Array.isArray(source)) return [];
+
+  return source.flatMap((item) => {
+    if (!item || typeof item !== 'object') return [];
+    const row = item as Record<string, unknown>;
+    const value = row.value == null ? '' : String(row.value);
+    const caption = typeof row.caption === 'string' ? row.caption.trim() : '';
+    if (!value || !caption || caption === 'null') return [];
+
+    return [{ value, label: caption }];
+  });
+}
+
+async function fetchEducationCombo(): Promise<ProfileComboOption[]> {
   const result = await getMresalatEducationComboAction();
   if (!result.success) {
     throw new Error(result.message || 'تحصیلات دریافت نشد');
   }
-  return readCustomComboList(result.data);
+  return readProfileComboList(result.data);
 }
 
-async function fetchJobCombo(): Promise<ComboOption[]> {
+async function fetchJobCombo(): Promise<ProfileComboOption[]> {
   const result = await getMresalatJobComboAction();
   if (!result.success) {
     throw new Error(result.message || 'شغل‌ها دریافت نشد');
   }
-  return readCustomComboList(result.data);
+  return readProfileComboList(result.data);
 }
 
 export function useMresalatProfileCombos() {

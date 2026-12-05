@@ -1,0 +1,58 @@
+'use client';
+
+import { useEffect } from 'react';
+import { useQuery } from '@tanstack/react-query';
+import { toast } from 'sonner';
+import { getMresalatEducationComboAction, getMresalatJobComboAction } from '@actions/publish/mresalatProfileCombo';
+import { readCustomComboList, type ComboOption } from '@/lib/customComboList';
+
+async function fetchEducationCombo(): Promise<ComboOption[]> {
+  const result = await getMresalatEducationComboAction();
+  if (!result.success) {
+    throw new Error(result.message || 'تحصیلات دریافت نشد');
+  }
+  return readCustomComboList(result.data, 'education');
+}
+
+async function fetchJobCombo(): Promise<ComboOption[]> {
+  const result = await getMresalatJobComboAction();
+  if (!result.success) {
+    throw new Error(result.message || 'شغل‌ها دریافت نشد');
+  }
+  return readCustomComboList(result.data, 'job');
+}
+
+export function useMresalatProfileCombos() {
+  const educationQuery = useQuery({
+    queryKey: ['mresalat-education-combo'],
+    queryFn: fetchEducationCombo,
+    staleTime: 5 * 60_000,
+  });
+
+  const jobQuery = useQuery({
+    queryKey: ['mresalat-job-combo'],
+    queryFn: fetchJobCombo,
+    staleTime: 5 * 60_000,
+  });
+
+  useEffect(() => {
+    if (educationQuery.isError) {
+      toast.error(
+        educationQuery.error instanceof Error ? educationQuery.error.message : 'تحصیلات دریافت نشد',
+      );
+    }
+  }, [educationQuery.isError, educationQuery.error]);
+
+  useEffect(() => {
+    if (jobQuery.isError) {
+      toast.error(jobQuery.error instanceof Error ? jobQuery.error.message : 'شغل‌ها دریافت نشد');
+    }
+  }, [jobQuery.isError, jobQuery.error]);
+
+  return {
+    educationOptions: educationQuery.data ?? [],
+    jobOptions: jobQuery.data ?? [],
+    educationLoading: educationQuery.isPending,
+    jobLoading: jobQuery.isPending,
+  };
+}

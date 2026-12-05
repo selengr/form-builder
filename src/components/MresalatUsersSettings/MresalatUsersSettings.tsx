@@ -10,6 +10,13 @@ import { MyRangeSlider } from '../Slider/RangeSlider';
 // hhok
 import FormProvider, { RHFSelect } from '../hook-form';
 import StateCityTreeCombo from './StateCityTreeCombo';
+import { useMresalatProfileCombos } from './useMresalatProfileCombos';
+
+const selectFieldSx = {
+  '& .MuiInputBase-root': {
+    bgcolor: '#fff',
+  },
+};
 
 const propertiesSchema = z.object({
   city: z.string().optional(),
@@ -47,6 +54,7 @@ function MresalatUsersSettings({ handleOpen }: { handleOpen: () => void }) {
     formState: { isSubmitting },
   } = methods;
   const [cityIds, setCityIds] = useState<string[]>([]);
+  const { educationOptions, jobOptions, educationLoading, jobLoading } = useMresalatProfileCombos();
 
   async function onSubmit(values: propertiesFormSchemaType) {
     console.log(values);
@@ -98,18 +106,12 @@ function MresalatUsersSettings({ handleOpen }: { handleOpen: () => void }) {
                   },
                 }}>
                 <RHFSelect
-                  disabled
+                  disabled={educationLoading}
                   fullWidth
                   name='education'
-                  sx={{
-                    '& .MuiInputBase-root': {
-                      bgcolor: '#fff',
-                    },
-                  }}>
-                  {[
-                    { value: 'male', label: 'مرد' },
-                    { value: 'female', label: 'زن' },
-                  ].map((item) => (
+                  sx={selectFieldSx}>
+                  <MenuItem value=''>انتخاب کنید</MenuItem>
+                  {educationOptions.map((item) => (
                     <MenuItem key={item.value} value={item.value}>
                       {item.label}
                     </MenuItem>
@@ -209,18 +211,12 @@ function MresalatUsersSettings({ handleOpen }: { handleOpen: () => void }) {
                 },
               }}>
               <RHFSelect
-                disabled
+                disabled={jobLoading}
                 fullWidth
                 name='job'
-                sx={{
-                  '& .MuiInputBase-root': {
-                    bgcolor: '#fff',
-                  },
-                }}>
-                {[
-                  { value: 'male', label: 'مرد' },
-                  { value: 'female', label: 'زن' },
-                ].map((item) => (
+                sx={selectFieldSx}>
+                <MenuItem value=''>انتخاب کنید</MenuItem>
+                {jobOptions.map((item) => (
                   <MenuItem key={item.value} value={item.value}>
                     {item.label}
                   </MenuItem>

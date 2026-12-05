@@ -1,25 +1,5 @@
 'use client';
 
-/**
- * 05/12
- * Add Mresalat member allocation tab in form publish settings (builder)
- * Status: in progress — testing and completing the modules
- * estimated: 2 weeks – Day 5
- *
- * Task:
- * Add Mresalat member allocation tab in form publish settings (builder)
- *
- * Subtasks:
- * - [x] Enable tab; state/city tree combo (geo APIs; select whole state or individual cities)
- * - [x] Education and job combos from API (display backend caption as-is)
- * - [x] Gender (static); birth date range → startDate/endDate (optional end)
- * - [ ] Integrate mresalat-method-count; show filtered count and remaining capacity
- * - [ ] Selection slider + “show result to responder” toggle
- * - [ ] Confirm capacity / add-to-cart flow + over-capacity error — end-to-end test
- *
- * (Temporary tracker — remove after Jira/Filen registration.)
- */
-
 import { useEffect } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { toast } from 'sonner';

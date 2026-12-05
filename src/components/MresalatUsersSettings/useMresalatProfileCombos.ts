@@ -12,7 +12,7 @@
  * Subtasks:
  * - [x] Enable tab; state/city tree combo (geo APIs; select whole state or individual cities)
  * - [x] Education and job combos from API (display backend caption as-is)
- * - [ ] Gender and age range filters (map age range to startDate/endDate for API)
+ * - [~] Gender (static MALE/FEMALE) done; age range → startDate/endDate pending
  * - [ ] Integrate mresalat-method-count; show filtered count and remaining capacity
  * - [ ] Selection slider + “show result to responder” toggle
  * - [ ] Confirm capacity / add-to-cart flow + over-capacity error — end-to-end test

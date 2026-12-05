@@ -18,6 +18,12 @@ const selectFieldSx = {
   },
 };
 
+/** Static — matches mresalat-method-count body (`MALE` / `FEMALE`). */
+const MRESALAT_GENDER_OPTIONS = [
+  { value: 'MALE', label: 'مرد' },
+  { value: 'FEMALE', label: 'زن' },
+] as const;
+
 const propertiesSchema = z.object({
   city: z.string().optional(),
   education: z.string().optional(),
@@ -174,19 +180,9 @@ function MresalatUsersSettings({ handleOpen }: { handleOpen: () => void }) {
                   borderRadius: '10px',
                 },
               }}>
-              <RHFSelect
-                disabled
-                fullWidth
-                name='gender'
-                sx={{
-                  '& .MuiInputBase-root': {
-                    bgcolor: '#fff',
-                  },
-                }}>
-                {[
-                  { value: 'male', label: 'مرد' },
-                  { value: 'female', label: 'زن' },
-                ].map((item) => (
+              <RHFSelect fullWidth name='gender' sx={selectFieldSx}>
+                <MenuItem value=''>انتخاب کنید</MenuItem>
+                {MRESALAT_GENDER_OPTIONS.map((item) => (
                   <MenuItem key={item.value} value={item.value}>
                     {item.label}
                   </MenuItem>

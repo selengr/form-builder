@@ -1,5 +1,8 @@
 'use client';
 
+import DateObject from 'react-date-object';
+import persian_fa from 'react-date-object/locales/persian_fa';
+import persian from 'react-date-object/calendars/persian';
 import { Controller, useFormContext } from 'react-hook-form';
 import { Box, Button, Typography } from '@mui/material';
 import { DatePicker } from '@/components/DatePicker/DatePicker';
@@ -8,18 +11,25 @@ import { fromMresalatApiDate, toMresalatApiDate } from './mresalatApiDate';
 const dateInputClass =
   'h-[48px] max-w-full w-full px-3 border-[1px] rounded-[10px] text-center font-bold bg-white';
 
+function toMinDate(startDate: string | undefined) {
+  if (!startDate) return undefined;
+  return new DateObject({
+    date: fromMresalatApiDate(startDate),
+    format: 'YYYY/MM/DD',
+    calendar: persian,
+    locale: persian_fa,
+  });
+}
+
 export default function MresalatBirthDateRangeField() {
   const { control, watch, setValue } = useFormContext();
   const startDate = watch('startDate') as string | undefined;
-  const endDate = watch('endDate') as string | undefined;
+  const endMinDate = toMinDate(startDate);
 
   return (
-    <Box display='flex' flexDirection='column' gap={1} width='100%'>
+    <Box display='flex' flexDirection='column' gap='8px' width='100%'>
       <Typography variant='subtitle2' fontWeight='700'>
-        بازه سنی (تاریخ تولد):
-      </Typography>
-      <Typography variant='caption' color='#637381' lineHeight={1.4}>
-        فقط «از» یا هر دو «از» و «تا» — «تا» اختیاری است.
+        بازه سنی:
       </Typography>
       <Box display='flex' gap={1} width='100%' flexDirection={{ xs: 'column', sm: 'row' }}>
         <Box display='flex' flexDirection='column' gap={0.5} flex={1} minWidth={0}>
@@ -32,7 +42,6 @@ export default function MresalatBirthDateRangeField() {
             render={({ field }) => (
               <Box>
                 <DatePicker
-                  key={`start-${field.value || 'empty'}`}
                   value={field.value ? fromMresalatApiDate(field.value) : undefined}
                   inputClass={dateInputClass}
                   onChange={(picked) => {
@@ -51,7 +60,7 @@ export default function MresalatBirthDateRangeField() {
         </Box>
         <Box display='flex' flexDirection='column' gap={0.5} flex={1} minWidth={0}>
           <Typography variant='caption' fontWeight={600}>
-            تا (اختیاری)
+            تا
           </Typography>
           <Controller
             name='endDate'
@@ -59,8 +68,7 @@ export default function MresalatBirthDateRangeField() {
             render={({ field, fieldState }) => (
               <Box>
                 <DatePicker
-                  key={`end-${field.value || 'empty'}-${startDate || ''}`}
-                  disabled={!startDate}
+                  min={endMinDate}
                   value={field.value ? fromMresalatApiDate(field.value) : undefined}
                   inputClass={dateInputClass}
                   onChange={(picked) => field.onChange(picked ? toMresalatApiDate(picked) : '')}
@@ -80,11 +88,6 @@ export default function MresalatBirthDateRangeField() {
           />
         </Box>
       </Box>
-      {startDate && !endDate && (
-        <Typography variant='caption' color='#637381'>
-          فقط تاریخ «از» برای API ارسال می‌شود؛ «تا» خالی می‌ماند.
-        </Typography>
-      )}
     </Box>
   );
 }

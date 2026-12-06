@@ -1,6 +1,7 @@
 'use client';
 import { z } from 'zod';
 import { useState } from 'react';
+import MresalatPayloadPreview from './MresalatPayloadPreview';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { MdOutlineKeyboardArrowDown } from 'react-icons/md';
@@ -25,6 +26,14 @@ const MRESALAT_GENDER_OPTIONS = [
   { value: 'FEMALE', label: 'زن' },
 ] as const;
 
+/** Static — no marital combo in Postman; values align with prod `maritalStatus` body. */
+const MRESALAT_MARITAL_STATUS_OPTIONS = [
+  { value: 'SINGLE', label: 'مجرد' },
+  { value: 'MARRIED', label: 'متاهل' },
+  { value: 'DIVORCED', label: 'مطلقه' },
+  { value: 'WIDOWED', label: 'بیوه' },
+] as const;
+
 const propertiesSchema = z
   .object({
     city: z.string().optional(),
@@ -33,6 +42,7 @@ const propertiesSchema = z
     endDate: z.string().optional(),
     gender: z.string().optional(),
     job: z.string().optional(),
+    maritalStatus: z.string().optional(),
     show: z.boolean().default(false).optional(),
   })
   .superRefine((data, ctx) => {
@@ -59,7 +69,7 @@ const marks = [
   { value: 3000, label: '3000' },
 ];
 
-function MresalatUsersSettings({ handleOpen }: { handleOpen: () => void }) {
+function MresalatUsersSettings({ handleOpen, formId }: { handleOpen: () => void; formId: string }) {
   const methods = useForm<propertiesFormSchemaType>({
     resolver: zodResolver(propertiesSchema),
     mode: 'onChange',
@@ -70,6 +80,7 @@ function MresalatUsersSettings({ handleOpen }: { handleOpen: () => void }) {
       endDate: '',
       gender: '',
       job: '',
+      maritalStatus: '',
       show: false,
     },
   });
@@ -148,8 +159,8 @@ function MresalatUsersSettings({ handleOpen }: { handleOpen: () => void }) {
           </Box>
         </Box>
         <MresalatBirthDateRangeField />
-        <Box display='flex' gap={1} width='100%'>
-          <Box display='flex' flexDirection='column' gap='8px' width='100%' flex={1}>
+        <Box display='flex' gap={1} width='100%' flexWrap='wrap'>
+          <Box display='flex' flexDirection='column' gap='8px' width='100%' flex={1} minWidth={{ xs: '100%', sm: 'calc(33% - 6px)' }}>
             <Typography variant='subtitle2' fontWeight='700'>
               جنسیت:
             </Typography>
@@ -175,7 +186,7 @@ function MresalatUsersSettings({ handleOpen }: { handleOpen: () => void }) {
               </RHFSelect>
             </Box>
           </Box>
-          <Box display='flex' flexDirection='column' gap='8px' width='100%' flex={1}>
+          <Box display='flex' flexDirection='column' gap='8px' width='100%' flex={1} minWidth={{ xs: '100%', sm: 'calc(33% - 6px)' }}>
             <Typography variant='subtitle2' fontWeight='700'>
               شغل:
             </Typography>
@@ -205,6 +216,32 @@ function MresalatUsersSettings({ handleOpen }: { handleOpen: () => void }) {
               </RHFSelect>
             </Box>
           </Box>
+          <Box display='flex' flexDirection='column' gap='8px' width='100%' flex={1} minWidth={{ xs: '100%', sm: 'calc(33% - 6px)' }}>
+            <Typography variant='subtitle2' fontWeight='700'>
+              وضعیت تاهل:
+            </Typography>
+            <Box
+              sx={{
+                display: 'flex',
+                flexDirection: 'column',
+                height: '100%',
+                direction: 'ltr',
+                width: '100%',
+                paddingX: 0.5,
+                '& .MuiFormControl-root, & .MuiInputBase-root': {
+                  borderRadius: '10px',
+                },
+              }}>
+              <RHFSelect fullWidth name='maritalStatus' sx={selectFieldSx}>
+                <MenuItem value=''>انتخاب کنید</MenuItem>
+                {MRESALAT_MARITAL_STATUS_OPTIONS.map((item) => (
+                  <MenuItem key={item.value} value={item.value}>
+                    {item.label}
+                  </MenuItem>
+                ))}
+              </RHFSelect>
+            </Box>
+          </Box>
         </Box>
         <Box display='flex' flexDirection='column' justifyContent='center' alignItems='center' gap='16px' width='100%' px={2}>
           <Typography fontSize='13px' fontWeight='700' mt={2} textAlign='center'>
@@ -212,6 +249,7 @@ function MresalatUsersSettings({ handleOpen }: { handleOpen: () => void }) {
           </Typography>
           <MyRangeSlider marks={marks} valueLabelDisplay='auto' valueLabelFormat={(val: any) => <CustomValueLabel value={val} />} step={1} min={0} max={3000} />
         </Box>
+        <MresalatPayloadPreview formId={formId} cityIds={cityIds} />
       </Box>
       {/*<Typography fontSize='10px'>ظرفیت باقی‌مانده 300 نفر.</Typography>*/}
       {/*<Box display='flex' flexDirection='row' justifyContent='space-between' alignItems='center'>*/}

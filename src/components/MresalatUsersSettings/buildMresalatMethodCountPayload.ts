@@ -1,0 +1,35 @@
+export type MresalatMethodCountPayload = {
+  formId: string;
+  cityIdList: number[];
+  education?: string;
+  gender?: string;
+  job?: string;
+  maritalStatus?: string;
+  startDate?: string;
+  endDate?: string;
+};
+
+export function buildMresalatMethodCountPayload(input: {
+  formId: string;
+  cityIds: string[];
+  education?: string;
+  gender?: string;
+  job?: string;
+  maritalStatus?: string;
+  startDate?: string;
+  endDate?: string;
+}): MresalatMethodCountPayload {
+  const payload: MresalatMethodCountPayload = {
+    formId: input.formId,
+    cityIdList: input.cityIds.map((id) => Number(id)).filter((n) => !Number.isNaN(n)),
+  };
+
+  if (input.education) payload.education = input.education;
+  if (input.gender) payload.gender = input.gender;
+  if (input.job) payload.job = input.job;
+  if (input.maritalStatus) payload.maritalStatus = input.maritalStatus;
+  if (input.startDate) payload.startDate = input.startDate;
+  if (input.endDate) payload.endDate = input.endDate;
+
+  return payload;
+}

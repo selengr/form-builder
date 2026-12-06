@@ -110,7 +110,7 @@ export default function PublishSettingsTabValue({ handleOpen, formId, formData }
       </CustomTabPanel>
 
       <CustomTabPanel value={value} index='mresalat'>
-        <MresalatUsersSettings handleOpen={handleOpen} />
+        <MresalatUsersSettings handleOpen={handleOpen} formId={formId} />
       </CustomTabPanel>
     </>
   );

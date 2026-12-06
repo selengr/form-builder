@@ -6,9 +6,7 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { MdOutlineKeyboardArrowDown } from 'react-icons/md';
 import { Box, Button, MenuItem, Typography } from '@mui/material';
-// component
 import { MyRangeSlider } from '../Slider/RangeSlider';
-// hhok
 import FormProvider, { RHFSelect } from '../hook-form';
 import StateCityTreeCombo from './StateCityTreeCombo';
 import MresalatBirthDateRangeField from './MresalatBirthDateRangeField';
@@ -20,18 +18,14 @@ const selectFieldSx = {
   },
 };
 
-/** Static — matches mresalat-method-count body (`MALE` / `FEMALE`). */
 const MRESALAT_GENDER_OPTIONS = [
   { value: 'MALE', label: 'مرد' },
   { value: 'FEMALE', label: 'زن' },
 ] as const;
 
-/** Static — no marital combo in Postman; values align with prod `maritalStatus` body. */
 const MRESALAT_MARITAL_STATUS_OPTIONS = [
   { value: 'SINGLE', label: 'مجرد' },
   { value: 'MARRIED', label: 'متاهل' },
-  { value: 'DIVORCED', label: 'مطلقه' },
-  { value: 'WIDOWED', label: 'بیوه' },
 ] as const;
 
 const propertiesSchema = z

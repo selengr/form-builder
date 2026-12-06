@@ -2,7 +2,7 @@
 
 import { useMemo } from 'react';
 import { useWatch } from 'react-hook-form';
-import { Box, Typography } from '@mui/material';
+import { Box } from '@mui/material';
 import { buildMresalatMethodCountPayload } from './buildMresalatMethodCountPayload';
 
 export default function MresalatPayloadPreview({ formId, cityIds }: { formId: string; cityIds: string[] }) {
@@ -33,10 +33,7 @@ export default function MresalatPayloadPreview({ formId, cityIds }: { formId: st
   );
 
   return (
-    <Box width='100%' px={{ xs: 0, sm: 1 }} mt={1}>
-      <Typography variant='caption' fontWeight={700} color='#637381' display='block' mb={0.5} textAlign='right'>
-        پیلود دمو (mresalat-method-count)
-      </Typography>
+    <Box width='100%' px={{ xs: 0, sm: 1 }} mt={1} dir='ltr'>
       <Box
         component='pre'
         sx={{
@@ -49,11 +46,12 @@ export default function MresalatPayloadPreview({ formId, cityIds }: { formId: st
           lineHeight: 1.45,
           fontFamily: 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace',
           direction: 'ltr',
+          unicodeBidi: 'isolate',
           textAlign: 'left',
           overflow: 'auto',
           maxHeight: 220,
-          whiteSpace: 'pre-wrap',
-          wordBreak: 'break-word',
+          whiteSpace: 'pre',
+          wordBreak: 'normal',
         }}>
         {json}
       </Box>

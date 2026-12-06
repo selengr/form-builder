@@ -33,31 +33,27 @@ export default function MresalatPayloadPreview({ formId, cityIds }: { formId: st
   );
 
   return (
-    <Box width='100%' mt={1.5} px={{ xs: 0, sm: 1 }} sx={{ isolation: 'isolate' }}>
+    <Box width='100%' mt={1.5} px={{ xs: 0, sm: 1 }}>
       <Box
         component='pre'
-        dir='ltr'
-        lang='en'
+        dir='rtl'
         sx={{
           m: 0,
-          p: '14px 16px',
+          p: 1.5,
           width: '100%',
           boxSizing: 'border-box',
-          borderRadius: '8px',
-          bgcolor: '#0d1117',
-          color: '#e6edf3',
-          border: '1px solid #30363d',
+          borderRadius: '10px',
+          bgcolor: '#fff',
+          color: '#393939',
+          border: '1px solid #E5E7EB',
           fontSize: '12px',
-          lineHeight: 1.65,
-          fontFamily: 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace',
-          direction: 'ltr',
-          unicodeBidi: 'bidi-override',
-          textAlign: 'left',
+          lineHeight: 1.5,
+          fontFamily: 'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace',
+          direction: 'rtl',
+          textAlign: 'right',
           overflow: 'auto',
-          maxHeight: 260,
-          whiteSpace: 'pre',
-          tabSize: 2,
-          WebkitFontSmoothing: 'antialiased',
+          maxHeight: 240,
+          whiteSpace: 'pre-wrap',
         }}>
         {json}
       </Box>

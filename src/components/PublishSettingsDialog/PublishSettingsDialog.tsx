@@ -61,6 +61,8 @@ export default function PublishSettingsDialog({ formId , formData }: PublishSett
         open={openDialog}
         onClose={handleOpen}
         dir='ltr'
+        disableEnforceFocus
+        disableRestoreFocus
         sx={{
           overflow: 'hidden',
           scrollbarWidth: 'none',

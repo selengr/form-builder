@@ -4,6 +4,15 @@ import { Controller, useFormContext } from 'react-hook-form';
 import { Box, Button, Typography } from '@mui/material';
 import MresalatJalaliDateInput from './MresalatJalaliDateInput';
 
+const clearButtonSx = {
+  mt: 0.5,
+  minHeight: 27,
+  fontSize: '12px',
+  lineHeight: 1.2,
+  py: 0,
+  px: 0.75,
+};
+
 export default function MresalatBirthDateRangeField() {
   const { control, watch, setValue } = useFormContext();
   const startDate = watch('startDate') as string | undefined;
@@ -31,10 +40,7 @@ export default function MresalatBirthDateRangeField() {
                   }}
                 />
                 {field.value && (
-                  <Button
-                    size='small'
-                    sx={{ mt: 0.5, minHeight: 28 }}
-                    onClick={() => {
+                  <Button size='small' sx={clearButtonSx} onClick={() => {
                       field.onChange('');
                       setValue('endDate', '');
                     }}>
@@ -65,7 +71,7 @@ export default function MresalatBirthDateRangeField() {
                   </Typography>
                 )}
                 {field.value && (
-                  <Button size='small' sx={{ mt: 0.5, minHeight: 28 }} onClick={() => field.onChange('')}>
+                  <Button size='small' sx={clearButtonSx} onClick={() => field.onChange('')}>
                     پاک کردن
                   </Button>
                 )}

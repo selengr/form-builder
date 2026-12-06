@@ -10,8 +10,9 @@ import { fromMresalatApiDate, toMresalatApiDate } from './mresalatApiDate';
 /** MUI Dialog modal z-index is ~1300; calendar must sit above it when portaled. */
 const MRESALAT_DATE_PICKER_Z_INDEX = 15000;
 
+/** Match MUI select / state-city trigger (minHeight 56). */
 const dateInputClass =
-  'h-[48px] max-w-full w-full px-3 border-[1px] border-neutral-300 rounded-[10px] text-center font-bold bg-white';
+  'h-[56px] max-w-full w-full px-3 border-[1px] border-neutral-300 rounded-[10px] text-center font-bold bg-white box-border';
 
 function toPickerDate(apiValue: string | undefined): DateObject | undefined {
   if (!apiValue?.trim()) return undefined;
@@ -45,6 +46,8 @@ export default function MresalatJalaliDateInput({ value, onChange, minApiValue, 
       portal
       zIndex={MRESALAT_DATE_PICKER_Z_INDEX}
       containerClassName='w-full rmdp-prime'
+      containerStyle={{ width: '100%' }}
+      style={{ width: '100%', height: 56 }}
       inputClass={inputClass ?? dateInputClass}
       onChange={(picked) => {
         if (!picked) {

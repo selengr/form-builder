@@ -17,16 +17,13 @@ export default function MresalatBirthDateRangeField() {
   const { control, watch, setValue } = useFormContext();
   const startDate = watch('startDate') as string | undefined;
 
+  const fieldLabelSx = { variant: 'subtitle2' as const, fontWeight: 700 };
+
   return (
     <Box display='flex' flexDirection='column' gap='8px' width='100%'>
-      <Typography variant='subtitle2' fontWeight='700'>
-        بازه سنی:
-      </Typography>
       <Box display='flex' gap={1} width='100%' flexDirection={{ xs: 'column', sm: 'row' }}>
-        <Box display='flex' flexDirection='column' gap={0.5} flex={1} minWidth={0}>
-          <Typography variant='caption' fontWeight={600}>
-            از
-          </Typography>
+        <Box display='flex' flexDirection='column' gap='8px' flex={1} minWidth={0}>
+          <Typography {...fieldLabelSx}>بازه سنی از:</Typography>
           <Controller
             name='startDate'
             control={control}
@@ -51,10 +48,8 @@ export default function MresalatBirthDateRangeField() {
             )}
           />
         </Box>
-        <Box display='flex' flexDirection='column' gap={0.5} flex={1} minWidth={0}>
-          <Typography variant='caption' fontWeight={600}>
-            تا
-          </Typography>
+        <Box display='flex' flexDirection='column' gap='8px' flex={1} minWidth={0}>
+          <Typography {...fieldLabelSx}>تا:</Typography>
           <Controller
             name='endDate'
             control={control}

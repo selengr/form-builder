@@ -119,13 +119,13 @@ function MresalatUsersSettings({ handleOpen, formId }: { handleOpen: () => void;
           gap: 1,
         }}>
         <Box display='flex' gap={1} width='100%'>
-          <Box display='flex' flexDirection='column' gap='8px' width='75%'>
+          <Box display='flex' flexDirection='column' gap='8px' sx={{ width: { xs: '100%', sm: 'calc(75% - 20px)' }, flexShrink: 0 }}>
             <Typography variant='subtitle2' fontWeight='700'>
               استان و شهر:
             </Typography>
             <StateCityTreeCombo value={cityIds} onChange={setCityIds} />
           </Box>
-          <Box display='flex' flexDirection='column' gap='8px' width='25%'>
+          <Box display='flex' flexDirection='column' gap='8px' sx={{ width: { xs: '100%', sm: 'calc(25% + 20px)' }, flexShrink: 0 }}>
             <Box display='flex' flexDirection='column' gap='8px' width='100%'>
               <Typography variant='subtitle2' fontWeight='700'>
                 تحصیلات:

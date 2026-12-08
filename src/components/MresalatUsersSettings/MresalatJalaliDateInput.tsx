@@ -28,14 +28,22 @@ type MresalatJalaliDateInputProps = {
   onChange: (apiValue: string) => void;
   minApiValue?: string;
   inputClass?: string;
+  disabled?: boolean;
 };
 
-export default function MresalatJalaliDateInput({ value, onChange, minApiValue, inputClass }: MresalatJalaliDateInputProps) {
+export default function MresalatJalaliDateInput({
+  value,
+  onChange,
+  minApiValue,
+  inputClass,
+  disabled = false,
+}: MresalatJalaliDateInputProps) {
   const pickerValue = useMemo(() => toPickerDate(value), [value]);
   const minDate = useMemo(() => toPickerDate(minApiValue), [minApiValue]);
 
   return (
     <RmdpDatePicker
+      disabled={disabled}
       value={pickerValue}
       minDate={minDate}
       calendar={persian}

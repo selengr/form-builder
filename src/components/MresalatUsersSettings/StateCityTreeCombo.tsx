@@ -44,9 +44,11 @@ function selectionSummary(states: GeoComboItem[], citiesByState: CityCache, sele
 export default function StateCityTreeCombo({
   value,
   onChange,
+  disabled = false,
 }: {
   value: string[];
   onChange: (cityIds: string[]) => void;
+  disabled?: boolean;
 }) {
   const citiesRef = useRef<CityCache>({});
   const inflightRef = useRef<Record<string, Promise<GeoComboItem[] | null>>>({});
@@ -107,6 +109,7 @@ export default function StateCityTreeCombo({
   };
 
   const openCombo = (event: React.MouseEvent<HTMLButtonElement>) => {
+    if (disabled) return;
     setAnchor(event.currentTarget);
     void loadStates();
   };
@@ -159,6 +162,7 @@ export default function StateCityTreeCombo({
       <Box
         component="button"
         type="button"
+        disabled={disabled}
         onClick={openCombo}
         dir="rtl"
         sx={{
@@ -173,7 +177,8 @@ export default function StateCityTreeCombo({
           bgcolor: '#fff',
           border: '1px solid #C4CDD5',
           borderRadius: '10px',
-          cursor: 'pointer',
+          cursor: disabled ? 'not-allowed' : 'pointer',
+          opacity: disabled ? 0.65 : 1,
         }}>
         <Typography noWrap sx={{ color: summary ? '#393939' : '#919EAB', fontSize: 14 }}>
           {summary || 'انتخاب استان و شهر'}

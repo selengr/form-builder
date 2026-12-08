@@ -33,3 +33,23 @@ export function buildMresalatMethodCountPayload(input: {
 
   return payload;
 }
+
+export function hasMresalatActiveFilter(input: {
+  cityIds: string[];
+  education?: string;
+  gender?: string;
+  job?: string;
+  maritalStatus?: string;
+  startDate?: string;
+  endDate?: string;
+}): boolean {
+  if (input.cityIds.length > 0) return true;
+  return Boolean(
+    input.education?.trim() ||
+      input.gender?.trim() ||
+      input.job?.trim() ||
+      input.maritalStatus?.trim() ||
+      input.startDate?.trim() ||
+      input.endDate?.trim(),
+  );
+}

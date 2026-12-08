@@ -13,7 +13,7 @@ const clearButtonSx = {
   px: 0.75,
 };
 
-export default function MresalatBirthDateRangeField() {
+export default function MresalatBirthDateRangeField({ disabled = false }: { disabled?: boolean }) {
   const { control, watch, setValue } = useFormContext();
   const startDate = watch('startDate') as string | undefined;
 
@@ -30,14 +30,18 @@ export default function MresalatBirthDateRangeField() {
             render={({ field }) => (
               <Box>
                 <MresalatJalaliDateInput
+                  disabled={disabled}
                   value={field.value ?? ''}
                   onChange={(next) => {
                     field.onChange(next);
                     if (!next) setValue('endDate', '');
                   }}
                 />
-                {field.value && (
-                  <Button size='small' sx={clearButtonSx} onClick={() => {
+                {field.value && !disabled && (
+                  <Button
+                    size='small'
+                    sx={clearButtonSx}
+                    onClick={() => {
                       field.onChange('');
                       setValue('endDate', '');
                     }}>
@@ -56,6 +60,7 @@ export default function MresalatBirthDateRangeField() {
             render={({ field, fieldState }) => (
               <Box>
                 <MresalatJalaliDateInput
+                  disabled={disabled}
                   value={field.value ?? ''}
                   minApiValue={startDate || undefined}
                   onChange={field.onChange}
@@ -65,7 +70,7 @@ export default function MresalatBirthDateRangeField() {
                     {fieldState.error.message}
                   </Typography>
                 )}
-                {field.value && (
+                {field.value && !disabled && (
                   <Button size='small' sx={clearButtonSx} onClick={() => field.onChange('')}>
                     پاک کردن
                   </Button>

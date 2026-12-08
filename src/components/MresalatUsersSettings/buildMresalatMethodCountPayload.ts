@@ -44,6 +44,31 @@ export function buildMresalatMethodCountPayload(input: {
   return payload;
 }
 
+export function isMresalatDateRangeInvalid(startDate?: string, endDate?: string): boolean {
+  const start = startDate?.trim() ?? '';
+  const end = endDate?.trim() ?? '';
+  if (!end) return false;
+  if (!start) return true;
+  return end < start;
+}
+
+export type MresalatMethodAddCartPayload = MresalatMethodCountPayload & {
+  showReportForResponder: boolean;
+  selectedCount: number;
+};
+
+export function buildMresalatAddCartPayload(
+  countPayload: MresalatMethodCountPayload,
+  selectedCount: number,
+  showReportForResponder = false,
+): MresalatMethodAddCartPayload {
+  return {
+    ...countPayload,
+    showReportForResponder,
+    selectedCount,
+  };
+}
+
 export function hasMresalatActiveFilter(input: {
   cityIds: string[];
   education?: string;

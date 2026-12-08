@@ -5,15 +5,22 @@ import MresalatPayloadPreview from './MresalatPayloadPreview';
 import { useForm, useWatch } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { MdOutlineKeyboardArrowDown } from 'react-icons/md';
-import { Box, Button, MenuItem, Typography } from '@mui/material';
+import { Alert, Box, Button, MenuItem, Typography } from '@mui/material';
 import { toast } from 'sonner';
 import { mresalatMethodCountAction } from '@actions/publish/mresalatMethodCount';
+import { mresalatMethodAddCartAction } from '@actions/publish/mresalatMethodAddCart';
 import { MyRangeSlider } from '../Slider/RangeSlider';
 import FormProvider, { RHFSelect } from '../hook-form';
 import StateCityTreeCombo from './StateCityTreeCombo';
 import MresalatBirthDateRangeField from './MresalatBirthDateRangeField';
 import { useMresalatProfileCombos } from './useMresalatProfileCombos';
-import { buildMresalatMethodCountPayload, hasMresalatActiveFilter } from './buildMresalatMethodCountPayload';
+import {
+  buildMresalatAddCartPayload,
+  buildMresalatMethodCountPayload,
+  hasMresalatActiveFilter,
+  isMresalatDateRangeInvalid,
+  type MresalatMethodCountPayload,
+} from './buildMresalatMethodCountPayload';
 import { parseMresalatFilteredCount } from './parseMresalatFilteredCount';
 
 const selectFieldSx = {
@@ -85,6 +92,10 @@ function MresalatUsersSettings({ handleOpen, formId }: { handleOpen: () => void;
   const [filteredCount, setFilteredCount] = useState<number | null>(null);
   const [selectedCount, setSelectedCount] = useState(0);
   const [countLoading, setCountLoading] = useState(false);
+  const [cartLoading, setCartLoading] = useState(false);
+  const [sliderAdjusted, setSliderAdjusted] = useState(false);
+  const [zeroCountMessage, setZeroCountMessage] = useState<string | null>(null);
+  const [lockedCountPayload, setLockedCountPayload] = useState<MresalatMethodCountPayload | null>(null);
 
   const education = useWatch({ control: methods.control, name: 'education' });
   const gender = useWatch({ control: methods.control, name: 'gender' });
@@ -109,6 +120,7 @@ function MresalatUsersSettings({ handleOpen, formId }: { handleOpen: () => void;
   );
 
   const hasActiveFilter = useMemo(() => hasMresalatActiveFilter(filterValues), [filterValues]);
+  const dateRangeInvalid = useMemo(() => isMresalatDateRangeInvalid(startDate, endDate), [startDate, endDate]);
 
   const sliderMarks = useMemo(() => {
     if (filteredCount == null) return [];
@@ -118,7 +130,8 @@ function MresalatUsersSettings({ handleOpen, formId }: { handleOpen: () => void;
     ];
   }, [filteredCount]);
 
-  const showSliderBlock = filteredCount != null && filtersLocked;
+  const showSliderBlock = filteredCount != null && filteredCount > 0 && filtersLocked;
+  const canAddToCart = Boolean(filtersLocked && lockedCountPayload && filteredCount && filteredCount > 0 && sliderAdjusted);
 
   async function onSubmit(values: propertiesFormSchemaType) {
     console.log(values);
@@ -128,6 +141,9 @@ function MresalatUsersSettings({ handleOpen, formId }: { handleOpen: () => void;
     setFiltersLocked(false);
     setFilteredCount(null);
     setSelectedCount(0);
+    setSliderAdjusted(false);
+    setZeroCountMessage(null);
+    setLockedCountPayload(null);
   };
 
   const handleRefreshFilters = () => {
@@ -145,6 +161,7 @@ function MresalatUsersSettings({ handleOpen, formId }: { handleOpen: () => void;
       return;
     }
 
+    setZeroCountMessage(null);
     setCountLoading(true);
     const result = await mresalatMethodCountAction(payload);
     setCountLoading(false);
@@ -160,9 +177,32 @@ function MresalatUsersSettings({ handleOpen, formId }: { handleOpen: () => void;
       return;
     }
 
+    if (count === 0) {
+      setZeroCountMessage('با توجه به ویژگی‌های انتخاب‌شده، تعداد عضو کافی وجود ندارد.');
+      return;
+    }
+
     setFilteredCount(count);
-    setSelectedCount(count > 0 ? Math.floor(count / 2) : 0);
+    setSelectedCount(Math.floor(count / 2));
+    setSliderAdjusted(false);
+    setLockedCountPayload(payload);
     setFiltersLocked(true);
+  };
+
+  const handleAddToCart = async () => {
+    if (!lockedCountPayload || !canAddToCart) return;
+
+    const cartBody = buildMresalatAddCartPayload(lockedCountPayload, selectedCount, false);
+    setCartLoading(true);
+    const result = await mresalatMethodAddCartAction(cartBody);
+    setCartLoading(false);
+
+    if (!result.success) {
+      toast.error(result.message || 'افزودن به سبد خرید انجام نشد');
+      return;
+    }
+
+    toast.success('به سبد خرید افزوده شد');
   };
 
   const CustomValueLabel = ({ value }: { value: number }) => {
@@ -337,13 +377,19 @@ function MresalatUsersSettings({ handleOpen, formId }: { handleOpen: () => void;
               fullWidth
               variant='contained'
               loading={countLoading}
-              disabled={!hasActiveFilter || countLoading}
+              disabled={!hasActiveFilter || countLoading || dateRangeInvalid}
               onClick={handleReview}
               sx={reviewButtonSx}>
               بررسی
             </Button>
           )}
         </Box>
+
+        {zeroCountMessage && (
+          <Alert severity='error' sx={{ borderRadius: '10px', width: '100%' }}>
+            {zeroCountMessage}
+          </Alert>
+        )}
 
         {showSliderBlock && (
           <Box display='flex' flexDirection='column' justifyContent='center' alignItems='center' gap='16px' width='100%' px={2}>
@@ -353,7 +399,10 @@ function MresalatUsersSettings({ handleOpen, formId }: { handleOpen: () => void;
             <MyRangeSlider
               marks={sliderMarks}
               value={selectedCount}
-              onChange={(_, value) => setSelectedCount(Array.isArray(value) ? value[0] : value)}
+              onChange={(_, value) => {
+                setSliderAdjusted(true);
+                setSelectedCount(Array.isArray(value) ? value[0] : value);
+              }}
               valueLabelDisplay='auto'
               valueLabelFormat={(val: number) => <CustomValueLabel value={val} />}
               step={1}
@@ -376,8 +425,15 @@ function MresalatUsersSettings({ handleOpen, formId }: { handleOpen: () => void;
           marginTop: '24px',
           marginBottom: '15px',
         }}>
-        <Button type='submit' fullWidth variant='contained' disabled sx={reviewButtonSx}>
-          تایید و کسر از ظرفیت
+        <Button
+          type='button'
+          fullWidth
+          variant='contained'
+          loading={cartLoading}
+          disabled={!canAddToCart || cartLoading}
+          onClick={handleAddToCart}
+          sx={reviewButtonSx}>
+          افزودن به سبد خرید
         </Button>
         <Button
           disabled={isSubmitting}

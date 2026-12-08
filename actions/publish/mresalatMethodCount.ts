@@ -1,30 +1,27 @@
 'use server';
 
-import { z } from 'zod';
 import { api } from '@/services/axios/actionWapper';
 
-const mresalatMethodCountSchema = z.object({
-  formId: z.string(),
-  cityIdList: z.array(z.number()),
-  education: z.string().optional(),
-  gender: z.string().optional(),
-  job: z.string().optional(),
-  maritalStatus: z.string().optional(),
-  startDate: z.string().optional(),
-  endDate: z.string().optional(),
-});
+export type MresalatMethodCountInput = {
+  formId: string;
+  cityIdList: number[];
+  education?: string;
+  gender?: string;
+  job?: string;
+  maritalStatus?: string;
+  startDate?: string;
+  endDate?: string;
+};
 
-export type MresalatMethodCountInput = z.infer<typeof mresalatMethodCountSchema>;
-
-export async function mresalatMethodCountAction(input: MresalatMethodCountInput) {
-  const parsed = mresalatMethodCountSchema.safeParse(input);
-
-  if (!parsed.success) {
-    return {
-      success: false as const,
-      message: 'دادهٔ فیلتر معتبر نیست.',
-    };
-  }
-
-  return api.post<Record<string, unknown>>('/form-publish-setting/mresalat-method-count', parsed.data);
+export async function mresalatMethodCountAction(body: MresalatMethodCountInput) {
+  return api.post<Record<string, unknown>>('/form-publish-setting/mresalat-method-count', {
+    formId: String(body.formId),
+    cityIdList: Array.isArray(body.cityIdList) ? body.cityIdList : [],
+    ...(body.education ? { education: body.education } : {}),
+    ...(body.gender ? { gender: body.gender } : {}),
+    ...(body.job ? { job: body.job } : {}),
+    ...(body.maritalStatus ? { maritalStatus: body.maritalStatus } : {}),
+    ...(body.startDate ? { startDate: body.startDate } : {}),
+    ...(body.endDate ? { endDate: body.endDate } : {}),
+  });
 }

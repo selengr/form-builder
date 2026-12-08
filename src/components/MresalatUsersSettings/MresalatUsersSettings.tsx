@@ -34,45 +34,32 @@ const MRESALAT_MARITAL_STATUS_OPTIONS = [
 
 const reviewButtonSx = {
   bgcolor: '#1758BA',
-  height: '48px',
+  height: '52px',
   color: 'white',
-  fontSize: { xs: '13px', sm: '15px' },
+  fontSize: { xs: '14px', sm: '16px' },
   fontWeight: '700',
-  borderRadius: '10px',
+  borderRadius: '12px',
   boxShadow: 'none',
   '&.MuiButtonBase-root:hover, &.MuiButtonBase-root:active': {
-    bgcolor: '#1758BA',
+    bgcolor: '#134a9e',
     boxShadow: 'none',
+  },
+  '&.Mui-disabled': {
+    bgcolor: '#A8C0E6',
+    color: '#fff',
   },
 };
 
-const propertiesSchema = z
-  .object({
-    city: z.string().optional(),
-    education: z.string().optional(),
-    startDate: z.string().optional(),
-    endDate: z.string().optional(),
-    gender: z.string().optional(),
-    job: z.string().optional(),
-    maritalStatus: z.string().optional(),
-    show: z.boolean().default(false).optional(),
-  })
-  .superRefine((data, ctx) => {
-    if (data.endDate && !data.startDate) {
-      ctx.addIssue({
-        code: z.ZodIssueCode.custom,
-        message: 'ابتدا تاریخ «از» را انتخاب کنید',
-        path: ['endDate'],
-      });
-    }
-    if (data.startDate && data.endDate && data.endDate < data.startDate) {
-      ctx.addIssue({
-        code: z.ZodIssueCode.custom,
-        message: 'تاریخ «تا» نمی‌تواند قبل از «از» باشد',
-        path: ['endDate'],
-      });
-    }
-  });
+const propertiesSchema = z.object({
+  city: z.string().optional(),
+  education: z.string().optional(),
+  startDate: z.string().optional(),
+  endDate: z.string().optional(),
+  gender: z.string().optional(),
+  job: z.string().optional(),
+  maritalStatus: z.string().optional(),
+  show: z.boolean().default(false).optional(),
+});
 
 type propertiesFormSchemaType = z.infer<typeof propertiesSchema>;
 
@@ -92,7 +79,7 @@ function MresalatUsersSettings({ handleOpen, formId }: { handleOpen: () => void;
     },
   });
 
-  const { handleSubmit, reset, trigger, formState: { isSubmitting } } = methods;
+  const { handleSubmit, reset, formState: { isSubmitting } } = methods;
   const [cityIds, setCityIds] = useState<string[]>([]);
   const [filtersLocked, setFiltersLocked] = useState(false);
   const [filteredCount, setFilteredCount] = useState<number | null>(null);
@@ -148,9 +135,6 @@ function MresalatUsersSettings({ handleOpen, formId }: { handleOpen: () => void;
   };
 
   const handleReview = async () => {
-    const valid = await trigger();
-    if (!valid) return;
-
     const payload = buildMresalatMethodCountPayload({
       formId,
       ...filterValues,
@@ -326,9 +310,21 @@ function MresalatUsersSettings({ handleOpen, formId }: { handleOpen: () => void;
           </Box>
         </Box>
 
-        <Box width='100%' mt={0.5}>
+        <Box width='100%' mt={3} mb={1.5} px={{ xs: 0, sm: 0.5 }}>
           {filtersLocked ? (
-            <Button fullWidth variant='outlined' disabled={countLoading} onClick={handleRefreshFilters} sx={{ ...reviewButtonSx, bgcolor: '#fff', color: '#1758BA', borderColor: '#1758BA' }}>
+            <Button
+              fullWidth
+              variant='outlined'
+              disabled={countLoading}
+              onClick={handleRefreshFilters}
+              sx={{
+                ...reviewButtonSx,
+                bgcolor: '#fff',
+                color: '#1758BA',
+                borderColor: '#1758BA',
+                borderWidth: '2px',
+                '&.MuiButtonBase-root:hover': { bgcolor: '#F7FAFF', borderColor: '#1758BA' },
+              }}>
               تازه‌سازی
             </Button>
           ) : (

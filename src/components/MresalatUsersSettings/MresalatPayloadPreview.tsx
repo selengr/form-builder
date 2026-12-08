@@ -5,7 +5,7 @@ import { useWatch } from 'react-hook-form';
 import { Box } from '@mui/material';
 import { buildMresalatMethodCountPayload } from './buildMresalatMethodCountPayload';
 
-export default function MresalatPayloadPreview({ formId, cityIds }: { formId: string; cityIds: string[] }) {
+export default function MresalatPayloadPreview({ formId, cityIds }: { formId: string | number; cityIds: string[] }) {
   const education = useWatch({ name: 'education' }) as string | undefined;
   const gender = useWatch({ name: 'gender' }) as string | undefined;
   const job = useWatch({ name: 'job' }) as string | undefined;
@@ -13,24 +13,19 @@ export default function MresalatPayloadPreview({ formId, cityIds }: { formId: st
   const startDate = useWatch({ name: 'startDate' }) as string | undefined;
   const endDate = useWatch({ name: 'endDate' }) as string | undefined;
 
-  const json = useMemo(
-    () =>
-      JSON.stringify(
-        buildMresalatMethodCountPayload({
-          formId,
-          cityIds,
-          education,
-          gender,
-          job,
-          maritalStatus,
-          startDate,
-          endDate,
-        }),
-        null,
-        2,
-      ),
-    [formId, cityIds, education, gender, job, maritalStatus, startDate, endDate],
-  );
+  const json = useMemo(() => {
+    const payload = buildMresalatMethodCountPayload({
+      formId,
+      cityIds,
+      education,
+      gender,
+      job,
+      maritalStatus,
+      startDate,
+      endDate,
+    });
+    return JSON.stringify(payload ?? { formId: null, cityIdList: [] }, null, 2);
+  }, [formId, cityIds, education, gender, job, maritalStatus, startDate, endDate]);
 
   return (
     <Box width='100%' mt={1.5} px={{ xs: 0, sm: 1 }}>

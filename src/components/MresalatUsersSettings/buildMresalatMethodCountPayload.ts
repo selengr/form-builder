@@ -1,5 +1,12 @@
+export function resolveMresalatFormId(formId: string | number | undefined | null): number | null {
+  if (formId == null || formId === '') return null;
+  const parsed = typeof formId === 'number' ? formId : Number(String(formId).trim());
+  if (!Number.isFinite(parsed)) return null;
+  return parsed;
+}
+
 export type MresalatMethodCountPayload = {
-  formId: string;
+  formId: number;
   cityIdList: number[];
   education?: string;
   gender?: string;
@@ -10,7 +17,7 @@ export type MresalatMethodCountPayload = {
 };
 
 export function buildMresalatMethodCountPayload(input: {
-  formId: string;
+  formId: string | number;
   cityIds: string[];
   education?: string;
   gender?: string;
@@ -18,9 +25,12 @@ export function buildMresalatMethodCountPayload(input: {
   maritalStatus?: string;
   startDate?: string;
   endDate?: string;
-}): MresalatMethodCountPayload {
+}): MresalatMethodCountPayload | null {
+  const formId = resolveMresalatFormId(input.formId);
+  if (formId == null) return null;
+
   const payload: MresalatMethodCountPayload = {
-    formId: input.formId,
+    formId,
     cityIdList: input.cityIds.map((id) => Number(id)).filter((n) => !Number.isNaN(n)),
   };
 

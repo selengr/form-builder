@@ -29,7 +29,7 @@ function CustomTabPanel(props: CustomTabPanelProps) {
   );
 }
 
-export default function PublishSettingsTabValue({ handleOpen, formId, formData }: { handleOpen: () => void; formId: string; formData: any }) {
+export default function PublishSettingsTabValue({ handleOpen, formId, formData }: { handleOpen: () => void; formId: string | number; formData: any }) {
   const [value, setValue] = useState<TabValues>('general');
 
   const handleChange = (_: SyntheticEvent, newValue: TabValues) => {

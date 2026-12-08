@@ -12,7 +12,7 @@ import { fromMresalatApiDate, toMresalatApiDate } from './mresalatApiDate';
 const MRESALAT_DATE_PICKER_Z_INDEX = 15000;
 
 const dateInputClass =
-  'h-[56px] max-w-full w-full pl-10 pr-3 border-[1px] border-neutral-300 rounded-[10px] text-center font-bold bg-white box-border';
+  'h-[56px] max-w-full w-full pl-3 pr-10 border-[1px] border-neutral-300 rounded-[10px] text-center font-bold bg-white box-border';
 
 function toPickerDate(apiValue: string | undefined): DateObject | undefined {
   if (!apiValue?.trim()) return undefined;
@@ -80,7 +80,7 @@ export default function MresalatJalaliDateInput({
           }}
           sx={{
             position: 'absolute',
-            left: 6,
+            right: 6,
             top: '50%',
             transform: 'translateY(-50%)',
             width: 32,

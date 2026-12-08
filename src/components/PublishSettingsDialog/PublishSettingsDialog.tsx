@@ -6,7 +6,7 @@ import { IoSettingsOutline } from 'react-icons/io5';
 import PublishSettingsTabValue from './PublishSettingsTabValue';
 
 interface PublishSettingsDialogProps {
-  formId: string;
+  formId: string | number;
   formData: any;
 }
 

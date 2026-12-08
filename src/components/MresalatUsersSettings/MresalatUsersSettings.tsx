@@ -63,7 +63,7 @@ const propertiesSchema = z.object({
 
 type propertiesFormSchemaType = z.infer<typeof propertiesSchema>;
 
-function MresalatUsersSettings({ handleOpen, formId }: { handleOpen: () => void; formId: string }) {
+function MresalatUsersSettings({ handleOpen, formId }: { handleOpen: () => void; formId: string | number }) {
   const methods = useForm<propertiesFormSchemaType>({
     resolver: zodResolver(propertiesSchema),
     mode: 'onChange',
@@ -139,6 +139,11 @@ function MresalatUsersSettings({ handleOpen, formId }: { handleOpen: () => void;
       formId,
       ...filterValues,
     });
+
+    if (!payload) {
+      toast.error('شناسه فرم معتبر نیست');
+      return;
+    }
 
     setCountLoading(true);
     const result = await mresalatMethodCountAction(payload);

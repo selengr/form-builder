@@ -2,8 +2,8 @@
 
 import { api } from '@/services/axios/actionWapper';
 
-export type MresalatMethodCountInput = {
-  formId: string;
+export type MresalatMethodCountBody = {
+  formId: number;
   cityIdList: number[];
   education?: string;
   gender?: string;
@@ -13,9 +13,9 @@ export type MresalatMethodCountInput = {
   endDate?: string;
 };
 
-export async function mresalatMethodCountAction(body: MresalatMethodCountInput) {
+export async function mresalatMethodCountAction(body: MresalatMethodCountBody) {
   return api.post<Record<string, unknown>>('/form-publish-setting/mresalat-method-count', {
-    formId: String(body.formId),
+    formId: body.formId,
     cityIdList: Array.isArray(body.cityIdList) ? body.cityIdList : [],
     ...(body.education ? { education: body.education } : {}),
     ...(body.gender ? { gender: body.gender } : {}),

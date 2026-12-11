@@ -57,6 +57,12 @@ export type MresalatMethodAddCartPayload = MresalatMethodCountPayload & {
   selectedCount: number;
 };
 
+export function defaultMresalatSelectedCount(filteredCount: number): number {
+  if (filteredCount <= 0) return 0;
+  if (filteredCount === 1) return 1;
+  return Math.floor(filteredCount / 2);
+}
+
 export function buildMresalatAddCartPayload(
   countPayload: MresalatMethodCountPayload,
   selectedCount: number,
@@ -64,8 +70,8 @@ export function buildMresalatAddCartPayload(
 ): MresalatMethodAddCartPayload {
   return {
     ...countPayload,
-    showReportForResponder,
-    selectedCount,
+    showReportForResponder: Boolean(showReportForResponder),
+    selectedCount: Math.max(0, Math.floor(selectedCount)),
   };
 }
 

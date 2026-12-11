@@ -20,6 +20,7 @@ import { useMresalatProfileCombos } from './useMresalatProfileCombos';
 import {
   buildMresalatAddCartPayload,
   buildMresalatMethodCountPayload,
+  defaultMresalatSelectedCount,
   hasMresalatActiveFilter,
   isMresalatDateRangeInvalid,
   type MresalatMethodCountPayload,
@@ -170,7 +171,9 @@ function MresalatUsersSettings({
   }, [filteredCount]);
 
   const showSliderBlock = filteredCount != null && filteredCount > 0 && filtersLocked;
-  const canAddToCart = Boolean(filtersLocked && lockedCountPayload && filteredCount && filteredCount > 0 && sliderAdjusted);
+  const canAddToCart = Boolean(
+    filtersLocked && lockedCountPayload && filteredCount && filteredCount > 0 && sliderAdjusted && selectedCount > 0,
+  );
 
   async function onSubmit(values: propertiesFormSchemaType) {
     console.log(values);
@@ -222,7 +225,7 @@ function MresalatUsersSettings({
     }
 
     setFilteredCount(count);
-    setSelectedCount(Math.floor(count / 2));
+    setSelectedCount(defaultMresalatSelectedCount(count));
     setSliderAdjusted(false);
     setLockedCountPayload(payload);
     setFiltersLocked(true);
@@ -230,6 +233,11 @@ function MresalatUsersSettings({
 
   const handleAddToCart = async () => {
     if (!lockedCountPayload || !canAddToCart) return;
+
+    if (selectedCount <= 0) {
+      toast.error('تعداد انتخاب‌شده باید بیشتر از صفر باشد');
+      return;
+    }
 
     const showReportForResponder = getValues('showReportForResponder');
     const cartBody = buildMresalatAddCartPayload(lockedCountPayload, selectedCount, showReportForResponder);
@@ -490,7 +498,12 @@ function MresalatUsersSettings({
           />
         </Box>
 
-        <MresalatPayloadPreview formId={formId} cityIds={cityIds} />
+        <MresalatPayloadPreview
+          formId={formId}
+          cityIds={cityIds}
+          lockedCountPayload={lockedCountPayload}
+          selectedCount={selectedCount}
+        />
       </Box>
       <Box
         sx={{

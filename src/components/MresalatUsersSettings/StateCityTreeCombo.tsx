@@ -81,7 +81,6 @@ export default function StateCityTreeCombo({
     const request = (async () => {
       setLoadingStateIds((current) => new Set(current).add(stateId));
       const result = await getMresalatCitiesAction(stateId);
-      console.log('[mresalat-cities]', stateId, result);
       setLoadingStateIds((current) => {
         const next = new Set(current);
         next.delete(stateId);
@@ -96,9 +95,6 @@ export default function StateCityTreeCombo({
       const cities = readGeoComboList(result.data);
       citiesRef.current = { ...citiesRef.current, [stateId]: cities };
       setCitiesByState(citiesRef.current);
-      if (cities.length === 0) {
-        console.log('[mresalat-cities] empty-or-unparsed', stateId, result.data);
-      }
       return cities;
     })().finally(() => {
       delete inflightRef.current[stateId];

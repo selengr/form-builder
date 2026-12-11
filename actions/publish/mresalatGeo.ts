@@ -34,13 +34,5 @@ export async function getMresalatCitiesAction(stateId: string) {
     `/geo/eparchy-custom-combo/${encodeURIComponent(stateId)}` +
     `?customComboFilterModel=${encodeURIComponent(JSON.stringify(cityFilter))}`;
 
-  const result = await api.get(url);
-
-  try {
-    console.log('[mresalat-cities]', stateId, JSON.stringify(result));
-  } catch {
-    console.log('[mresalat-cities]', stateId, result);
-  }
-
-  return result;
+  return api.get(url);
 }

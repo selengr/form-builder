@@ -1,12 +1,15 @@
 'use client';
 import { z } from 'zod';
-import { useMemo, useState } from 'react';
+import { useMemo, useState, type ReactNode } from 'react';
+import { useRouter } from 'next/navigation';
 import MresalatPayloadPreview from './MresalatPayloadPreview';
 import { useForm, useWatch } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { MdOutlineKeyboardArrowDown } from 'react-icons/md';
-import { Alert, Box, Button, MenuItem, Typography } from '@mui/material';
+import { Alert, Box, Button, CircularProgress, MenuItem, Typography } from '@mui/material';
 import { toast } from 'sonner';
+import ConfirmDialog from '@/components/confirm-dialog';
+import { SwitchButton } from '../Switch/SwitchButton';
 import { mresalatMethodCountAction } from '@actions/publish/mresalatMethodCount';
 import { mresalatMethodAddCartAction } from '@actions/publish/mresalatMethodAddCart';
 import { MyRangeSlider } from '../Slider/RangeSlider';
@@ -39,6 +42,27 @@ const MRESALAT_MARITAL_STATUS_OPTIONS = [
   { value: 'MARRIED', label: 'متاهل' },
 ] as const;
 
+const reportDialogActionSx = {
+  height: '50px',
+  fontWeight: '400',
+  fontSize: '15px',
+  borderRadius: '10px',
+  boxShadow: 'none',
+  bgcolor: '#1758BA',
+  borderColor: '#1758BA',
+  '&:hover': { bgcolor: '#0F4C8A' },
+};
+
+function ButtonBusyLabel({ busy, busyText, children }: { busy: boolean; busyText: string; children: ReactNode }) {
+  if (!busy) return <>{children}</>;
+  return (
+    <Box component='span' sx={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 1.25 }}>
+      <CircularProgress size={18} thickness={4.5} sx={{ color: 'inherit' }} />
+      <Box component='span'>{busyText}</Box>
+    </Box>
+  );
+}
+
 const reviewButtonSx = {
   bgcolor: '#1758BA',
   height: '52px',
@@ -65,12 +89,25 @@ const propertiesSchema = z.object({
   gender: z.string().optional(),
   job: z.string().optional(),
   maritalStatus: z.string().optional(),
-  show: z.boolean().default(false).optional(),
+  showReportForResponder: z.boolean().default(false),
 });
 
 type propertiesFormSchemaType = z.infer<typeof propertiesSchema>;
 
-function MresalatUsersSettings({ handleOpen, formId }: { handleOpen: () => void; formId: string | number }) {
+type MresalatFormData = {
+  isCreatedSoloReport?: boolean | null;
+};
+
+function MresalatUsersSettings({
+  handleOpen,
+  formId,
+  formData,
+}: {
+  handleOpen: () => void;
+  formId: string | number;
+  formData?: MresalatFormData;
+}) {
+  const { push } = useRouter();
   const methods = useForm<propertiesFormSchemaType>({
     resolver: zodResolver(propertiesSchema),
     mode: 'onChange',
@@ -82,11 +119,13 @@ function MresalatUsersSettings({ handleOpen, formId }: { handleOpen: () => void;
       gender: '',
       job: '',
       maritalStatus: '',
-      show: false,
+      showReportForResponder: false,
     },
   });
 
-  const { handleSubmit, reset, formState: { isSubmitting } } = methods;
+  const { handleSubmit, reset, getValues, setValue, formState: { isSubmitting } } = methods;
+  const [isShowReportForResponder, setIsShowReportForResponder] = useState(false);
+  const [openShowReportForResponderDialog, setOpenShowReportForResponderDialog] = useState(false);
   const [cityIds, setCityIds] = useState<string[]>([]);
   const [filtersLocked, setFiltersLocked] = useState(false);
   const [filteredCount, setFilteredCount] = useState<number | null>(null);
@@ -192,7 +231,8 @@ function MresalatUsersSettings({ handleOpen, formId }: { handleOpen: () => void;
   const handleAddToCart = async () => {
     if (!lockedCountPayload || !canAddToCart) return;
 
-    const cartBody = buildMresalatAddCartPayload(lockedCountPayload, selectedCount, false);
+    const showReportForResponder = getValues('showReportForResponder');
+    const cartBody = buildMresalatAddCartPayload(lockedCountPayload, selectedCount, showReportForResponder);
     setCartLoading(true);
     const result = await mresalatMethodAddCartAction(cartBody);
     setCartLoading(false);
@@ -202,7 +242,32 @@ function MresalatUsersSettings({ handleOpen, formId }: { handleOpen: () => void;
       return;
     }
 
-    toast.success('به سبد خرید افزوده شد');
+    toast.success('با موفقیت به سبد خرید افزوده شد.', {
+      className: 'max-w-[300px]',
+      duration: 6000,
+      action: {
+        label: 'مشاهده سبد خرید',
+        onClick: () => {
+          push('/purchase-order');
+        },
+      },
+    });
+    handleOpen();
+    reset();
+    setCityIds([]);
+    resetReviewState();
+    setIsShowReportForResponder(false);
+  };
+
+  const handleShowReportForResponder = () => {
+    if (formData?.isCreatedSoloReport) {
+      const currentValue = getValues('showReportForResponder');
+      const next = !currentValue;
+      setValue('showReportForResponder', next, { shouldDirty: false });
+      setIsShowReportForResponder(next);
+      return;
+    }
+    setOpenShowReportForResponderDialog(true);
   };
 
   const CustomValueLabel = ({ value }: { value: number }) => {
@@ -215,6 +280,7 @@ function MresalatUsersSettings({ handleOpen, formId }: { handleOpen: () => void;
     reset();
     setCityIds([]);
     resetReviewState();
+    setIsShowReportForResponder(false);
   };
 
   return (
@@ -376,11 +442,12 @@ function MresalatUsersSettings({ handleOpen, formId }: { handleOpen: () => void;
             <Button
               fullWidth
               variant='contained'
-              loading={countLoading}
               disabled={!hasActiveFilter || countLoading || dateRangeInvalid}
               onClick={handleReview}
               sx={reviewButtonSx}>
-              بررسی
+              <ButtonBusyLabel busy={countLoading} busyText='در حال بررسی…'>
+                بررسی
+              </ButtonBusyLabel>
             </Button>
           )}
         </Box>
@@ -412,6 +479,17 @@ function MresalatUsersSettings({ handleOpen, formId }: { handleOpen: () => void;
           </Box>
         )}
 
+        <Box display='flex' justifyContent='space-between' alignItems='center' width='100%' px={{ xs: 0, sm: 0.5 }} mt={showSliderBlock ? 1 : 0}>
+          <Typography variant='subtitle2' fontWeight={500} fontSize='14px' color='#393939'>
+            نمایش نتیجه به پاسخ دهنده
+          </Typography>
+          <SwitchButton
+            onChange={handleShowReportForResponder}
+            checked={isShowReportForResponder}
+            disabled={filtersLocked && !showSliderBlock}
+          />
+        </Box>
+
         <MresalatPayloadPreview formId={formId} cityIds={cityIds} />
       </Box>
       <Box
@@ -429,11 +507,12 @@ function MresalatUsersSettings({ handleOpen, formId }: { handleOpen: () => void;
           type='button'
           fullWidth
           variant='contained'
-          loading={cartLoading}
           disabled={!canAddToCart || cartLoading}
           onClick={handleAddToCart}
           sx={reviewButtonSx}>
-          افزودن به سبد خرید
+          <ButtonBusyLabel busy={cartLoading} busyText='در حال افزودن…'>
+            افزودن به سبد خرید
+          </ButtonBusyLabel>
         </Button>
         <Button
           disabled={isSubmitting}
@@ -459,6 +538,26 @@ function MresalatUsersSettings({ handleOpen, formId }: { handleOpen: () => void;
           انصراف
         </Button>
       </Box>
+      {openShowReportForResponderDialog && (
+        <ConfirmDialog
+          content='تا زمانی که قالب گزارش انفرادی نساخته باشید نمی‌توانید این تیک را بزنید'
+          open={openShowReportForResponderDialog}
+          title='اخطار'
+          onClose={() => setOpenShowReportForResponderDialog(false)}
+          cancelText='انصراف'
+          action={
+            <Button
+              type='button'
+              fullWidth
+              disableRipple
+              variant='contained'
+              sx={reportDialogActionSx}
+              onClick={() => push('/reports')}>
+              برو به قالب گزارش
+            </Button>
+          }
+        />
+      )}
     </FormProvider>
   );
 }

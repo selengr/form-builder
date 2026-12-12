@@ -2,7 +2,7 @@
 import { z } from 'zod';
 import { useMemo, useState, type ReactNode } from 'react';
 import { useRouter } from 'next/navigation';
-import MresalatPayloadPreview from './MresalatPayloadPreview';
+// import MresalatPayloadPreview from './MresalatPayloadPreview';
 import { useForm, useWatch } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { MdOutlineKeyboardArrowDown } from 'react-icons/md';
@@ -278,6 +278,10 @@ function MresalatUsersSettings({
     setOpenShowReportForResponderDialog(true);
   };
 
+  const handleReportTemplateRedirection = () => {
+    push(`/reports/create-solo/${formId}`);
+  };
+
   const CustomValueLabel = ({ value }: { value: number }) => {
     const isMark = sliderMarks.some((mark) => mark.value === value);
     return <Box>{isMark ? <MdOutlineKeyboardArrowDown size={25} /> : <span>{value}</span>}</Box>;
@@ -498,12 +502,7 @@ function MresalatUsersSettings({
           />
         </Box>
 
-        <MresalatPayloadPreview
-          formId={formId}
-          cityIds={cityIds}
-          lockedCountPayload={lockedCountPayload}
-          selectedCount={selectedCount}
-        />
+        {/* <MresalatPayloadPreview formId={formId} cityIds={cityIds} lockedCountPayload={lockedCountPayload} selectedCount={selectedCount} /> */}
       </Box>
       <Box
         sx={{
@@ -565,7 +564,7 @@ function MresalatUsersSettings({
               disableRipple
               variant='contained'
               sx={reportDialogActionSx}
-              onClick={() => push('/reports')}>
+              onClick={handleReportTemplateRedirection}>
               برو به قالب گزارش
             </Button>
           }

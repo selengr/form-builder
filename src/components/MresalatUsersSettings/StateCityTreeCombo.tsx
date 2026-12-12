@@ -51,6 +51,7 @@ export default function StateCityTreeCombo({
   disabled?: boolean;
 }) {
   const citiesRef = useRef<CityCache>({});
+  const cityToStateRef = useRef<Record<string, string>>({});
   const inflightRef = useRef<Record<string, Promise<GeoComboItem[] | null>>>({});
   const [anchor, setAnchor] = useState<HTMLElement | null>(null);
   const [query, setQuery] = useState('');
@@ -93,6 +94,9 @@ export default function StateCityTreeCombo({
       }
 
       const cities = readGeoComboList(result.data);
+      cities.forEach((city) => {
+        cityToStateRef.current[city.value] = stateId;
+      });
       citiesRef.current = { ...citiesRef.current, [stateId]: cities };
       setCitiesByState(citiesRef.current);
       return cities;
@@ -121,12 +125,13 @@ export default function StateCityTreeCombo({
   };
 
   const setCitiesSelected = (cities: GeoComboItem[], checked: boolean) => {
-    const next = new Set(selected);
-    cities.forEach((city) => {
-      if (checked) next.add(city.value);
-      else next.delete(city.value);
-    });
-    onChange([...next]);
+    if (!checked) {
+      const next = new Set(selected);
+      cities.forEach((city) => next.delete(city.value));
+      onChange([...next]);
+      return;
+    }
+    onChange(cities.map((city) => city.value));
   };
 
   const toggleState = async (state: GeoComboItem) => {
@@ -137,10 +142,18 @@ export default function StateCityTreeCombo({
     setExpanded((current) => new Set(current).add(state.value));
   };
 
-  const toggleCity = (cityId: string) => {
-    const next = new Set(selected);
-    if (next.has(cityId)) next.delete(cityId);
-    else next.add(cityId);
+  const toggleCity = (cityId: string, stateId: string) => {
+    if (selected.has(cityId)) {
+      const next = new Set(selected);
+      next.delete(cityId);
+      onChange([...next]);
+      return;
+    }
+    const next = new Set<string>();
+    for (const id of selected) {
+      if (cityToStateRef.current[id] === stateId) next.add(id);
+    }
+    next.add(cityId);
     onChange([...next]);
   };
 
@@ -292,7 +305,7 @@ export default function StateCityTreeCombo({
                           <Checkbox
                             size="small"
                             checked={selected.has(city.value)}
-                            onChange={() => toggleCity(city.value)}
+                            onChange={() => toggleCity(city.value, state.value)}
                             inputProps={{ 'aria-label': city.caption }}
                             sx={{ flexShrink: 0, p: 0.5, ml: 'auto' }}
                           />

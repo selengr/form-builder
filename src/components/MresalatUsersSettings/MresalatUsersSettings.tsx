@@ -1,6 +1,6 @@
 'use client';
 import { z } from 'zod';
-import { useMemo, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useRouter } from 'next/navigation';
 import { useForm, useWatch } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -166,6 +166,16 @@ function MresalatUsersSettings({
   }, [filteredCount]);
 
   const showSliderBlock = filteredCount != null && filteredCount > 0 && filtersLocked;
+  const reviewResultsRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!zeroCountMessage && !showSliderBlock) return;
+    const frame = requestAnimationFrame(() => {
+      reviewResultsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [zeroCountMessage, showSliderBlock]);
+
   const canAddToCart = Boolean(
     filtersLocked && lockedCountPayload && filteredCount && filteredCount > 0 && sliderAdjusted && selectedCount > 0,
   );
@@ -457,42 +467,44 @@ function MresalatUsersSettings({
           )}
         </Box>
 
-        {zeroCountMessage && (
-          <Alert severity='error' sx={{ borderRadius: '10px', width: '100%' }}>
-            {zeroCountMessage}
-          </Alert>
-        )}
+        <Box ref={reviewResultsRef} width='100%' sx={{ scrollMarginTop: 8 }}>
+          {zeroCountMessage && (
+            <Alert severity='error' sx={{ borderRadius: '10px', width: '100%' }}>
+              {zeroCountMessage}
+            </Alert>
+          )}
 
-        {showSliderBlock && (
-          <Box display='flex' flexDirection='column' justifyContent='center' alignItems='center' gap='16px' width='100%' px={2}>
-            <Typography fontSize='13px' fontWeight='700' mt={2} textAlign='center'>
-              از تعداد {filteredCount.toLocaleString('fa-IR')} نفر عضو یافت شده، شما {selectedCount.toLocaleString('fa-IR')} نفر را انتخاب کرده‌اید.
+          {showSliderBlock && (
+            <Box display='flex' flexDirection='column' justifyContent='center' alignItems='center' gap='16px' width='100%' px={2}>
+              <Typography fontSize='13px' fontWeight='700' mt={2} textAlign='center'>
+                از تعداد {filteredCount.toLocaleString('fa-IR')} نفر عضو یافت شده، شما {selectedCount.toLocaleString('fa-IR')} نفر را انتخاب کرده‌اید.
+              </Typography>
+              <MyRangeSlider
+                marks={sliderMarks}
+                value={selectedCount}
+                onChange={(_, value) => {
+                  setSliderAdjusted(true);
+                  setSelectedCount(Array.isArray(value) ? value[0] : value);
+                }}
+                valueLabelDisplay='auto'
+                valueLabelFormat={(val: number) => <CustomValueLabel value={val} />}
+                step={1}
+                min={0}
+                max={filteredCount}
+              />
+            </Box>
+          )}
+
+          <Box display='flex' justifyContent='space-between' alignItems='center' width='100%' px={{ xs: 0, sm: 0.5 }} mt={showSliderBlock ? 1 : 0}>
+            <Typography variant='subtitle2' fontWeight={500} fontSize='14px' color='#393939'>
+              نمایش نتیجه به پاسخ دهنده
             </Typography>
-            <MyRangeSlider
-              marks={sliderMarks}
-              value={selectedCount}
-              onChange={(_, value) => {
-                setSliderAdjusted(true);
-                setSelectedCount(Array.isArray(value) ? value[0] : value);
-              }}
-              valueLabelDisplay='auto'
-              valueLabelFormat={(val: number) => <CustomValueLabel value={val} />}
-              step={1}
-              min={0}
-              max={filteredCount}
+            <SwitchButton
+              onChange={handleShowReportForResponder}
+              checked={isShowReportForResponder}
+              disabled={filtersLocked && !showSliderBlock}
             />
           </Box>
-        )}
-
-        <Box display='flex' justifyContent='space-between' alignItems='center' width='100%' px={{ xs: 0, sm: 0.5 }} mt={showSliderBlock ? 1 : 0}>
-          <Typography variant='subtitle2' fontWeight={500} fontSize='14px' color='#393939'>
-            نمایش نتیجه به پاسخ دهنده
-          </Typography>
-          <SwitchButton
-            onChange={handleShowReportForResponder}
-            checked={isShowReportForResponder}
-            disabled={filtersLocked && !showSliderBlock}
-          />
         </Box>
       </Box>
       <Box

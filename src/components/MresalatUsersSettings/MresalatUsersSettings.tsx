@@ -2,7 +2,6 @@
 import { z } from 'zod';
 import { useMemo, useState, type ReactNode } from 'react';
 import { useRouter } from 'next/navigation';
-// import MresalatPayloadPreview from './MresalatPayloadPreview';
 import { useForm, useWatch } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { MdOutlineKeyboardArrowDown } from 'react-icons/md';
@@ -175,9 +174,7 @@ function MresalatUsersSettings({
     filtersLocked && lockedCountPayload && filteredCount && filteredCount > 0 && sliderAdjusted && selectedCount > 0,
   );
 
-  async function onSubmit(values: propertiesFormSchemaType) {
-    console.log(values);
-  }
+  async function onSubmit(_values: propertiesFormSchemaType) {}
 
   const resetReviewState = () => {
     setFiltersLocked(false);
@@ -501,8 +498,6 @@ function MresalatUsersSettings({
             disabled={filtersLocked && !showSliderBlock}
           />
         </Box>
-
-        {/* <MresalatPayloadPreview formId={formId} cityIds={cityIds} lockedCountPayload={lockedCountPayload} selectedCount={selectedCount} /> */}
       </Box>
       <Box
         sx={{

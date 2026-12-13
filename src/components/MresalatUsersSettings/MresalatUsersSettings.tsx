@@ -75,10 +75,6 @@ const reviewButtonSx = {
     bgcolor: '#134a9e',
     boxShadow: 'none',
   },
-  '&.Mui-disabled': {
-    bgcolor: '#A8C0E6',
-    color: '#fff',
-  },
 };
 
 const propertiesSchema = z.object({
@@ -538,6 +534,10 @@ function MresalatUsersSettings({
               bgcolor: 'transparent',
               boxShadow: 'none',
               color: '#1758BA',
+            },
+            '&.Mui-disabled': {
+              borderColor: '#d9d9d9',
+              color: '#b0b0b0',
             },
           }}
           variant='outlined'

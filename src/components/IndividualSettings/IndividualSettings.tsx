@@ -283,7 +283,7 @@ const IndividualSettings: React.FC<IndividualSettingsProps> = ({ handleOpen, for
   }
 
   const handleRedirection = () => {
-    push("/reports")
+    push(`/reports/create-solo/${formId}`)
   }
 
 

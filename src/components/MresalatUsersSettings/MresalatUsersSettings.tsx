@@ -119,7 +119,7 @@ function MresalatUsersSettings({
     },
   });
 
-  const { handleSubmit, reset, getValues, setValue, formState: { isSubmitting } } = methods;
+  const { reset, getValues, setValue, formState: { isSubmitting } } = methods;
   const [isShowReportForResponder, setIsShowReportForResponder] = useState(false);
   const [openShowReportForResponderDialog, setOpenShowReportForResponderDialog] = useState(false);
   const [cityIds, setCityIds] = useState<string[]>([]);
@@ -179,8 +179,6 @@ function MresalatUsersSettings({
   const canAddToCart = Boolean(
     filtersLocked && lockedCountPayload && filteredCount && filteredCount > 0 && sliderAdjusted && selectedCount > 0,
   );
-
-  async function onSubmit(_values: propertiesFormSchemaType) {}
 
   const resetReviewState = () => {
     setFiltersLocked(false);
@@ -299,7 +297,7 @@ function MresalatUsersSettings({
   };
 
   return (
-    <FormProvider methods={methods} onSubmit={handleSubmit(onSubmit)}>
+    <FormProvider methods={methods}>
       <Box
         sx={{
           display: 'flex',

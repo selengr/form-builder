@@ -378,7 +378,7 @@ const MemberSettings: React.FC<MemberSettingsProps> = ({ handleClose, formId, fo
   }
 
   const handleRedirection = () => {
-    push("/reports")
+    push(`/reports/create-solo/${formId}`)
   }
 
   const buttonLabel = () => {

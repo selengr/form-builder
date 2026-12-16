@@ -1,21 +1,14 @@
 'use client';
-import { z } from 'zod';
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useForm, useWatch } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { MdOutlineKeyboardArrowDown } from 'react-icons/md';
-import { Alert, Box, Button, CircularProgress, MenuItem, Typography } from '@mui/material';
+import { Box } from '@mui/material';
 import { toast } from 'sonner';
-import ConfirmDialog from '@/components/confirm-dialog';
-import { SwitchButton } from '../Switch/SwitchButton';
+import FormProvider from '../hook-form';
 import { mresalatMethodCountAction } from '@actions/publish/mresalatMethodCount';
 import { mresalatMethodAddCartAction } from '@actions/publish/mresalatMethodAddCart';
-import { MyRangeSlider } from '../Slider/RangeSlider';
-import FormProvider, { RHFSelect } from '../hook-form';
-import StateCityTreeCombo from './StateCityTreeCombo';
-import MresalatBirthDateRangeField from './MresalatBirthDateRangeField';
-import { useMresalatProfileCombos } from './useMresalatProfileCombos';
 import {
   buildMresalatAddCartPayload,
   buildMresalatMethodCountPayload,
@@ -25,74 +18,11 @@ import {
   type MresalatMethodCountPayload,
 } from './buildMresalatMethodCountPayload';
 import { parseMresalatFilteredCount } from './parseMresalatFilteredCount';
-
-const selectFieldSx = {
-  '& .MuiInputBase-root': {
-    bgcolor: '#fff',
-  },
-};
-
-const MRESALAT_GENDER_OPTIONS = [
-  { value: 'MALE', label: 'مرد' },
-  { value: 'FEMALE', label: 'زن' },
-] as const;
-
-const MRESALAT_MARITAL_STATUS_OPTIONS = [
-  { value: 'SINGLE', label: 'مجرد' },
-  { value: 'MARRIED', label: 'متاهل' },
-] as const;
-
-const reportDialogActionSx = {
-  height: '50px',
-  fontWeight: '400',
-  fontSize: '15px',
-  borderRadius: '10px',
-  boxShadow: 'none',
-  bgcolor: '#1758BA',
-  borderColor: '#1758BA',
-  '&:hover': { bgcolor: '#0F4C8A' },
-};
-
-function ButtonBusyLabel({ busy, busyText, children }: { busy: boolean; busyText: string; children: ReactNode }) {
-  if (!busy) return <>{children}</>;
-  return (
-    <Box component='span' sx={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 1.25 }}>
-      <CircularProgress size={18} thickness={4.5} sx={{ color: 'inherit' }} />
-      <Box component='span'>{busyText}</Box>
-    </Box>
-  );
-}
-
-const reviewButtonSx = {
-  bgcolor: '#1758BA',
-  height: '52px',
-  color: 'white',
-  fontSize: { xs: '14px', sm: '16px' },
-  fontWeight: '700',
-  borderRadius: '12px',
-  boxShadow: 'none',
-  '&.MuiButtonBase-root:hover, &.MuiButtonBase-root:active': {
-    bgcolor: '#134a9e',
-    boxShadow: 'none',
-  },
-};
-
-const propertiesSchema = z.object({
-  city: z.string().optional(),
-  education: z.string().optional(),
-  startDate: z.string().optional(),
-  endDate: z.string().optional(),
-  gender: z.string().optional(),
-  job: z.string().optional(),
-  maritalStatus: z.string().optional(),
-  showReportForResponder: z.boolean().default(false),
-});
-
-type propertiesFormSchemaType = z.infer<typeof propertiesSchema>;
-
-type MresalatFormData = {
-  isCreatedSoloReport?: boolean | null;
-};
+import MresalatFilterFields from './MresalatFilterFields';
+import MresalatReviewPanel from './MresalatReviewPanel';
+import MresalatSettingsFooter from './MresalatSettingsFooter';
+import { mresalatPropertiesSchema, type MresalatFormData } from './mresalatFormSchema';
+import { useMresalatProfileCombos } from './useMresalatProfileCombos';
 
 function MresalatUsersSettings({
   handleOpen,
@@ -104,8 +34,8 @@ function MresalatUsersSettings({
   formData?: MresalatFormData;
 }) {
   const { push } = useRouter();
-  const methods = useForm<propertiesFormSchemaType>({
-    resolver: zodResolver(propertiesSchema),
+  const methods = useForm({
+    resolver: zodResolver(mresalatPropertiesSchema),
     mode: 'onChange',
     defaultValues: {
       city: '',
@@ -187,10 +117,6 @@ function MresalatUsersSettings({
     setSliderAdjusted(false);
     setZeroCountMessage(null);
     setLockedCountPayload(null);
-  };
-
-  const handleRefreshFilters = () => {
-    resetReviewState();
   };
 
   const handleReview = async () => {
@@ -283,9 +209,9 @@ function MresalatUsersSettings({
     push(`/reports/create-solo/${formId}`);
   };
 
-  const CustomValueLabel = ({ value }: { value: number }) => {
-    const isMark = sliderMarks.some((mark) => mark.value === value);
-    return <Box>{isMark ? <MdOutlineKeyboardArrowDown size={25} /> : <span>{value}</span>}</Box>;
+  const sliderValueLabelFormat = (val: number) => {
+    const isMark = sliderMarks.some((mark) => mark.value === val);
+    return <Box>{isMark ? <MdOutlineKeyboardArrowDown size={25} /> : <span>{val}</span>}</Box>;
   };
 
   const handleDialogCancel = () => {
@@ -312,269 +238,45 @@ function MresalatUsersSettings({
           marginY: 2,
           gap: 1,
         }}>
-        <Box display='flex' gap={1} width='100%'>
-          <Box display='flex' flexDirection='column' gap='8px' sx={{ width: { xs: '100%', sm: 'calc(75% - 20px)' }, flexShrink: 0 }}>
-            <Typography variant='subtitle2' fontWeight='700'>
-              استان و شهر:
-            </Typography>
-            <StateCityTreeCombo value={cityIds} onChange={setCityIds} disabled={filtersLocked} />
-          </Box>
-          <Box display='flex' flexDirection='column' gap='8px' sx={{ width: { xs: '100%', sm: 'calc(25% + 20px)' }, flexShrink: 0 }}>
-            <Box display='flex' flexDirection='column' gap='8px' width='100%'>
-              <Typography variant='subtitle2' fontWeight='700'>
-                تحصیلات:
-              </Typography>
-              <Box
-                sx={{
-                  display: 'flex',
-                  flexDirection: 'column',
-                  height: '100%',
-                  direction: 'ltr',
-                  width: '100%',
-                  paddingX: 0.5,
-                  '& .MuiFormControl-root, & .MuiInputBase-root': {
-                    borderRadius: '10px',
-                  },
-                }}>
-                <RHFSelect
-                  disabled={educationLoading || filtersLocked}
-                  fullWidth
-                  name='education'
-                  sx={selectFieldSx}>
-                  <MenuItem value=''>انتخاب کنید</MenuItem>
-                  {educationOptions.map((item) => (
-                    <MenuItem key={item.value} value={item.value}>
-                      {item.label}
-                    </MenuItem>
-                  ))}
-                </RHFSelect>
-              </Box>
-            </Box>
-          </Box>
-        </Box>
-        <MresalatBirthDateRangeField disabled={filtersLocked} />
-        <Box display='flex' gap={1} width='100%' flexWrap='wrap'>
-          <Box display='flex' flexDirection='column' gap='8px' width='100%' flex={1} minWidth={{ xs: '100%', sm: 'calc(33% - 6px)' }}>
-            <Typography variant='subtitle2' fontWeight='700'>
-              جنسیت:
-            </Typography>
-            <Box
-              sx={{
-                display: 'flex',
-                flexDirection: 'column',
-                height: '100%',
-                direction: 'ltr',
-                width: '100%',
-                paddingX: 0.5,
-                '& .MuiFormControl-root, & .MuiInputBase-root': {
-                  borderRadius: '10px',
-                },
-              }}>
-              <RHFSelect disabled={filtersLocked} fullWidth name='gender' sx={selectFieldSx}>
-                <MenuItem value=''>انتخاب کنید</MenuItem>
-                {MRESALAT_GENDER_OPTIONS.map((item) => (
-                  <MenuItem key={item.value} value={item.value}>
-                    {item.label}
-                  </MenuItem>
-                ))}
-              </RHFSelect>
-            </Box>
-          </Box>
-          <Box display='flex' flexDirection='column' gap='8px' width='100%' flex={1} minWidth={{ xs: '100%', sm: 'calc(33% - 6px)' }}>
-            <Typography variant='subtitle2' fontWeight='700'>
-              شغل:
-            </Typography>
-            <Box
-              sx={{
-                display: 'flex',
-                flexDirection: 'column',
-                height: '100%',
-                direction: 'ltr',
-                width: '100%',
-                paddingX: 0.5,
-                '& .MuiFormControl-root, & .MuiInputBase-root': {
-                  borderRadius: '10px',
-                },
-              }}>
-              <RHFSelect disabled={jobLoading || filtersLocked} fullWidth name='job' sx={selectFieldSx}>
-                <MenuItem value=''>انتخاب کنید</MenuItem>
-                {jobOptions.map((item) => (
-                  <MenuItem key={item.value} value={item.value}>
-                    {item.label}
-                  </MenuItem>
-                ))}
-              </RHFSelect>
-            </Box>
-          </Box>
-          <Box display='flex' flexDirection='column' gap='8px' width='100%' flex={1} minWidth={{ xs: '100%', sm: 'calc(33% - 6px)' }}>
-            <Typography variant='subtitle2' fontWeight='700'>
-              وضعیت تاهل:
-            </Typography>
-            <Box
-              sx={{
-                display: 'flex',
-                flexDirection: 'column',
-                height: '100%',
-                direction: 'ltr',
-                width: '100%',
-                paddingX: 0.5,
-                '& .MuiFormControl-root, & .MuiInputBase-root': {
-                  borderRadius: '10px',
-                },
-              }}>
-              <RHFSelect disabled={filtersLocked} fullWidth name='maritalStatus' sx={selectFieldSx}>
-                <MenuItem value=''>انتخاب کنید</MenuItem>
-                {MRESALAT_MARITAL_STATUS_OPTIONS.map((item) => (
-                  <MenuItem key={item.value} value={item.value}>
-                    {item.label}
-                  </MenuItem>
-                ))}
-              </RHFSelect>
-            </Box>
-          </Box>
-        </Box>
-
-        <Box width='100%' mt={3} mb={1.5} px={{ xs: 0, sm: 0.5 }}>
-          {filtersLocked ? (
-            <Button
-              fullWidth
-              variant='outlined'
-              disabled={countLoading}
-              onClick={handleRefreshFilters}
-              sx={{
-                ...reviewButtonSx,
-                bgcolor: '#fff',
-                color: '#1758BA',
-                borderColor: '#1758BA',
-                borderWidth: '2px',
-                '&.MuiButtonBase-root:hover': { bgcolor: '#F7FAFF', borderColor: '#1758BA' },
-              }}>
-              تازه‌سازی
-            </Button>
-          ) : (
-            <Button
-              fullWidth
-              variant='contained'
-              disabled={!hasActiveFilter || countLoading || dateRangeInvalid}
-              onClick={handleReview}
-              sx={reviewButtonSx}>
-              <ButtonBusyLabel busy={countLoading} busyText='در حال بررسی…'>
-                بررسی
-              </ButtonBusyLabel>
-            </Button>
-          )}
-        </Box>
-
-        <Box ref={reviewResultsRef} width='100%' sx={{ scrollMarginTop: 8 }}>
-          {zeroCountMessage && (
-            <Alert severity='error' sx={{ borderRadius: '10px', width: '100%' }}>
-              {zeroCountMessage}
-            </Alert>
-          )}
-
-          {showSliderBlock && (
-            <Box display='flex' flexDirection='column' justifyContent='center' alignItems='center' gap='16px' width='100%' px={2}>
-              <Typography fontSize='13px' fontWeight='700' mt={2} textAlign='center'>
-                از تعداد {filteredCount.toLocaleString('fa-IR')} نفر عضو یافت شده، شما {selectedCount.toLocaleString('fa-IR')} نفر را انتخاب کرده‌اید.
-              </Typography>
-              <MyRangeSlider
-                marks={sliderMarks}
-                value={selectedCount}
-                onChange={(_, value) => {
-                  setSliderAdjusted(true);
-                  setSelectedCount(Array.isArray(value) ? value[0] : value);
-                }}
-                valueLabelDisplay='auto'
-                valueLabelFormat={(val: number) => <CustomValueLabel value={val} />}
-                step={1}
-                min={0}
-                max={filteredCount}
-              />
-            </Box>
-          )}
-
-          <Box display='flex' justifyContent='space-between' alignItems='center' width='100%' px={{ xs: 0, sm: 0.5 }} mt={showSliderBlock ? 1 : 0}>
-            <Typography variant='subtitle2' fontWeight={500} fontSize='14px' color='#393939'>
-              نمایش نتیجه به پاسخ دهنده
-            </Typography>
-            <SwitchButton
-              onChange={handleShowReportForResponder}
-              checked={isShowReportForResponder}
-              disabled={filtersLocked && !showSliderBlock}
-            />
-          </Box>
-        </Box>
-      </Box>
-      <Box
-        sx={{
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          gap: '16px',
-          paddingX: '16px',
-          width: '100%',
-          marginTop: '24px',
-          marginBottom: '15px',
-        }}>
-        <Button
-          type='button'
-          fullWidth
-          variant='contained'
-          disabled={!canAddToCart || cartLoading}
-          onClick={handleAddToCart}
-          sx={reviewButtonSx}>
-          <ButtonBusyLabel busy={cartLoading} busyText='در حال افزودن…'>
-            افزودن به سبد خرید
-          </ButtonBusyLabel>
-        </Button>
-        <Button
-          disabled={isSubmitting}
-          type='button'
-          fullWidth
-          className='text-[16px] text-[#1758BA]'
-          sx={{
-            height: '54px',
-            fontWeight: '700',
-            borderRadius: '10px',
-            fontSize: '16px',
-            color: '#1758BA',
-            borderColor: '#1758BA',
-            bgcolor: 'white',
-            '&.MuiButtonBase-root:hover': {
-              bgcolor: 'transparent',
-              boxShadow: 'none',
-              color: '#1758BA',
-            },
-            '&.Mui-disabled': {
-              borderColor: '#d9d9d9',
-              color: '#b0b0b0',
-            },
-          }}
-          variant='outlined'
-          onClick={handleDialogCancel}>
-          انصراف
-        </Button>
-      </Box>
-      {openShowReportForResponderDialog && (
-        <ConfirmDialog
-          content='تا زمانی که قالب گزارش انفرادی نساخته باشید نمی‌توانید این تیک را بزنید'
-          open={openShowReportForResponderDialog}
-          title='اخطار'
-          onClose={() => setOpenShowReportForResponderDialog(false)}
-          cancelText='انصراف'
-          action={
-            <Button
-              type='button'
-              fullWidth
-              disableRipple
-              variant='contained'
-              sx={reportDialogActionSx}
-              onClick={handleReportTemplateRedirection}>
-              برو به قالب گزارش
-            </Button>
-          }
+        <MresalatFilterFields
+          cityIds={cityIds}
+          onCityIdsChange={setCityIds}
+          filtersLocked={filtersLocked}
+          educationOptions={educationOptions}
+          jobOptions={jobOptions}
+          educationLoading={educationLoading}
+          jobLoading={jobLoading}
         />
-      )}
+        <MresalatReviewPanel
+          ref={reviewResultsRef}
+          filtersLocked={filtersLocked}
+          countLoading={countLoading}
+          hasActiveFilter={hasActiveFilter}
+          dateRangeInvalid={dateRangeInvalid}
+          onRefreshFilters={resetReviewState}
+          onReview={handleReview}
+          zeroCountMessage={zeroCountMessage}
+          showSliderBlock={showSliderBlock}
+          filteredCount={filteredCount ?? 0}
+          selectedCount={selectedCount}
+          onSelectedCountChange={setSelectedCount}
+          onSliderAdjusted={() => setSliderAdjusted(true)}
+          sliderMarks={sliderMarks}
+          sliderValueLabelFormat={sliderValueLabelFormat}
+          onShowReportForResponder={handleShowReportForResponder}
+          isShowReportForResponder={isShowReportForResponder}
+        />
+      </Box>
+      <MresalatSettingsFooter
+        canAddToCart={canAddToCart}
+        cartLoading={cartLoading}
+        onAddToCart={handleAddToCart}
+        isSubmitting={isSubmitting}
+        onCancel={handleDialogCancel}
+        reportDialogOpen={openShowReportForResponderDialog}
+        onReportDialogClose={() => setOpenShowReportForResponderDialog(false)}
+        onReportTemplateRedirection={handleReportTemplateRedirection}
+      />
     </FormProvider>
   );
 }

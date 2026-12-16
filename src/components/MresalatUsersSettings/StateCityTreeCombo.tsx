@@ -124,13 +124,28 @@ export default function StateCityTreeCombo({
     if (!citiesByState[stateId]) await loadCities(stateId);
   };
 
-  const setCitiesSelected = (cities: GeoComboItem[], checked: boolean) => {
+  const hasSelectionInOtherState = (stateId: string) => {
+    for (const id of selected) {
+      const owner = cityToStateRef.current[id];
+      if (owner && owner !== stateId) return true;
+    }
+    return false;
+  };
+
+  const notifySingleStateOnly = (stateId: string) => {
+    if (hasSelectionInOtherState(stateId)) {
+      toast.info('فقط یک استان قابل انتخاب است؛ انتخاب استان قبلی پاک شد.');
+    }
+  };
+
+  const setCitiesSelected = (cities: GeoComboItem[], checked: boolean, stateId: string) => {
     if (!checked) {
       const next = new Set(selected);
       cities.forEach((city) => next.delete(city.value));
       onChange([...next]);
       return;
     }
+    notifySingleStateOnly(stateId);
     onChange(cities.map((city) => city.value));
   };
 
@@ -138,7 +153,8 @@ export default function StateCityTreeCombo({
     const cities = citiesByState[state.value] ?? (await loadCities(state.value));
     if (!cities) return;
     const allSelected = cities.length > 0 && cities.every((city) => selected.has(city.value));
-    setCitiesSelected(cities, !allSelected);
+    if (!allSelected) notifySingleStateOnly(state.value);
+    setCitiesSelected(cities, !allSelected, state.value);
     setExpanded((current) => new Set(current).add(state.value));
   };
 
@@ -149,6 +165,7 @@ export default function StateCityTreeCombo({
       onChange([...next]);
       return;
     }
+    notifySingleStateOnly(stateId);
     const next = new Set<string>();
     for (const id of selected) {
       if (cityToStateRef.current[id] === stateId) next.add(id);

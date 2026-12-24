@@ -1,7 +1,7 @@
 'use client';
 import { z } from 'zod';
 import { toast } from 'sonner';
-import { useForm } from 'react-hook-form';
+import { useForm, useWatch } from 'react-hook-form';
 import { useCallback, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { IoShareSocialSharp } from 'react-icons/io5';
@@ -105,8 +105,13 @@ export default function GeneralSettings({ handleOpen, formId, formData }: Genera
     reset,
     setValue,
     getValues,
+    control,
     formState: { isSubmitting, isDirty },
   } = methods;
+
+  const capacityPublicLink = useWatch({ control, name: 'capacityPublicLink' }) ?? 0;
+  const isCartSubmit = capacityPublicLink > 0;
+  const canSubmit = isDirty && !isSubmitting;
 
   const onSubmit = useCallback(
     async (values: PropertiesFormSchemaType) => {
@@ -150,12 +155,13 @@ export default function GeneralSettings({ handleOpen, formId, formData }: Genera
   const handleCancel = useCallback(() => {
     handleOpen();
     reset();
-  }, [handleOpen, reset]);
+    setIsShowReportForResponder(Boolean(formData?.showReportForResponder));
+  }, [handleOpen, reset, formData?.showReportForResponder]);
 
   const handleShowReportForResponder = () => {
     if (formData.isCreatedSoloReport) {
       const currentValue = getValues("showReportForResponder");
-      setValue("showReportForResponder", !currentValue, { shouldDirty: false });
+      setValue('showReportForResponder', !currentValue, { shouldDirty: true });
       setIsShowReportForResponder((prev) => !prev)
     } else {
       setOpenShowReportForResponderDialog(true)
@@ -287,7 +293,7 @@ export default function GeneralSettings({ handleOpen, formId, formData }: Genera
           type='submit'
           fullWidth
           variant='contained'
-          disabled={isSubmitting}
+          disabled={!canSubmit}
           loading={isSubmitting}
           sx={{
             bgcolor: 'primary.main',
@@ -301,10 +307,12 @@ export default function GeneralSettings({ handleOpen, formId, formData }: Genera
               bgcolor: 'primary.dark',
               boxShadow: 'none',
             },
+            '&.Mui-disabled': {
+              bgcolor: 'action.disabledBackground',
+              color: 'action.disabled',
+            },
           }}>
-          {methods.watch('capacityPublicLink') > 0
-            ? 'افزودن به سبد خرید'
-            : 'اعمال تغییرات'}
+          {isCartSubmit ? 'افزودن به سبد خرید' : 'اعمال تغییرات'}
         </Button>
 
         <Button
@@ -323,6 +331,10 @@ export default function GeneralSettings({ handleOpen, formId, formData }: Genera
             '&:hover': {
               bgcolor: 'action.hover',
               borderColor: 'primary.main',
+            },
+            '&.Mui-disabled': {
+              borderColor: '#d9d9d9',
+              color: '#b0b0b0',
             },
           }}>
           بستن

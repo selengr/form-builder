@@ -13,30 +13,25 @@ import FormProvider, { RHFCheckBox, RHFTextField } from '../hook-form';
 
 // components
 import { SwitchButton } from '../Switch/SwitchButton';
-import ConfirmDialog from '@/components/confirm-dialog';
-
+import SoloReportRequiredDialog from '../PublishSettingsDialog/SoloReportRequiredDialog';
 import Share from '../share-media/Share';
 import CopyToClipboardButton from '../clipboard-button/CopyToClipBoardButton';
 import { publishPublicMethodAction } from '@actions/publish/publicMethod';
 
-const buttonStylesAlert = {
-  height: '50px',
-  fontWeight: '400',
-  fontSize: '15px',
-  borderRadius: '10px',
-  boxShadow: 'none',
-  transition: 'background-color 0.3s, border-color 0.3s',
-  bgcolor: '#1758BA',
-  borderColor: '#1758BA',
-  '&:hover': {
-    bgcolor: '#0F4C8A',
-  },
-  '&:active': {
-    bgcolor: '#0A3A6A',
-  },
-};
-
 const DEFAULT_LINK = `${process.env.NEXT_PUBLIC_MBZ_DOMAIN}form`;
+
+function parseCapacityPublicLink(value: unknown) {
+  if (value === '' || value === null || value === undefined) return undefined;
+  if (typeof value === 'number') return Number.isNaN(value) ? undefined : value;
+  if (typeof value === 'string') {
+    const trimmed = value.trim();
+    if (trimmed === '') return undefined;
+    const parsed = Number(trimmed);
+    return Number.isNaN(parsed) ? undefined : parsed;
+  }
+  return undefined;
+}
+
 const propertiesSchema = z.object({
   link: z
     .string()
@@ -44,7 +39,15 @@ const propertiesSchema = z.object({
     .transform((value) => value.replace(/\s+/g, ' '))
     .pipe(z.string()),
   publicationMainPageMethod: z.boolean(),
-  capacityPublicLink: z.number().min(0),
+  capacityPublicLink: z.preprocess(
+    (value) => parseCapacityPublicLink(value),
+    z
+      .number({
+        required_error: 'ظرفیت را وارد کنید',
+        invalid_type_error: 'ظرفیت را وارد کنید',
+      })
+      .min(0, 'ظرفیت نمی‌تواند منفی باشد'),
+  ),
   showReportForResponder: z.boolean(),
 });
 

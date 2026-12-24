@@ -17,30 +17,12 @@ import { IUserGroupMemmerInfo } from '@/types/setting';
 // components
 import { SearchBoxItem } from '../ListGrid/ListGrid';
 import { SwitchButton } from '../Switch/SwitchButton';
-import ConfirmDialog from '@/components/confirm-dialog';
+import SoloReportRequiredDialog from '../PublishSettingsDialog/SoloReportRequiredDialog';
 import { RemoveGroupConfirmModal } from '../GroupSettings/RemoveConfirmDialog';
 import { PublishListRowsSkeleton } from '../PublishSettingsDialog/PublishListSkeleton';
 import { publishSoloMethodAction } from '@actions/publish/soloMethod';
 import { cancelMemberAllocationAction } from '@actions/publish/memberAllocation';
 import { useFetchMembersSetting } from "../GroupSettings/hook/useFetchMembersSetting"
-
-const buttonStylesAlert = {
-  height: '50px',
-  fontWeight: '400',
-  fontSize: '15px',
-  borderRadius: '10px',
-  boxShadow: 'none',
-  transition: 'background-color 0.3s, border-color 0.3s',
-  bgcolor: '#1758BA',
-  borderColor: '#1758BA',
-  '&:hover': {
-    bgcolor: '#0F4C8A',
-  },
-  '&:active': {
-    bgcolor: '#0A3A6A',
-  },
-};
-
 
 interface IndividualSettingsProps {
   handleOpen: () => void;
@@ -278,13 +260,10 @@ const IndividualSettings: React.FC<IndividualSettingsProps> = ({ handleOpen, for
     }
   }
 
-  const toggleConfirm = () => {
-    setOpenShowReportForResponderDialog((prev) => !prev)
-  }
-
   const handleRedirection = () => {
-    push(`/reports/create-solo/${formId}`)
-  }
+    setOpenShowReportForResponderDialog(false);
+    push(`/reports/create-solo/${formId}`);
+  };
 
 
   const handleToggleGroup = (member: IUserGroupMemmerInfo) => {
@@ -543,22 +522,11 @@ const IndividualSettings: React.FC<IndividualSettingsProps> = ({ handleOpen, for
             </Button>
           </Box>
         </Box>
-        {openShowReportForResponderDialog && <ConfirmDialog
-          content='تا زمانی که قالب گزارش انفرادی نساخته باشید نمیتواند این تیک را بزند '
+        <SoloReportRequiredDialog
           open={openShowReportForResponderDialog}
-          title='اخطار'
-          onClose={toggleConfirm}
-          cancelText='انصراف'
-          action={
-            <Button type='submit' fullWidth disableRipple variant='contained'
-              sx={{ ...buttonStylesAlert }}
-              onClick={handleRedirection}
-            >
-              برو به قالب گزارش
-            </Button>
-          }
+          onClose={() => setOpenShowReportForResponderDialog(false)}
+          onGoToReport={handleRedirection}
         />
-        }
         {openRemoveConfirmDialog && <RemoveGroupConfirmModal
           open={openRemoveConfirmDialog}
           onClose={() => setOpenRemoveConfirmDialog(false)}

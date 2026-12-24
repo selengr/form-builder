@@ -1,9 +1,9 @@
 'use client';
 
 import { Box, Button } from '@mui/material';
-import ConfirmDialog from '@/components/confirm-dialog';
+import SoloReportRequiredDialog from '../PublishSettingsDialog/SoloReportRequiredDialog';
 import MresalatButtonBusyLabel from './MresalatButtonBusyLabel';
-import { mresalatCancelOutlinedSx, mresalatContainedPrimarySx, mresalatReportDialogActionSx } from './mresalatUiStyles';
+import { mresalatCancelOutlinedSx, mresalatContainedPrimarySx } from './mresalatUiStyles';
 
 export default function MresalatSettingsFooter({
   canAddToCart,
@@ -59,26 +59,11 @@ export default function MresalatSettingsFooter({
           انصراف
         </Button>
       </Box>
-      {reportDialogOpen && (
-        <ConfirmDialog
-          content='تا زمانی که قالب گزارش انفرادی نساخته باشید نمی‌توانید این تیک را بزنید'
-          open={reportDialogOpen}
-          title='اخطار'
-          onClose={onReportDialogClose}
-          cancelText='انصراف'
-          action={
-            <Button
-              type='button'
-              fullWidth
-              disableRipple
-              variant='contained'
-              sx={mresalatReportDialogActionSx}
-              onClick={onReportTemplateRedirection}>
-              برو به قالب گزارش
-            </Button>
-          }
-        />
-      )}
+      <SoloReportRequiredDialog
+        open={reportDialogOpen}
+        onClose={onReportDialogClose}
+        onGoToReport={onReportTemplateRedirection}
+      />
     </>
   );
 }

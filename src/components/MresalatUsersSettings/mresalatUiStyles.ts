@@ -56,14 +56,3 @@ export const mresalatCancelOutlinedSx = {
     color: '#b0b0b0',
   },
 };
-
-export const mresalatReportDialogActionSx = {
-  height: '50px',
-  fontWeight: '400',
-  fontSize: '15px',
-  borderRadius: '10px',
-  boxShadow: 'none',
-  bgcolor: '#1758BA',
-  borderColor: '#1758BA',
-  '&:hover': { bgcolor: '#0F4C8A' },
-};

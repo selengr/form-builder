@@ -109,12 +109,13 @@ export default function GeneralSettings({ handleOpen, formId, formData }: Genera
     setValue,
     getValues,
     control,
-    formState: { isSubmitting, isDirty },
+    formState: { isSubmitting, isDirty, isValid },
   } = methods;
 
-  const capacityPublicLink = useWatch({ control, name: 'capacityPublicLink' }) ?? 0;
-  const isCartSubmit = capacityPublicLink > 0;
-  const canSubmit = isDirty && !isSubmitting;
+  const capacityPublicLink = useWatch({ control, name: 'capacityPublicLink' });
+  const capacityNumber = typeof capacityPublicLink === 'number' && !Number.isNaN(capacityPublicLink) ? capacityPublicLink : 0;
+  const isCartSubmit = capacityNumber > 0;
+  const canSubmit = isDirty && isValid && !isSubmitting;
 
   const onSubmit = useCallback(
     async (values: PropertiesFormSchemaType) => {
@@ -171,13 +172,10 @@ export default function GeneralSettings({ handleOpen, formId, formData }: Genera
     }
   }
 
-  const toggleConfirm = () => {
-    setOpenShowReportForResponderDialog((prev) => !prev)
-  }
-
   const handleRedirection = () => {
-    push(`/reports/create-solo/${formId}`)
-  }
+    setOpenShowReportForResponderDialog(false);
+    push(`/reports/create-solo/${formId}`);
+  };
 
   return (
     <FormProvider methods={methods} onSubmit={handleSubmit(onSubmit)}>
@@ -229,18 +227,21 @@ export default function GeneralSettings({ handleOpen, formId, formData }: Genera
             <Typography fontWeight={700} fontSize='14px'>
               ظرفیت:
             </Typography>
-            {/*<Typography fontWeight={400} fontSize='12px' color='text.secondary'>*/}
-            {/*  ظرفیت از پیش موجود 100 نفر*/}
-            {/*</Typography>*/}
             <RHFTextField
               type='number'
               name='capacityPublicLink'
+              helperText=' '
               inputProps={{ min: 0, style: { textAlign: 'center' } }}
+              FormHelperTextProps={{ sx: { minHeight: 20 } }}
               sx={{
                 '& .MuiInputBase-root': {
                   borderRadius: '10px',
                   fontWeight: 600,
                   height: 42,
+                },
+                '& .MuiFormHelperText-root': {
+                  minHeight: 20,
+                  marginX: 0,
                 },
               }}
             />
@@ -344,20 +345,10 @@ export default function GeneralSettings({ handleOpen, formId, formData }: Genera
         </Button>
       </Box>
 
-      <ConfirmDialog
-        content='تا زمانی که قالب گزارش انفرادی نساخته باشید نمیتواند این تیک را بزند '
+      <SoloReportRequiredDialog
         open={openShowReportForResponderDialog}
-        title='اخطار'
-        onClose={toggleConfirm}
-        cancelText='انصراف'
-        action={
-          <Button type='submit' fullWidth disableRipple variant='contained'
-            sx={{ ...buttonStylesAlert }}
-            onClick={handleRedirection}
-          >
-            برو به قالب گزارش
-          </Button>
-        }
+        onClose={() => setOpenShowReportForResponderDialog(false)}
+        onGoToReport={handleRedirection}
       />
     </FormProvider>
   );

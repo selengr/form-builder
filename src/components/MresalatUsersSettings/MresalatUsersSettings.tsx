@@ -206,6 +206,7 @@ function MresalatUsersSettings({
   };
 
   const handleReportTemplateRedirection = () => {
+    setOpenShowReportForResponderDialog(false);
     push(`/reports/create-solo/${formId}`);
   };
 

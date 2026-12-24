@@ -19,7 +19,7 @@ import FormProvider from "../hook-form/FormProvider"
 import type { SearchBoxItem } from "../ListGrid/ListGrid"
 // components
 import { SwitchButton } from "../Switch/SwitchButton"
-import ConfirmDialog from "@/components/confirm-dialog"
+import SoloReportRequiredDialog from "../PublishSettingsDialog/SoloReportRequiredDialog"
 import { RemoveGroupConfirmModal } from "./RemoveConfirmDialog"
 import { PublishListRowsSkeleton } from "../PublishSettingsDialog/PublishListSkeleton"
 // hook
@@ -32,22 +32,6 @@ import {
   newMemberAllocationAction,
 } from "@actions/publish/memberAllocation"
 
-const buttonStylesAlert = {
-  height: "50px",
-  fontWeight: "400",
-  fontSize: "15px",
-  borderRadius: "10px",
-  boxShadow: "none",
-  transition: "background-color 0.3s, border-color 0.3s",
-  bgcolor: "#1758BA",
-  borderColor: "#1758BA",
-  "&:hover": {
-    bgcolor: "#0F4C8A",
-  },
-  "&:active": {
-    bgcolor: "#0A3A6A",
-  },
-}
 
 const groupFormSchema = z.object({
   memberId: z.array(z.number()).min(0, "حداقل یک عضو را انتخاب کنید."),
@@ -373,11 +357,8 @@ const MemberSettings: React.FC<MemberSettingsProps> = ({ handleClose, formId, fo
     }
   }
 
-  const toggleConfirm = () => {
-    setOpenShowReportForResponderDialog((prev) => !prev)
-  }
-
   const handleRedirection = () => {
+    setOpenShowReportForResponderDialog(false)
     push(`/reports/create-solo/${formId}`)
   }
 
@@ -593,24 +574,10 @@ const MemberSettings: React.FC<MemberSettingsProps> = ({ handleClose, formId, fo
             </Button>
           </Box>
         </Box>
-        <ConfirmDialog
-          content="تا زمانی که قالب گزارش انفرادی نساخته باشید نمیتواند این تیک را بزند "
+        <SoloReportRequiredDialog
           open={openShowReportForResponderDialog}
-          title="اخطار"
-          onClose={toggleConfirm}
-          cancelText="انصراف"
-          action={
-            <Button
-              type="submit"
-              fullWidth
-              disableRipple
-              variant="contained"
-              sx={{ ...buttonStylesAlert }}
-              onClick={handleRedirection}
-            >
-              برو به قالب گزارش
-            </Button>
-          }
+          onClose={() => setOpenShowReportForResponderDialog(false)}
+          onGoToReport={handleRedirection}
         />
       </FormProvider>
       {openRemoveConfirmDialog && <RemoveGroupConfirmModal

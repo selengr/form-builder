@@ -18,6 +18,7 @@ import { IUserGroupMemmerInfo } from '@/types/setting';
 import { SearchBoxItem } from '../ListGrid/ListGrid';
 import { SwitchButton } from '../Switch/SwitchButton';
 import SoloReportRequiredDialog from '../PublishSettingsDialog/SoloReportRequiredDialog';
+import { savePublishSettingsResume } from '../PublishSettingsDialog/publishSettingsResume';
 import { RemoveGroupConfirmModal } from '../GroupSettings/RemoveConfirmDialog';
 import { PublishListRowsSkeleton } from '../PublishSettingsDialog/PublishListSkeleton';
 import { publishSoloMethodAction } from '@actions/publish/soloMethod';
@@ -262,6 +263,7 @@ const IndividualSettings: React.FC<IndividualSettingsProps> = ({ handleOpen, for
 
   const handleRedirection = () => {
     setOpenShowReportForResponderDialog(false);
+    savePublishSettingsResume(formId, 'individual');
     push(`/reports/create-solo/${formId}`);
   };
 

@@ -23,6 +23,7 @@ import MresalatReviewPanel from './MresalatReviewPanel';
 import MresalatSettingsFooter from './MresalatSettingsFooter';
 import { mresalatPropertiesSchema, type MresalatFormData } from './mresalatFormSchema';
 import { useMresalatProfileCombos } from './useMresalatProfileCombos';
+import { savePublishSettingsResume } from '../PublishSettingsDialog/publishSettingsResume';
 
 function MresalatUsersSettings({
   handleOpen,
@@ -207,6 +208,7 @@ function MresalatUsersSettings({
 
   const handleReportTemplateRedirection = () => {
     setOpenShowReportForResponderDialog(false);
+    savePublishSettingsResume(formId, 'mresalat');
     push(`/reports/create-solo/${formId}`);
   };
 

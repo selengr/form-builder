@@ -14,6 +14,7 @@ import FormProvider, { RHFCheckBox, RHFTextField } from '../hook-form';
 // components
 import { SwitchButton } from '../Switch/SwitchButton';
 import SoloReportRequiredDialog from '../PublishSettingsDialog/SoloReportRequiredDialog';
+import { savePublishSettingsResume } from '../PublishSettingsDialog/publishSettingsResume';
 import Share from '../share-media/Share';
 import CopyToClipboardButton from '../clipboard-button/CopyToClipBoardButton';
 import { publishPublicMethodAction } from '@actions/publish/publicMethod';
@@ -174,6 +175,7 @@ export default function GeneralSettings({ handleOpen, formId, formData }: Genera
 
   const handleRedirection = () => {
     setOpenShowReportForResponderDialog(false);
+    savePublishSettingsResume(formId, 'general');
     push(`/reports/create-solo/${formId}`);
   };
 

@@ -20,6 +20,7 @@ import type { SearchBoxItem } from "../ListGrid/ListGrid"
 // components
 import { SwitchButton } from "../Switch/SwitchButton"
 import SoloReportRequiredDialog from "../PublishSettingsDialog/SoloReportRequiredDialog"
+import { savePublishSettingsResume } from "../PublishSettingsDialog/publishSettingsResume"
 import { RemoveGroupConfirmModal } from "./RemoveConfirmDialog"
 import { PublishListRowsSkeleton } from "../PublishSettingsDialog/PublishListSkeleton"
 // hook
@@ -359,6 +360,7 @@ const MemberSettings: React.FC<MemberSettingsProps> = ({ handleClose, formId, fo
 
   const handleRedirection = () => {
     setOpenShowReportForResponderDialog(false)
+    savePublishSettingsResume(formId, 'group')
     push(`/reports/create-solo/${formId}`)
   }
 

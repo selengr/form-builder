@@ -1,5 +1,5 @@
 'use client';
-import { SyntheticEvent, useMemo, useState } from 'react';
+import { SyntheticEvent, useEffect, useMemo, useState } from 'react';
 import { Box, Tab, Tabs } from '@mui/material';
 import GeneralSettings from '../GeneralSettings/GeneralSettings';
 import IndividualSettings from '../IndividualSettings/IndividualSettings';
@@ -29,8 +29,22 @@ function CustomTabPanel(props: CustomTabPanelProps) {
   );
 }
 
-export default function PublishSettingsTabValue({ handleOpen, formId, formData }: { handleOpen: () => void; formId: string | number; formData: any }) {
-  const [value, setValue] = useState<TabValues>('general');
+export default function PublishSettingsTabValue({
+  handleOpen,
+  formId,
+  formData,
+  defaultTab = 'general',
+}: {
+  handleOpen: () => void;
+  formId: string | number;
+  formData: any;
+  defaultTab?: TabValues;
+}) {
+  const [value, setValue] = useState<TabValues>(defaultTab);
+
+  useEffect(() => {
+    setValue(defaultTab);
+  }, [defaultTab]);
 
   const handleChange = (_: SyntheticEvent, newValue: TabValues) => {
     setValue(newValue);

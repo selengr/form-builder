@@ -1,22 +1,46 @@
 'use client';
 import { Box, Dialog, DialogContent, IconButton, Typography } from '@mui/material';
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
+import { usePathname } from 'next/navigation';
 import { CgClose } from 'react-icons/cg';
 import { IoSettingsOutline } from 'react-icons/io5';
-import PublishSettingsTabValue from './PublishSettingsTabValue';
+import PublishSettingsTabValue, { type TabValues } from './PublishSettingsTabValue';
+import { clearPublishSettingsResume, peekPublishSettingsResume } from './publishSettingsResume';
 
 interface PublishSettingsDialogProps {
   formId: string | number;
   formData: any;
 }
 
-export default function PublishSettingsDialog({ formId , formData }: PublishSettingsDialogProps) {
+export default function PublishSettingsDialog({ formId, formData }: PublishSettingsDialogProps) {
+  const pathname = usePathname();
   const [openDialog, setOpenDialog] = useState(false);
   const [isAnimating, setIsAnimating] = useState(false);
+  const [tabSeed, setTabSeed] = useState<TabValues>('general');
+
+  const tryResumeFromReportBuilder = useCallback(() => {
+    const tab = peekPublishSettingsResume(formId);
+    if (!tab) return;
+    clearPublishSettingsResume();
+    setTabSeed(tab);
+    setIsAnimating(true);
+    setOpenDialog(true);
+    setTimeout(() => setIsAnimating(false), 150);
+  }, [formId]);
+
+  useEffect(() => {
+    tryResumeFromReportBuilder();
+  }, [formId, pathname, tryResumeFromReportBuilder]);
 
   const handleOpen = useCallback(() => {
     setIsAnimating(true);
-    setTimeout(() =>setOpenDialog((prev) => !prev), 50);
+    setTimeout(() => {
+      setOpenDialog((prev) => {
+        if (prev) return false;
+        setTabSeed('general');
+        return true;
+      });
+    }, 50);
     setTimeout(() => setIsAnimating(false), 150);
   }, []);
 
@@ -49,7 +73,7 @@ export default function PublishSettingsDialog({ formId , formData }: PublishSett
           },
         }}
         aria-label='تنظیمات انتشار'>
-        <IoSettingsOutline 
+        <IoSettingsOutline
           color='#2A2A2A'
           style={{
             transition: 'all 0.15s cubic-bezier(0.34, 1.2, 0.64, 1)',
@@ -81,9 +105,9 @@ export default function PublishSettingsDialog({ formId , formData }: PublishSett
             transition: 'opacity 0.2s ease',
           },
         }}>
-        <Box className='flex items-center justify-start' sx={{ p: 2, pb : 0 }}>
+        <Box className='flex items-center justify-start' sx={{ p: 2, pb: 0 }}>
           <IconButton onClick={handleOpen} aria-label='بستن'>
-            <CgClose color='#404040' className="text-[1.25rem] md:text-[1.35rem]" />
+            <CgClose color='#404040' className='text-[1.25rem] md:text-[1.35rem]' />
           </IconButton>
         </Box>
         <DialogContent
@@ -93,16 +117,22 @@ export default function PublishSettingsDialog({ formId , formData }: PublishSett
             scrollbarWidth: 'thin',
             paddingX: 1,
             paddingTop: 0,
-               paddingBottom: 0,
+            paddingBottom: 0,
             display: 'flex',
             flexDirection: 'column',
           }}>
           <Box className='flex justify-center items-baseline' sx={{ mb: 2 }}>
-            <Typography variant='h6' component='p' fontWeight='bold' textAlign='center' sx={{fontSize: { xs: '16px', sm: '18px', md: '20px' } }}>
+            <Typography variant='h6' component='p' fontWeight='bold' textAlign='center' sx={{ fontSize: { xs: '16px', sm: '18px', md: '20px' } }}>
               تنظیمات انتشار
             </Typography>
           </Box>
-          <PublishSettingsTabValue handleOpen={handleOpen} formId={formId} formData={formData} />
+          <PublishSettingsTabValue
+            key={openDialog ? `${formId}-${tabSeed}` : 'closed'}
+            defaultTab={tabSeed}
+            handleOpen={handleOpen}
+            formId={formId}
+            formData={formData}
+          />
         </DialogContent>
       </Dialog>
     </>

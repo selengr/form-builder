@@ -51,24 +51,24 @@ export default function SoloReportRequiredDialog({
           pb: 3,
           display: 'flex',
           flexDirection: 'column',
-          alignItems: 'center',
-          textAlign: 'center',
+          alignItems: 'stretch',
         }}>
-        <Box
-          sx={{
-            width: 72,
-            height: 72,
-            borderRadius: '20px',
-            bgcolor: '#FFF7E8',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            mb: 2,
-          }}>
-          <LuTriangleAlert size={34} color='#F5A623' strokeWidth={2.25} />
+        <Box sx={{ display: 'flex', justifyContent: 'center', mb: 2 }}>
+          <Box
+            sx={{
+              width: 72,
+              height: 72,
+              borderRadius: '20px',
+              bgcolor: '#FFF7E8',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+            }}>
+            <LuTriangleAlert size={34} color='#F5A623' strokeWidth={2.25} />
+          </Box>
         </Box>
 
-        <Typography fontSize='18px' fontWeight={700} color='#161616' mb={2}>
+        <Typography fontSize='18px' fontWeight={700} color='#161616' mb={2} textAlign='center'>
           اخطار
         </Typography>
 
@@ -80,9 +80,16 @@ export default function SoloReportRequiredDialog({
             px: 2.5,
             py: 2,
             mb: 3,
+            direction: 'rtl',
             textAlign: 'right',
           }}>
-          <Typography fontSize='14px' fontWeight={500} color='#393939' lineHeight={1.9}>
+          <Typography
+            component='p'
+            fontSize='14px'
+            fontWeight={500}
+            color='#393939'
+            lineHeight={1.9}
+            sx={{ m: 0, width: '100%', textAlign: 'right', direction: 'rtl' }}>
             {message}
           </Typography>
         </Box>

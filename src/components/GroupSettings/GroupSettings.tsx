@@ -50,6 +50,19 @@ const groupFormSchema = z.object({
 
 type GroupFormSchemaType = z.infer<typeof groupFormSchema>
 
+const groupPublishListViewportSx = {
+  width: '100%',
+  height: { xs: 360, sm: 400 },
+  minHeight: { xs: 360, sm: 400 },
+  maxHeight: { xs: 360, sm: 400 },
+  overflowY: 'auto',
+  flexShrink: 0,
+  display: 'flex',
+  flexDirection: 'column',
+  gap: '6px',
+  mb: 2,
+} as const;
+
 interface GroupSettingsProps {
   handleOpen: () => void
   formId: string | number
@@ -350,7 +363,7 @@ const GroupSettings: React.FC<GroupSettingsProps> = ({ handleOpen, formId, formD
           p={2}
           display="flex"
           flexDirection="column"
-          sx={{ minHeight: { xs: 380, sm: 420 } }}>
+          sx={{ minHeight: { xs: 460, sm: 500 } }}>
           <Paper
             sx={{
               boxShadow: "unset",
@@ -391,15 +404,9 @@ const GroupSettings: React.FC<GroupSettingsProps> = ({ handleOpen, formId, formD
             <Typography sx={{ fontSize: { xs: '12px', sm: '14px' } }}>انتخاب همه</Typography>
           </Box>
 
-          <Box
-            display="flex"
-            flexDirection="column"
-            gap="6px"
-            mb={2}
-            width="100%"
-            sx={{ flex: 1, width: '100%', minHeight: 300 }}>
+          <Box sx={groupPublishListViewportSx}>
             {isLoading ? (
-              <PublishListRowsSkeleton count={6} rowMinHeight={48} />
+              <PublishListRowsSkeleton count={8} rowMinHeight={48} />
             ) : error ? (
               <Typography color="error" textAlign="center">
                 {error.message}
@@ -459,12 +466,12 @@ const GroupSettings: React.FC<GroupSettingsProps> = ({ handleOpen, formId, formD
                 )
               })
             )}
+            {!isLoading && hasNextPage && (
+              <Box ref={loaderRef} display="flex" justifyContent="center" py={2} flexShrink={0}>
+                {isFetchingNextPage && <CircularProgress size={24} />}
+              </Box>
+            )}
           </Box>
-          {!isLoading && hasNextPage && (
-            <Box ref={loaderRef} display="flex" justifyContent="center" my={2}>
-              {isFetchingNextPage && <CircularProgress size={24} />}
-            </Box>
-          )}
         </Box>
 
 

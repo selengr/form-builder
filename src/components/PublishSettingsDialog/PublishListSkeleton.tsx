@@ -2,7 +2,6 @@
 
 import { Box, Skeleton } from '@mui/material';
 
-/** Row skeleton matching publish member/group list rows. */
 export function PublishListRowsSkeleton({
   count = 6,
   rowMinHeight = 40,
@@ -34,7 +33,6 @@ export function PublishListRowsSkeleton({
   );
 }
 
-/** Card-style skeleton aligned with builder groups list (`ListCardSkeleton`). */
 export function PublishGroupCardListSkeleton({ count = 5 }: { count?: number }) {
   return (
     <Box display="flex" flexDirection="column" gap="6px" width="100%" aria-hidden dir="rtl">

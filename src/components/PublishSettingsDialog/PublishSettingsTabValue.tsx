@@ -24,7 +24,12 @@ function CustomTabPanel(props: CustomTabPanelProps) {
   }, [isSelected, children]);
 
   return (
-    <div role='tabpanel' hidden={!isSelected} id={`simple-tabpanel-${index}`} aria-labelledby={`simple-tab-${index}`}>
+    <div
+      role="tabpanel"
+      hidden={!isSelected}
+      id={`simple-tabpanel-${index}`}
+      aria-labelledby={`simple-tab-${index}`}
+      style={{ width: '100%', flexShrink: 0 }}>
       {memoizedChildren}
     </div>
   );
@@ -113,7 +118,15 @@ export default function PublishSettingsTabValue({
 
       </Box>
 
-      <Box sx={{ ...publishSettingsHiddenScrollSx, flex: 1, minHeight: 0 }}>
+      <Box
+        sx={{
+          ...publishSettingsHiddenScrollSx,
+          flex: 1,
+          minHeight: 0,
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'stretch',
+        }}>
         <CustomTabPanel value={value} index='general'>
           <GeneralSettings handleOpen={handleOpen} formData={formData} formId={formId} />
         </CustomTabPanel>

@@ -5,6 +5,7 @@ import GeneralSettings from '../GeneralSettings/GeneralSettings';
 import IndividualSettings from '../IndividualSettings/IndividualSettings';
 import MresalatUsersSettings from '../MresalatUsersSettings/MresalatUsersSettings';
 import GroupSettings from '../GroupSettings/GroupSettings';
+import { publishSettingsHiddenScrollSx } from './publishSettingsScrollSx';
 
 export type TabValues = 'general' | 'individual' | 'group' | 'mresalat';
 
@@ -51,7 +52,7 @@ export default function PublishSettingsTabValue({
   };
 
   return (
-    <>
+    <Box sx={{ display: 'flex', flexDirection: 'column', flex: 1, minHeight: 0, overflow: 'hidden' }}>
       <Box
         sx={{
           borderBottom: 1,
@@ -60,6 +61,7 @@ export default function PublishSettingsTabValue({
           display: 'flex',
           justifyContent: 'center',
           alignItems: 'center',
+          flexShrink: 0,
         }}>
         <Tabs
           TabIndicatorProps={{ style: { backgroundColor: '#2CDFC9' } }}
@@ -111,21 +113,23 @@ export default function PublishSettingsTabValue({
 
       </Box>
 
-      <CustomTabPanel value={value} index='general'>
-        <GeneralSettings handleOpen={handleOpen} formData={formData} formId={formId} />
-      </CustomTabPanel>
+      <Box sx={{ ...publishSettingsHiddenScrollSx, flex: 1, minHeight: 0 }}>
+        <CustomTabPanel value={value} index='general'>
+          <GeneralSettings handleOpen={handleOpen} formData={formData} formId={formId} />
+        </CustomTabPanel>
 
-      <CustomTabPanel value={value} index='individual'>
-        <IndividualSettings handleOpen={handleOpen} formData={formData} formId={formId} />
-      </CustomTabPanel>
+        <CustomTabPanel value={value} index='individual'>
+          <IndividualSettings handleOpen={handleOpen} formData={formData} formId={formId} />
+        </CustomTabPanel>
 
-      <CustomTabPanel value={value} index='group'>
-        <GroupSettings handleOpen={handleOpen} formData={formData} formId={formId} />
-      </CustomTabPanel>
+        <CustomTabPanel value={value} index='group'>
+          <GroupSettings handleOpen={handleOpen} formData={formData} formId={formId} />
+        </CustomTabPanel>
 
-      <CustomTabPanel value={value} index='mresalat'>
-        <MresalatUsersSettings handleOpen={handleOpen} formId={formId} formData={formData} />
-      </CustomTabPanel>
-    </>
+        <CustomTabPanel value={value} index='mresalat'>
+          <MresalatUsersSettings handleOpen={handleOpen} formId={formId} formData={formData} />
+        </CustomTabPanel>
+      </Box>
+    </Box>
   );
 }

@@ -21,6 +21,7 @@ import { RemoveGroupConfirmModal } from "./RemoveConfirmDialog"
 import { useFetchGroupsSetting } from "./hook/useFetchGroupsSetting"
 import CancelGroupAllocationModal from "./CancelGroupAllocationModal"
 import { PublishListRowsSkeleton } from "../PublishSettingsDialog/PublishListSkeleton"
+import { publishSettingsHiddenScrollSx } from "../PublishSettingsDialog/publishSettingsScrollSx"
 import { cancelGroupAllocationAction } from "@actions/groups/cancel"
 import { publishGroupMethodAction } from "@actions/publish/groupMethod"
 // images
@@ -61,11 +62,7 @@ const groupPublishListViewportSx = {
   flexDirection: 'column',
   gap: '6px',
   mb: 2,
-  scrollbarWidth: 'none',
-  msOverflowStyle: 'none',
-  '&::-webkit-scrollbar': {
-    display: 'none',
-  },
+  ...publishSettingsHiddenScrollSx,
 } as const;
 
 interface GroupSettingsProps {

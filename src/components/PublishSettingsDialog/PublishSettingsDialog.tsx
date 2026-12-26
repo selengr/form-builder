@@ -95,6 +95,10 @@ export default function PublishSettingsDialog({ formId, formData }: PublishSetti
             margin: '10px',
             width: '100%',
             maxWidth: '600px',
+            maxHeight: '90vh',
+            display: 'flex',
+            flexDirection: 'column',
+            overflow: 'hidden',
             transition: 'transform 0.25s cubic-bezier(0.34, 1.2, 0.64, 1), opacity 0.2s ease',
             transform: openDialog ? 'scale(1)' : 'scale(0.96)',
             opacity: openDialog ? 1 : 0,
@@ -113,15 +117,17 @@ export default function PublishSettingsDialog({ formId, formData }: PublishSetti
         <DialogContent
           dir='rtl'
           sx={{
-            maxHeight: '75vh',
-            scrollbarWidth: 'thin',
+            flex: 1,
+            minHeight: 0,
+            maxHeight: { xs: 'calc(90vh - 56px)', sm: 'calc(85vh - 56px)' },
+            overflow: 'hidden',
             paddingX: 1,
             paddingTop: 0,
-            paddingBottom: 0,
+            paddingBottom: 1,
             display: 'flex',
             flexDirection: 'column',
           }}>
-          <Box className='flex justify-center items-baseline' sx={{ mb: 2 }}>
+          <Box className='flex justify-center items-baseline' sx={{ mb: 2, flexShrink: 0 }}>
             <Typography variant='h6' component='p' fontWeight='bold' textAlign='center' sx={{ fontSize: { xs: '16px', sm: '18px', md: '20px' } }}>
               تنظیمات انتشار
             </Typography>

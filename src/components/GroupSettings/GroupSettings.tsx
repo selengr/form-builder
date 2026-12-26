@@ -20,7 +20,7 @@ import type { SearchBoxItem } from "../ListGrid/ListGrid"
 import { RemoveGroupConfirmModal } from "./RemoveConfirmDialog"
 import { useFetchGroupsSetting } from "./hook/useFetchGroupsSetting"
 import CancelGroupAllocationModal from "./CancelGroupAllocationModal"
-import { PublishListRowsSkeleton } from "../PublishSettingsDialog/PublishListSkeleton"
+import { PublishGroupCardListSkeleton } from "../PublishSettingsDialog/PublishListSkeleton"
 import { publishSettingsHiddenScrollSx } from "../PublishSettingsDialog/publishSettingsScrollSx"
 import { cancelGroupAllocationAction } from "@actions/groups/cancel"
 import { publishGroupMethodAction } from "@actions/publish/groupMethod"
@@ -51,13 +51,28 @@ const groupFormSchema = z.object({
 
 type GroupFormSchemaType = z.infer<typeof groupFormSchema>
 
+const groupSearchPaperSx = {
+  boxShadow: 'unset',
+  border: '1px solid #C9C9C9',
+  display: 'flex',
+  flexDirection: 'row',
+  alignItems: 'center',
+  width: '100%',
+  maxWidth: '80%',
+  alignSelf: 'center',
+  flexShrink: 0,
+  flexGrow: 0,
+  py: '4px',
+  borderRadius: '15px !important',
+  margin: '0px !important',
+  marginBottom: '8px',
+} as const;
+
 const groupPublishListViewportSx = {
   width: '100%',
-  height: { xs: 360, sm: 400 },
-  minHeight: { xs: 360, sm: 400 },
-  maxHeight: { xs: 360, sm: 400 },
+  flex: 1,
+  minHeight: { xs: 280, sm: 320 },
   overflowY: 'auto',
-  flexShrink: 0,
   display: 'flex',
   flexDirection: 'column',
   gap: '6px',
@@ -356,48 +371,37 @@ const GroupSettings: React.FC<GroupSettingsProps> = ({ handleOpen, formId, formD
 
 
   return (
-    <Box sx={{ position: "relative" }}>
+    <Box sx={{ position: 'relative', display: 'flex', flexDirection: 'column', minHeight: { xs: 460, sm: 500 } }}>
       <FormProvider methods={methods} onSubmit={handleSubmit(onSubmit)}>
         <Box
           width="100%"
-          alignItems="center"
           bgcolor="#f7f7f7"
           p={2}
           display="flex"
           flexDirection="column"
-          sx={{ minHeight: { xs: 460, sm: 500 } }}>
-          <Paper
-            sx={{
-              boxShadow: "unset",
-              border: "1px solid #C9C9C9",
-              display: "flex",
-              alignItems: "center",
-              width: "100%",
-              py: "4px",
-              borderRadius: "15px !important",
-              margin: "0px !important",
-              marginBottom: "8px",
-              maxWidth: "80% !important",
-            }}
-          >
+          flex={1}
+          minHeight={0}
+        >
+          <Paper sx={groupSearchPaperSx}>
             <InputBase
               onChange={handleSearchFilter}
-              sx={{ ml: 1, flex: 1, textAlign: "end" }}
+              value={inputValue}
+              sx={{ ml: 1, flex: 1, textAlign: 'end', py: 0.5 }}
               placeholder="کاوش بر اساس نام پایگاه داده"
               inputProps={{ "aria-label": "جستجو" }}
             />
-            <IconButton sx={{ p: "8px" }}>
+            <IconButton sx={{ p: '8px', flexShrink: 0 }} type="button" aria-label="جستجو">
               <Image
                 src="/images/home-page/search.svg"
                 width={23}
                 height={23}
-                alt="جستجو"
-                style={{ cursor: "pointer" }}
+                alt=""
+                style={{ cursor: 'pointer' }}
               />
             </IconButton>
           </Paper>
 
-          <Box display="flex" alignItems="center" gap={1} mb={1} width={"100%"}>
+          <Box display="flex" alignItems="center" gap={1} mb={1} width="100%" flexShrink={0}>
             <Checkbox
               checked={allSelected}
               indeterminate={selectedGroupIds.length > 0 && selectedGroupIds.length < groups.length}
@@ -408,7 +412,7 @@ const GroupSettings: React.FC<GroupSettingsProps> = ({ handleOpen, formId, formD
 
           <Box sx={groupPublishListViewportSx}>
             {isLoading ? (
-              <PublishListRowsSkeleton count={8} rowMinHeight={48} />
+              <PublishGroupCardListSkeleton count={5} />
             ) : error ? (
               <Typography color="error" textAlign="center">
                 {error.message}
@@ -477,12 +481,15 @@ const GroupSettings: React.FC<GroupSettingsProps> = ({ handleOpen, formId, formD
         </Box>
 
 
-        <Box sx={{
-          position: "sticky",
-          bottom: '0px',
-          background: "#FFF",
-        }}
-          pr={1} pl={2}
+        <Box
+          sx={{
+            position: 'sticky',
+            bottom: '0px',
+            background: '#FFF',
+            flexShrink: 0,
+          }}
+          pr={1}
+          pl={2}
         >
           {errors.groupsId && (
             <Typography color="error" fontSize="12px" sx={{ pt: 1, px: 2 }}>

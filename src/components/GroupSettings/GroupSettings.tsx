@@ -61,21 +61,10 @@ const groupPublishListViewportSx = {
   flexDirection: 'column',
   gap: '6px',
   mb: 2,
-  scrollbarWidth: 'thin',
-  scrollbarColor: 'rgba(23, 88, 186, 0.35) transparent',
+  scrollbarWidth: 'none',
   msOverflowStyle: 'none',
   '&::-webkit-scrollbar': {
-    width: 5,
-  },
-  '&::-webkit-scrollbar-track': {
-    background: 'transparent',
-  },
-  '&::-webkit-scrollbar-thumb': {
-    backgroundColor: 'rgba(23, 88, 186, 0.28)',
-    borderRadius: 8,
-  },
-  '&::-webkit-scrollbar-thumb:hover': {
-    backgroundColor: 'rgba(23, 88, 186, 0.45)',
+    display: 'none',
   },
 } as const;
 

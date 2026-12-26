@@ -90,7 +90,7 @@ export default function PublishSettingsDialog({ formId, formData }: PublishSetti
         sx={{
           overflow: 'hidden',
           scrollbarWidth: 'none',
-          '& .MuiPaper-root': {
+          '& .MuiDialog-paper': {
             borderRadius: '24px',
             margin: '10px',
             width: '100%',

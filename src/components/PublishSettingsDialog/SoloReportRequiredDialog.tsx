@@ -11,17 +11,20 @@ type SoloReportRequiredDialogProps = {
   message?: string;
 };
 
+const DEFAULT_MESSAGE =
+  'تا زمانی که قالب گزارش انفرادی نساخته باشید، نمی‌توانید این تیک را بزنید.';
+
 export default function SoloReportRequiredDialog({
   open,
   onClose,
   onGoToReport,
-  message = 'تا زمانی که قالب گزارش انفرادی نساخته باشید نمی‌توانید این تیک را بزنید.',
+  message = DEFAULT_MESSAGE,
 }: SoloReportRequiredDialogProps) {
   return (
     <Dialog
       open={open}
       onClose={onClose}
-      dir='ltr'
+      dir='rtl'
       sx={{
         overflow: 'hidden',
         scrollbarWidth: 'none',
@@ -31,6 +34,7 @@ export default function SoloReportRequiredDialog({
           width: '100%',
           maxWidth: '480px',
           overflow: 'hidden',
+          direction: 'rtl',
         },
         '& .MuiDialog-container': {
           backdropFilter: 'blur(4px)',
@@ -44,7 +48,6 @@ export default function SoloReportRequiredDialog({
       </Box>
 
       <DialogContent
-        dir='rtl'
         sx={{
           px: 3,
           pt: 0,
@@ -73,6 +76,8 @@ export default function SoloReportRequiredDialog({
         </Typography>
 
         <Box
+          lang='fa'
+          dir='rtl'
           sx={{
             width: '100%',
             bgcolor: '#F7F7FF',
@@ -80,21 +85,25 @@ export default function SoloReportRequiredDialog({
             px: 2.5,
             py: 2,
             mb: 3,
-            direction: 'rtl',
-            textAlign: 'right',
+            textAlign: 'start',
           }}>
-          <Typography
+          <Box
             component='p'
-            fontSize='14px'
-            fontWeight={500}
-            color='#393939'
-            lineHeight={1.9}
-            sx={{ m: 0, width: '100%', textAlign: 'right', direction: 'rtl' }}>
+            sx={{
+              m: 0,
+              width: '100%',
+              fontSize: '14px',
+              fontWeight: 500,
+              color: '#393939',
+              lineHeight: 1.9,
+              textAlign: 'start',
+              unicodeBidi: 'plaintext',
+            }}>
             {message}
-          </Typography>
+          </Box>
         </Box>
 
-        <Box sx={{ display: 'flex', gap: 1.5, width: '100%' }}>
+        <Box sx={{ display: 'flex', gap: 1.5, width: '100%', flexDirection: 'row-reverse' }}>
           <Button
             type='button'
             fullWidth

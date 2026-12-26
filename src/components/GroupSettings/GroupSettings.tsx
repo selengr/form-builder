@@ -343,7 +343,14 @@ const GroupSettings: React.FC<GroupSettingsProps> = ({ handleOpen, formId, formD
   return (
     <Box sx={{ position: "relative" }}>
       <FormProvider methods={methods} onSubmit={handleSubmit(onSubmit)}>
-        <Box width={"100%"} alignItems="center" bgcolor="#f7f7f7" p={2} display="flex" flexDirection="column">
+        <Box
+          width="100%"
+          alignItems="center"
+          bgcolor="#f7f7f7"
+          p={2}
+          display="flex"
+          flexDirection="column"
+          sx={{ minHeight: { xs: 380, sm: 420 } }}>
           <Paper
             sx={{
               boxShadow: "unset",
@@ -384,9 +391,15 @@ const GroupSettings: React.FC<GroupSettingsProps> = ({ handleOpen, formId, formD
             <Typography sx={{ fontSize: { xs: '12px', sm: '14px' } }}>انتخاب همه</Typography>
           </Box>
 
-          <Box display="flex" flexDirection="column" gap="6px" mb={2} width={"100%"}>
+          <Box
+            display="flex"
+            flexDirection="column"
+            gap="6px"
+            mb={2}
+            width="100%"
+            sx={{ flex: 1, width: '100%', minHeight: 300 }}>
             {isLoading ? (
-              <PublishListRowsSkeleton />
+              <PublishListRowsSkeleton count={6} rowMinHeight={48} />
             ) : error ? (
               <Typography color="error" textAlign="center">
                 {error.message}

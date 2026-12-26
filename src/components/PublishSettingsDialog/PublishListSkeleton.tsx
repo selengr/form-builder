@@ -3,7 +3,13 @@
 import { Box, Skeleton } from '@mui/material';
 
 /** Row skeleton matching publish member/group list rows. */
-export function PublishListRowsSkeleton({ count = 6 }: { count?: number }) {
+export function PublishListRowsSkeleton({
+  count = 6,
+  rowMinHeight = 40,
+}: {
+  count?: number;
+  rowMinHeight?: number;
+}) {
   return (
     <Box display="flex" flexDirection="column" gap="6px" width="100%" aria-hidden>
       {Array.from({ length: count }).map((_, i) => (
@@ -12,15 +18,16 @@ export function PublishListRowsSkeleton({ count = 6 }: { count?: number }) {
           display="flex"
           alignItems="center"
           gap={1}
-          px={1}
-          py={1}
+          px={2}
+          py="1px"
+          minHeight={rowMinHeight}
           borderRadius="12px"
           bgcolor="#F7F7FF">
           <Skeleton variant="rounded" width={20} height={20} animation="wave" />
           <Skeleton variant="text" width="35%" height={22} animation="wave" />
           <Box flex={1} />
-          <Skeleton variant="text" width="28%" height={18} animation="wave" />
-          <Skeleton variant="text" width={40} height={18} animation="wave" />
+          <Skeleton variant="rounded" width={26} height={26} animation="wave" sx={{ borderRadius: 1 }} />
+          <Skeleton variant="text" width="22%" height={18} animation="wave" />
         </Box>
       ))}
     </Box>

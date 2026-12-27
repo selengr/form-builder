@@ -1,0 +1,254 @@
+{
+	"info": {
+		"_postman_id": "fb220327-5c9e-4331-862c-fed7952229e3",
+		"name": "Reviews",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "لیست بررسی برای ادمین",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{token}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [
+					{
+						"key": "Content-Type",
+						"name": "Content-Type",
+						"type": "text",
+						"value": "application/json"
+					}
+				],
+				"url": {
+					"raw": "localhost:9090/psya/admin-reviews/reviews-main-list?searchFilterModel=%7B%22searchFilterBoxList%22%3A%5B%7B%22restrictionList%22%3A%5B%5D%7D%5D%2C%22sortList%22%3A%5B%7B%22fieldName%22%3A%22id%22%2C%22type%22%3A%22DSC%22%7D%5D%2C%22page%22%3A0%2C%22rows%22%3A10%7D",
+					"host": [
+						"localhost"
+					],
+					"port": "9090",
+					"path": [
+						"psya",
+						"admin-reviews",
+						"reviews-main-list"
+					],
+					"query": [
+						{
+							"key": "searchFilterModel",
+							"value": "%7B%22searchFilterBoxList%22%3A%5B%7B%22restrictionList%22%3A%5B%5D%7D%5D%2C%22sortList%22%3A%5B%7B%22fieldName%22%3A%22id%22%2C%22type%22%3A%22DSC%22%7D%5D%2C%22page%22%3A0%2C%22rows%22%3A10%7D"
+						}
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "لیست بررسی برای ادمین",
+					"originalRequest": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Content-Type",
+								"name": "Content-Type",
+								"type": "text",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "localhost:9090/psya/admin-reviews/reviews-main-list?searchFilterModel=%7B%22searchFilterBoxList%22%3A%5B%7B%22restrictionList%22%3A%5B%5D%7D%5D%2C%22sortList%22%3A%5B%7B%22fieldName%22%3A%22id%22%2C%22type%22%3A%22DSC%22%7D%5D%2C%22page%22%3A0%2C%22rows%22%3A10%7D",
+							"host": [
+								"localhost"
+							],
+							"port": "9090",
+							"path": [
+								"psya",
+								"admin-reviews",
+								"reviews-main-list"
+							],
+							"query": [
+								{
+									"key": "searchFilterModel",
+									"value": "%7B%22searchFilterBoxList%22%3A%5B%7B%22restrictionList%22%3A%5B%5D%7D%5D%2C%22sortList%22%3A%5B%7B%22fieldName%22%3A%22id%22%2C%22type%22%3A%22DSC%22%7D%5D%2C%22page%22%3A0%2C%22rows%22%3A10%7D"
+								}
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"content\": [\n        {\n            \"id\": 8201,\n            \"name\": \"تست رسیدگی 1\",\n            \"type\": \"QUESTION\",\n            \"formBuilderStatusEnum\": \"ADMIN_PROCESSING\",\n            \"soloReportStatusEnum\": \"CREATE\",\n            \"isIndividualsAccepted\": null,\n            \"formSettingModel\": null,\n            \"formPublishSetting\": {\n                \"publicationPublicMethod\": false,\n                \"publicLink\": null,\n                \"capacityPublicLink\": 0,\n                \"publicationMainPageMethod\": false,\n                \"privateLink\": null,\n                \"showReportForResponder\": false\n            },\n            \"showReportForResponder\": null,\n            \"isCreatedSoloReport\": null,\n            \"ratio\": null\n        }\n    ],\n    \"pageable\": {\n        \"pageNumber\": 0,\n        \"pageSize\": 10,\n        \"sort\": {\n            \"empty\": false,\n            \"sorted\": true,\n            \"unsorted\": false\n        },\n        \"offset\": 0,\n        \"paged\": true,\n        \"unpaged\": false\n    },\n    \"last\": true,\n    \"totalPages\": 1,\n    \"totalElements\": 1,\n    \"size\": 10,\n    \"number\": 0,\n    \"sort\": {\n        \"empty\": false,\n        \"sorted\": true,\n        \"unsorted\": false\n    },\n    \"first\": true,\n    \"numberOfElements\": 1,\n    \"empty\": false\n}"
+				}
+			]
+		},
+		{
+			"name": "نمایش فرم",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{token}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [
+					{
+						"key": "Content-Type",
+						"name": "Content-Type",
+						"type": "text",
+						"value": "application/json"
+					}
+				],
+				"url": {
+					"raw": "localhost:9090/psya/admin/form/8201",
+					"host": [
+						"localhost"
+					],
+					"port": "9090",
+					"path": [
+						"psya",
+						"admin",
+						"form",
+						"8201"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "نمایش سوال",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{token}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [
+					{
+						"key": "Content-Type",
+						"name": "Content-Type",
+						"type": "text",
+						"value": "application/json"
+					}
+				],
+				"url": {
+					"raw": "localhost:9090/psya/question/admin-find/12329",
+					"host": [
+						"localhost"
+					],
+					"port": "9090",
+					"path": [
+						"psya",
+						"question",
+						"admin-find",
+						"12329"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "تغییر وضعیت فرم",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{token}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"name": "Content-Type",
+						"type": "text",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"formBuilderId\": 8201,\n    \"statusEnum\": \"REVISION\",\n    \"adminReviewComment\": \"فرم مورد تایید نشد اصلاح کنید\"\n}"
+				},
+				"url": {
+					"raw": "localhost:9090/psya/admin-reviews/handling-form-status",
+					"host": [
+						"localhost"
+					],
+					"port": "9090",
+					"path": [
+						"psya",
+						"admin-reviews",
+						"handling-form-status"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "تغییر وضعیت گزارش",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{token}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"name": "Content-Type",
+						"type": "text",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"formBuilderId\": 888,\n    \"statusEnum\": \"REVISION\",\n    \"adminReviewComment\": \"www\"\n}"
+				},
+				"url": {
+					"raw": "localhost:9090/psya/admin-reviews/handling-solo-report",
+					"host": [
+						"localhost"
+					],
+					"port": "9090",
+					"path": [
+						"psya",
+						"admin-reviews",
+						"handling-solo-report"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}

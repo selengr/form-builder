@@ -82,6 +82,7 @@ export const config = {
     '/stats/:path*',
     '/data-collection/:path*',
     '/admin-packaging-request/:path*',
+    '/admin-reviews/:path*',
     '/user-packaging-request/:path*',
     '/packaging/:path*',
     '/standard-forms/:path*',

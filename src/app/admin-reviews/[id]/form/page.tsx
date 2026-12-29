@@ -1,5 +1,5 @@
 import { getAdminFormAction } from "@actions/admin-reviews/getAdminFormAction";
-import FormBuilderWapper from "@/templates/builder/FormBuilderWapper";
+import AdminReviewFormBuilderWrapper from "@/templates/admin-reviews/form/AdminReviewFormBuilderWrapper";
 import AdminReviewFormError from "./AdminReviewFormError";
 
 export const dynamic = "force-dynamic";
@@ -16,5 +16,9 @@ export default async function AdminReviewFormPage({
     return <AdminReviewFormError message={response.message} />;
   }
 
-  return <FormBuilderWapper data={response.data} />;
+  return (
+    <AdminReviewFormBuilderWrapper
+      data={response.data as Record<string, unknown>}
+    />
+  );
 }

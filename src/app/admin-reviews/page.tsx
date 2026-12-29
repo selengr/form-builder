@@ -13,6 +13,7 @@ export default function AdminReviewsPage() {
           title="رسیدگی به فرم‌ها"
           totalLabel="تعداد کل موارد بررسی"
           SkeletonComponent={AdminReviewsListCardSkeleton}
+          hasSidebarFilter
         />
       }
     >

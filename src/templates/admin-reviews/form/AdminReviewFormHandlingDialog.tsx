@@ -7,7 +7,6 @@ import {
   DialogContent,
   DialogTitle,
   TextField,
-  Typography,
 } from "@mui/material";
 import { useEffect, useState } from "react";
 import type { AdminReviewFormHandlingAction } from "./adminReviewFormHandling";
@@ -56,14 +55,6 @@ export default function AdminReviewFormHandlingDialog({
         {action.modalTitle}
       </DialogTitle>
       <DialogContent>
-        <Typography
-          variant="body2"
-          color="text.secondary"
-          sx={{ mb: 2, lineHeight: 1.7 }}
-        >
-          در صورت نیاز توضیح خود را برای سازنده فرم بنویسید. ارسال بدون متن هم
-          امکان‌پذیر است.
-        </Typography>
         <TextField
           fullWidth
           multiline

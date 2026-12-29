@@ -1,11 +1,21 @@
 "use client";
 
-import { Box, IconButton, Typography } from "@mui/material";
+import { Button } from "@mui/material";
 import { useRouter } from "next/navigation";
-import { MdOutlineKeyboardArrowRight } from "react-icons/md";
 import useDesigner from "@/hooks/useDesigner";
 
 const ADMIN_REVIEWS_LIST_PATH = "/admin-reviews";
+
+const backButtonSx = {
+  backgroundColor: "#1758BA",
+  fontWeight: 500,
+  fontSize: 14,
+  borderRadius: "12px",
+  height: { xs: 32, lg: 32 },
+  minWidth: { xs: 125, lg: 132 },
+  boxShadow: "none",
+  "&:hover": { backgroundColor: "#134a9e" },
+} as const;
 
 export default function AdminReviewFormTopBar({
   formTitle,
@@ -16,34 +26,48 @@ export default function AdminReviewFormTopBar({
   const { formName } = useDesigner();
   const title = formTitle || formName || "رسیدگی به فرم";
 
+  const handleBack = () => {
+    router.push(ADMIN_REVIEWS_LIST_PATH);
+  };
+
   return (
-    <Box
-      sx={{
-        width: "100%",
-        flexShrink: 0,
-        pb: 1,
-      }}
-    >
-      <Box
-        className="relative flex h-[52px] w-full items-center justify-center rounded-lg bg-[#F7F7FF] px-2"
+    <>
+      <div
         dir="rtl"
+        className="hidden lg:flex items-center justify-between w-full px-1 pb-3 pr-5 pt-1 shrink-0"
       >
-        <IconButton
-          sx={{ position: "absolute", left: "8px" }}
-          onClick={() => router.push(ADMIN_REVIEWS_LIST_PATH)}
-          aria-label="بازگشت"
-        >
-          <MdOutlineKeyboardArrowRight color="#292D32" size={22} />
-        </IconButton>
-        <Typography
-          fontSize={16}
-          fontWeight={700}
-          color="#161616"
-          className="truncate px-12"
-        >
+        <h1 className="text-[16px] font-bold text-[#161616] truncate max-w-[325px]">
           {title}
-        </Typography>
-      </Box>
-    </Box>
+        </h1>
+        <Button
+          type="button"
+          variant="contained"
+          disableElevation
+          onClick={handleBack}
+          sx={backButtonSx}
+        >
+          بازگشت
+        </Button>
+      </div>
+
+      <div
+        dir="rtl"
+        className="flex lg:hidden items-center justify-between w-full px-1 pb-3 shrink-0 relative"
+      >
+        <h1 className="absolute left-1/2 -translate-x-1/2 text-[16px] font-bold text-[#2A2A2A] truncate max-w-[50%] text-center">
+          {title}
+        </h1>
+        <div className="flex-1" />
+        <Button
+          type="button"
+          variant="contained"
+          disableElevation
+          onClick={handleBack}
+          sx={backButtonSx}
+        >
+          بازگشت
+        </Button>
+      </div>
+    </>
   );
 }

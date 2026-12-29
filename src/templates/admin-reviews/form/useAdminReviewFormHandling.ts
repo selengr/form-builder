@@ -5,7 +5,6 @@ import { useRouter } from "next/navigation";
 import { useCallback, useState } from "react";
 import { toast } from "sonner";
 import type { AdminReviewFormHandlingAction } from "./adminReviewFormHandling";
-import type { AdminReviewFormHandlingStatusEnum } from "./adminReviewFormHandling";
 
 export function useAdminReviewFormHandling(formBuilderId: number) {
   const router = useRouter();
@@ -27,13 +26,13 @@ export function useAdminReviewFormHandling(formBuilderId: number) {
 
   const submit = useCallback(
     async (
-      statusEnum: AdminReviewFormHandlingStatusEnum,
+      action: AdminReviewFormHandlingAction,
       adminReviewComment: string,
     ) => {
       setPending(true);
       const res = await handlingFormStatusAction({
         formBuilderId,
-        statusEnum,
+        statusEnum: action.statusEnum,
         adminReviewComment,
       });
       setPending(false);
@@ -43,7 +42,7 @@ export function useAdminReviewFormHandling(formBuilderId: number) {
         return;
       }
 
-      toast.success("وضعیت فرم با موفقیت ثبت شد.");
+      toast.success(action.successToast);
       setDialogOpen(false);
       setActiveAction(null);
       router.push("/admin-reviews");
@@ -54,7 +53,7 @@ export function useAdminReviewFormHandling(formBuilderId: number) {
   const handleConfirm = useCallback(
     (comment: string) => {
       if (!activeAction) return;
-      void submit(activeAction.statusEnum, comment);
+      void submit(activeAction, comment);
     },
     [activeAction, submit],
   );

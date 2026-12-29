@@ -1,7 +1,20 @@
-import ReviewComingSoon from "@/templates/admin-reviews/ReviewComingSoon";
+import { getAdminFormAction } from "@actions/admin-reviews/getAdminFormAction";
+import FormBuilderWapper from "@/templates/builder/FormBuilderWapper";
+import AdminReviewFormError from "./AdminReviewFormError";
 
 export const dynamic = "force-dynamic";
 
-export default function AdminReviewFormPage() {
-  return <ReviewComingSoon title="رسیدگی به فرم" />;
+export default async function AdminReviewFormPage({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  const { id } = await params;
+  const response = await getAdminFormAction(id);
+
+  if (!response.success) {
+    return <AdminReviewFormError message={response.message} />;
+  }
+
+  return <FormBuilderWapper data={response.data} />;
 }

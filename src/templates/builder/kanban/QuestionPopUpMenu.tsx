@@ -1,27 +1,40 @@
-'use client';
+"use client";
 
-import { Fragment, memo, MouseEvent, useCallback, useState } from 'react';
-import Menu from '@mui/material/Menu';
-import Typography from '@mui/material/Typography';
-import { WeuiDeleteOutlined } from '@/../public/images/icons/DeleteIcon';
-import { IonCopyOutline } from '@/../public/images/icons/CopyIcon';
-import { PhDotsThreeVerticalBold } from '@/../public/images/icons/PhDotsThreeVerticalBold';
-import { SlPencil } from 'react-icons/sl';
-import useActionOpenDialog from '@/hooks/useActionOpenDialog';
-import useElements from '@/hooks/useElements';
-import useActionSelectedElement from '@/hooks/useActionSelectedElement';
-import useActionQuestionLoading from '@/hooks/useActionQuestionLoading';
-import useActionDesigner from '@/hooks/useActionDesigner';
-import { AxiosApi } from '@/services/axios/AxiosApi';
-import { toast } from 'sonner';
-import { Button, CircularProgress } from '@mui/material';
-import { useCheckQuestionDependency } from '@/hooks/useCheckQuestionDependency';
-import ConfirmDialog from '@/components/confirm-dialog';
-import { useParams } from 'next/navigation';
-import { buttonStyles, buttonStylesError } from '@/templates/calculator/CalculatorCard';
+import { Button, CircularProgress } from "@mui/material";
+import Menu from "@mui/material/Menu";
+import Typography from "@mui/material/Typography";
+import { useParams } from "next/navigation";
+import { Fragment, type MouseEvent, memo, useCallback, useState } from "react";
+import { SlPencil } from "react-icons/sl";
+import { toast } from "sonner";
+import { IonCopyOutline } from "@/../public/images/icons/CopyIcon";
+import { WeuiDeleteOutlined } from "@/../public/images/icons/DeleteIcon";
+import { PhDotsThreeVerticalBold } from "@/../public/images/icons/PhDotsThreeVerticalBold";
+import ConfirmDialog from "@/components/confirm-dialog";
+import { useBuilderViewMode } from "@/context/BuilderViewModeContext";
+import useActionDesigner from "@/hooks/useActionDesigner";
+import useActionOpenDialog from "@/hooks/useActionOpenDialog";
+import useActionQuestionLoading from "@/hooks/useActionQuestionLoading";
+import useActionSelectedElement from "@/hooks/useActionSelectedElement";
+import { useCheckQuestionDependency } from "@/hooks/useCheckQuestionDependency";
+import useElements from "@/hooks/useElements";
+import { AxiosApi } from "@/services/axios/AxiosApi";
+import {
+  buttonStyles,
+  buttonStylesError,
+} from "@/templates/calculator/CalculatorCard";
 
-const QuestionMenu = memo(function QuestionMenu({ questionID, position, index }: { questionID: number; position: number; index: number }) {
-  const { id } = useParams()
+const QuestionMenu = memo(function QuestionMenu({
+  questionID,
+  position,
+  index,
+}: {
+  questionID: number;
+  position: number;
+  index: number;
+}) {
+  const { isAdminReview } = useBuilderViewMode();
+  const { id } = useParams();
   const setOpenDialog = useActionOpenDialog();
   const elements = useElements();
   const setSelectedElement = useActionSelectedElement();
@@ -33,16 +46,21 @@ const QuestionMenu = memo(function QuestionMenu({ questionID, position, index }:
   const [loadingDeleteData, setLoadingDeleteData] = useState(false);
   const [loadingDuplicateData, setLoadingDuplicateData] = useState(false);
 
-  const { mutate: checkDependency, isPending: checkDependencyLoading } = useCheckQuestionDependency();
-
+  const { mutate: checkDependency, isPending: checkDependencyLoading } =
+    useCheckQuestionDependency();
 
   async function getQuestionData() {
-    const realPositionInElements = elements.findIndex((el: any) => el.questionId === questionID);
+    const realPositionInElements = elements.findIndex(
+      (el: any) => el.questionId === questionID,
+    );
     handleClose();
     setOpenDialog(true);
     setQuestionLoading(true);
     try {
-      const { data } = await AxiosApi.get(`/question/${questionID}`);
+      const questionPath = isAdminReview
+        ? `/question/admin-find/${questionID}`
+        : `/question/${questionID}`;
+      const { data } = await AxiosApi.get(questionPath);
       setQuestionLoading(false);
       setSelectedElement({
         fieldElement: data,
@@ -66,12 +84,11 @@ const QuestionMenu = memo(function QuestionMenu({ questionID, position, index }:
     setAnchorEl(null);
   }, []);
 
-
   const handleCheckDependency = () => {
     checkDependency(
       {
         formBuilderId: id,
-        questionId: questionID
+        questionId: questionID,
       },
       {
         onSuccess: ({ response }) => {
@@ -85,7 +102,6 @@ const QuestionMenu = memo(function QuestionMenu({ questionID, position, index }:
     );
   };
 
-
   const handleDelete = async () => {
     try {
       setLoadingDeleteData(true);
@@ -93,10 +109,10 @@ const QuestionMenu = memo(function QuestionMenu({ questionID, position, index }:
       if (res?.data?.response) {
         removeElement(questionID);
       } else {
-        toast.error('عملیات ناموفق بود مجددا تلاش نمایید');
+        toast.error("عملیات ناموفق بود مجددا تلاش نمایید");
       }
     } catch (error) {
-      toast.error('خطایی رخ داده است');
+      toast.error("خطایی رخ داده است");
     } finally {
       setAnchorEl(null);
       setHasDependencies(false);
@@ -111,116 +127,139 @@ const QuestionMenu = memo(function QuestionMenu({ questionID, position, index }:
   return (
     <Fragment>
       <button
-          type="button"
-          onClick={handleClick}
-          className="absolute left-3 top-1/2 -translate-y-1/2 flex items-center justify-center w-9 h-9 rounded-[10px] hover:bg-[#F7F7FF] transition-colors z-50"
-          aria-label="منو"
-        >
-          <PhDotsThreeVerticalBold color="#9EA3AC" fontSize="2rem" />
-        </button>
+        type="button"
+        onClick={handleClick}
+        className="absolute left-3 top-1/2 -translate-y-1/2 flex items-center justify-center w-9 h-9 rounded-[10px] hover:bg-[#F7F7FF] transition-colors z-50"
+        aria-label="منو"
+      >
+        <PhDotsThreeVerticalBold color="#9EA3AC" fontSize="2rem" />
+      </button>
 
       {open && (
         <Menu
           sx={{
-            '& .MuiPaper-root.MuiPaper-elevation': {
-              borderRadius: '15px',
+            "& .MuiPaper-root.MuiPaper-elevation": {
+              borderRadius: "15px",
             },
-            '& .MuiPaper-root': {
-              touchAction: 'none',
-              width: '125px',
+            "& .MuiPaper-root": {
+              touchAction: "none",
+              width: "125px",
               // willChange: "transform, opacity",
             },
-            '& .MuiLoadingButton-label': {
-              width: '100%',
+            "& .MuiLoadingButton-label": {
+              width: "100%",
             },
           }}
-          id='basic-menu'
+          id="basic-menu"
           anchorEl={anchorEl}
           open={open}
           onClose={handleClose}
           MenuListProps={{
-            'aria-labelledby': 'basic-button',
-          }}>
-          <Button
-            sx={{
-              display: 'flex',
-              justifyContent: 'space-between',
-              color: '#222',
-              paddingX: '10px',
-            }}
-            onClick={async (e) => {
-              e.stopPropagation();
-              try {
-                setLoadingDuplicateData(true);
-                const res = await AxiosApi.post(`/question/${questionID}/duplicate`);
-                delete res.data.questionPropertyList;
-                delete res.data.optionList;
-                delete res.data.spectralPlaceList;
-                const newQuestion = {
-                  ...res.data,
-                };
-                // addElement(position, newQuestion);
-                addElement(position + 1, newQuestion);
-              } catch (error) {
-                toast.error('خطایی رخ داده است');
-              } finally {
-                setAnchorEl(null);
-                setLoadingDuplicateData(false);
-              }
-            }}
-            fullWidth
-            disabled={loadingDeleteData}
-            loading={loadingDuplicateData}>
-            <Typography fontSize={12}>تکثیر</Typography>
-            <IonCopyOutline width={18} height={18} />
-          </Button>
+            "aria-labelledby": "basic-button",
+          }}
+        >
+          {!isAdminReview && (
+            <Button
+              sx={{
+                display: "flex",
+                justifyContent: "space-between",
+                color: "#222",
+                paddingX: "10px",
+              }}
+              onClick={async (e) => {
+                e.stopPropagation();
+                try {
+                  setLoadingDuplicateData(true);
+                  const res = await AxiosApi.post(
+                    `/question/${questionID}/duplicate`,
+                  );
+                  delete res.data.questionPropertyList;
+                  delete res.data.optionList;
+                  delete res.data.spectralPlaceList;
+                  const newQuestion = {
+                    ...res.data,
+                  };
+                  addElement(position + 1, newQuestion);
+                } catch (error) {
+                  toast.error("خطایی رخ داده است");
+                } finally {
+                  setAnchorEl(null);
+                  setLoadingDuplicateData(false);
+                }
+              }}
+              fullWidth
+              disabled={loadingDeleteData}
+              loading={loadingDuplicateData}
+            >
+              <Typography fontSize={12}>تکثیر</Typography>
+              <IonCopyOutline width={18} height={18} />
+            </Button>
+          )}
           <Button
             disabled={loadingDeleteData || loadingDuplicateData}
             sx={{
-              paddingX: '10px',
-              display: 'flex',
-              justifyContent: 'space-between',
-              color: '#1758BA',
+              paddingX: "10px",
+              display: "flex",
+              justifyContent: "space-between",
+              color: "#1758BA",
             }}
             fullWidth
-            onClick={getQuestionData}>
-            <Typography fontSize={12}>ویرایش</Typography>
-            <SlPencil size='1.15rem' />
+            onClick={getQuestionData}
+          >
+            <Typography fontSize={12}>
+              {isAdminReview ? "مشاهده" : "ویرایش"}
+            </Typography>
+            <SlPencil size="1.15rem" />
           </Button>
-          <Button
-            sx={{
-              paddingX: '10px',
-              display: 'flex',
-              justifyContent: 'space-between',
-              color: '#FA4D56',
-            }}
-            onClick={handleCheckDependency}
-            fullWidth
-            disabled={loadingDuplicateData}
-            loading={loadingDeleteData||checkDependencyLoading}>
-            <Typography fontSize={12}>حذف</Typography>
-            <WeuiDeleteOutlined width={20} height={20} />
-          </Button>
+          {!isAdminReview && (
+            <Button
+              sx={{
+                paddingX: "10px",
+                display: "flex",
+                justifyContent: "space-between",
+                color: "#FA4D56",
+              }}
+              onClick={handleCheckDependency}
+              fullWidth
+              disabled={loadingDuplicateData}
+              loading={loadingDeleteData || checkDependencyLoading}
+            >
+              <Typography fontSize={12}>حذف</Typography>
+              <WeuiDeleteOutlined width={20} height={20} />
+            </Button>
+          )}
         </Menu>
       )}
 
-
       <ConfirmDialog
-        content='با توجه به اینکه شما از این محاسبه‌گر در شرط‌ها یا محاسبه‌گرهای دیگر استفاده کرده‌اید، حذف آن منجر به پاک شدن خودکار آن شرط‌ها/محاسبه‌گرها خواهد شد.'
+        content="با توجه به اینکه شما از این محاسبه‌گر در شرط‌ها یا محاسبه‌گرهای دیگر استفاده کرده‌اید، حذف آن منجر به پاک شدن خودکار آن شرط‌ها/محاسبه‌گرها خواهد شد."
         open={hasDependencies}
-        title='هشدار'
+        title="هشدار"
         loading={loadingDeleteData}
         onClose={toggleDependencies}
-        cancelText='لغو'
+        cancelText="لغو"
         action={
-          <Button type='submit' fullWidth disableRipple variant='contained' disabled={loadingDeleteData} sx={{ ...buttonStyles, ...buttonStylesError }} onClick={handleDelete}>
+          <Button
+            type="submit"
+            fullWidth
+            disableRipple
+            variant="contained"
+            disabled={loadingDeleteData}
+            sx={{ ...buttonStyles, ...buttonStylesError }}
+            onClick={handleDelete}
+          >
             {loadingDeleteData ? (
               <>
-                <CircularProgress size={20} color='inherit' thickness={5} style={{ marginLeft: 10 }} />
+                <CircularProgress
+                  size={20}
+                  color="inherit"
+                  thickness={5}
+                  style={{ marginLeft: 10 }}
+                />
                 در حال حذف…
               </>
             ) : (
-              'حذف'
+              "حذف"
             )}
           </Button>
         }

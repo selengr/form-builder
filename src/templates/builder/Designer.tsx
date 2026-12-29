@@ -1,30 +1,31 @@
-'use client';
+"use client";
 
-import { memo, useCallback, useEffect, useState } from 'react';
-import { useDndMonitor } from '@dnd-kit/core';
-import useMediaQuery from '@mui/material/useMediaQuery';
-import useActionOpenBottomSheet from '@/hooks/useActionOpenBottomSheet';
-import useDesigner from '@/hooks/useDesigner';
-import KanbanBoard from './kanban/KanbanBoard';
-import CreateFieldDialog from '@/components/builder/CreateFieldDialog';
-import DesignerSidebar from '@/components/builder/DesignerSidebar';
-import DesignerBottomSheet from '@/components/builder/DesignerBottomSheet';
-import BuilderHeader from '@/components/builder/BuilderHeader';
-import BuilderMobileBottomBar from '@/components/builder/BuilderMobileBottomBar';
-import BuilderFAB from '@/components/builder/BuilderFAB';
-import { DesignerTabsNew } from './TabComponent';
-import SidebarBtnElement from '@/components/builder/SidebarBtnElement';
-import SidebarBtnLogic from '@/components/builder/SidebarBtnLogic';
-import { ConfirmationPublishDialog } from '@/components/builder/ConfirmationPublishDialog';
-import { useBuilderPublish } from '@/components/builder/useBuilderPublish';
-import LogicBoard from './logic/LogicBoard';
-import LogicFormPanel from './logic/LogicFormPanel';
-import LogicFormDialogs from './logic/LogicFormDialogs';
-import { useLogicItems } from './logic/useLogicItems';
-import { LogicFormState } from './logic/types';
-import { IGetCondition } from '@/types/condition';
-import { FormElements } from '@/types/FormElements';
-import type { DesignerSidebarData } from '@/components/builder/DesignerSidebar';
+import { useDndMonitor } from "@dnd-kit/core";
+import useMediaQuery from "@mui/material/useMediaQuery";
+import { memo, useCallback, useEffect, useState } from "react";
+import BuilderFAB from "@/components/builder/BuilderFAB";
+import BuilderHeader from "@/components/builder/BuilderHeader";
+import BuilderMobileBottomBar from "@/components/builder/BuilderMobileBottomBar";
+import { ConfirmationPublishDialog } from "@/components/builder/ConfirmationPublishDialog";
+import CreateFieldDialog from "@/components/builder/CreateFieldDialog";
+import DesignerBottomSheet from "@/components/builder/DesignerBottomSheet";
+import type { DesignerSidebarData } from "@/components/builder/DesignerSidebar";
+import DesignerSidebar from "@/components/builder/DesignerSidebar";
+import SidebarBtnElement from "@/components/builder/SidebarBtnElement";
+import SidebarBtnLogic from "@/components/builder/SidebarBtnLogic";
+import { useBuilderPublish } from "@/components/builder/useBuilderPublish";
+import { useBuilderViewMode } from "@/context/BuilderViewModeContext";
+import useActionOpenBottomSheet from "@/hooks/useActionOpenBottomSheet";
+import useDesigner from "@/hooks/useDesigner";
+import type { IGetCondition } from "@/types/condition";
+import { FormElements } from "@/types/FormElements";
+import KanbanBoard from "./kanban/KanbanBoard";
+import LogicBoard from "./logic/LogicBoard";
+import LogicFormDialogs from "./logic/LogicFormDialogs";
+import LogicFormPanel from "./logic/LogicFormPanel";
+import type { LogicFormState } from "./logic/types";
+import { useLogicItems } from "./logic/useLogicItems";
+import { DesignerTabsNew } from "./TabComponent";
 
 const ELEMENTS = [
   FormElements.TEXT_FIELD,
@@ -42,22 +43,23 @@ interface DesignerProps {
 }
 
 const Designer = memo(function Designer({ data }: DesignerProps) {
-  const isDesktop = useMediaQuery('(min-width:900px)');
+  const { isAdminReview } = useBuilderViewMode();
+  const isDesktop = useMediaQuery("(min-width:900px)");
   const setOpenBottomSheet = useActionOpenBottomSheet();
   const [selectedTab, setSelectedTab] = useState(1);
   const [logicFormState, setLogicFormState] = useState<LogicFormState>(null);
   const { formName, formSetting } = useDesigner();
   const { invalidate: invalidateLogicItems } = useLogicItems(false);
-  const [formTitle, setFormTitle] = useState('');
+  const [formTitle, setFormTitle] = useState("");
   const [formLimitation, setFormLimitation] = useState<string | null>(
-    data?.formSettingModel?.responseLimitation ?? null
+    data?.formSettingModel?.responseLimitation ?? null,
   );
   const [startFromContinue, setStartFromContinue] = useState<boolean | null>(
-    data?.formSettingModel?.startFromContinue ?? null
+    data?.formSettingModel?.startFromContinue ?? null,
   );
 
   const publish = useBuilderPublish(data);
-  const isDisabled = formSetting.formStatus !== 'CREATE';
+  const isDisabled = isAdminReview || formSetting.formStatus !== "CREATE";
   const isQuestionnaireTab = selectedTab === 1;
   const isLogicFormOpen = logicFormState !== null;
 
@@ -75,23 +77,23 @@ const Designer = memo(function Designer({ data }: DesignerProps) {
   );
 
   const openCreateCalculator = useCallback(() => {
-    openLogicForm({ type: 'calculator', mode: 'create' });
+    openLogicForm({ type: "calculator", mode: "create" });
   }, [openLogicForm]);
 
   const openCreateCondition = useCallback(() => {
-    openLogicForm({ type: 'condition', mode: 'create' });
+    openLogicForm({ type: "condition", mode: "create" });
   }, [openLogicForm]);
 
   const openEditCalculator = useCallback(
     (id: number) => {
-      openLogicForm({ type: 'calculator', mode: 'edit', id });
+      openLogicForm({ type: "calculator", mode: "edit", id });
     },
     [openLogicForm],
   );
 
   const openEditCondition = useCallback(
     (condition: IGetCondition) => {
-      openLogicForm({ type: 'condition', mode: 'edit', condition });
+      openLogicForm({ type: "condition", mode: "edit", condition });
     },
     [openLogicForm],
   );
@@ -108,12 +110,12 @@ const Designer = memo(function Designer({ data }: DesignerProps) {
       const { active, over } = event;
       if (!over) return;
       if (!active.data?.current?.isSidebarBtnLogic) return;
-      if (over.data?.current?.type !== 'logic-board') return;
+      if (over.data?.current?.type !== "logic-board") return;
 
       const logicType = active.data.current.logicType;
-      if (logicType === 'calculator') {
+      if (logicType === "calculator") {
         openCreateCalculator();
-      } else if (logicType === 'condition') {
+      } else if (logicType === "condition") {
         openCreateCondition();
       }
     },
@@ -144,7 +146,11 @@ const Designer = memo(function Designer({ data }: DesignerProps) {
   const mobileBottomSheetElements =
     selectedTab === 1
       ? ELEMENTS.map((el, index) => (
-          <SidebarBtnElement key={index} formElement={el} disabled={isDisabled} />
+          <SidebarBtnElement
+            key={index}
+            formElement={el}
+            disabled={isDisabled}
+          />
         ))
       : [
           <SidebarBtnLogic
@@ -189,7 +195,9 @@ const Designer = memo(function Designer({ data }: DesignerProps) {
     );
   };
 
-  const isLogic = logicFormState?.type === 'calculator' || logicFormState?.type === 'condition';
+  const isLogic =
+    logicFormState?.type === "calculator" ||
+    logicFormState?.type === "condition";
 
   return (
     <div className="w-full h-full flex flex-col px-2 lg:px-4 pt-2">
@@ -205,10 +213,12 @@ const Designer = memo(function Designer({ data }: DesignerProps) {
         />
       </div>
 
-      <div className={`flex flex-1 min-h-0 gap-3 lg:flex-row flex-col ${isLogic ? "xs:border md:border-none xs:border-[#DDE1E6] rounded-[20px]" : ""}`}>
+      <div
+        className={`flex flex-1 min-h-0 gap-3 lg:flex-row flex-col ${isLogic ? "xs:border md:border-none xs:border-[#DDE1E6] rounded-[20px]" : ""}`}
+      >
         <div
           className="flex-1 min-h-0 overflow-y-auto lg:pr-2 pb-24 lg:pb-4"
-          style={{ scrollbarWidth: 'thin' }}
+          style={{ scrollbarWidth: "thin" }}
         >
           {renderMainContent()}
         </div>
@@ -232,7 +242,10 @@ const Designer = memo(function Designer({ data }: DesignerProps) {
       </div>
 
       {!isLogicFormOpen && (
-        <BuilderFAB disabled={isDisabled} isQuestionnaireTab={isQuestionnaireTab} />
+        <BuilderFAB
+          disabled={isDisabled}
+          isQuestionnaireTab={isQuestionnaireTab}
+        />
       )}
 
       <BuilderMobileBottomBar {...sidebarFormProps} {...publishProps} />
@@ -241,8 +254,9 @@ const Designer = memo(function Designer({ data }: DesignerProps) {
         <div className="flex flex-col w-full gap-3">
           <span className="text-[#6F6F6F] text-[13px] font-semibold px-5 py-2">
             {selectedTab == 0 ? "انتخاب منطق" : "انتخاب سوال"}
-            </span>
-          {mobileBottomSheetElements}</div>
+          </span>
+          {mobileBottomSheetElements}
+        </div>
       </DesignerBottomSheet>
 
       {isDesktop && isLogicFormOpen && (

@@ -9,24 +9,41 @@ export default function AdminReviewHandlingTitle({
 }) {
   const isSidebar = variant === "sidebar";
 
+  const tabHalfSx = {
+    width: "50%",
+    flex: "1 1 50%",
+    maxWidth: "50%",
+    minHeight: isSidebar ? 40 : 48,
+    display: "flex",
+    alignItems: "flex-end",
+    justifyContent: "center",
+    pb: 1,
+    fontSize: isSidebar ? "12px" : "13px",
+    lineHeight: 1.4,
+    color: "#1758BA",
+    fontWeight: 400,
+    userSelect: "none",
+  } as const;
+
   return (
-    <Box width="100%">
+    <Box
+      width="100%"
+      sx={{
+        display: "flex",
+        justifyContent: "space-between",
+        alignItems: "stretch",
+        minHeight: isSidebar ? 40 : 48,
+      }}
+    >
+      <Box sx={{ ...tabHalfSx, visibility: "hidden" }} aria-hidden>
+        —
+      </Box>
       <Typography
         component="p"
         sx={{
-          width: "100%",
-          fontSize: isSidebar ? "12px" : "13px",
-          minHeight: isSidebar ? 40 : 48,
-          lineHeight: 1.4,
-          color: "#1758BA",
-          fontWeight: 400,
-          display: "flex",
-          alignItems: "flex-end",
-          justifyContent: "center",
-          pb: 1,
+          ...tabHalfSx,
           borderBottom: "3px solid #1758BA",
           borderRadius: "3px 3px 0 0",
-          userSelect: "none",
         }}
       >
         رسیدگی

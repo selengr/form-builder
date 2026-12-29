@@ -14,9 +14,10 @@ function AdminReviewCardSkeleton() {
     >
       <SkeletonBlock className="h-4 w-2/3 max-w-[220px]" />
       <SkeletonBlock className="h-4 w-1/4 max-w-[96px]" />
-      <div className="flex flex-col gap-2 mt-1 sm:flex-row">
-        <SkeletonBlock className="h-10 flex-1 rounded-xl" />
-        <SkeletonBlock className="h-10 flex-1 rounded-xl" />
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 mt-1 w-full">
+        <SkeletonBlock className="h-[42px] rounded-xl" />
+        <SkeletonBlock className="h-[42px] rounded-xl" />
+        <SkeletonBlock className="h-[42px] rounded-xl" />
       </div>
     </div>
   );

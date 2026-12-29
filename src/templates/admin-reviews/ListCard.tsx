@@ -7,29 +7,15 @@ import type { UnifiedListGridCardProps } from "@/components/unified-list-grid";
 import { formTypePersian } from "@/constants/formDictionaries";
 import type { AdminReviewsListItem } from "./types";
 
-const primaryBtnSx = {
-  height: "40px",
-  borderRadius: "12px",
-  bgcolor: "#1758BA",
-  fontWeight: 700,
-  fontSize: "14px",
-  flex: { xs: "1 1 100%", sm: "1 1 auto" },
-  minWidth: { sm: 0 },
-  boxShadow: "none",
-  "&.MuiButtonBase-root:hover": { bgcolor: "#0F4C8A", boxShadow: "none" },
-} as const;
-
-const outlinedBtnSx = {
-  height: "40px",
+const btnBase = {
+  height: "42px",
   borderRadius: "12px",
   fontWeight: 700,
-  fontSize: "14px",
-  flex: { xs: "1 1 100%", sm: "1 1 auto" },
+  fontSize: { xs: "13px", sm: "14px" },
+  flex: { xs: "1 1 100%", sm: "1 1 0" },
   minWidth: { sm: 0 },
-  color: "#1758BA",
-  borderColor: "#1758BA",
   boxShadow: "none",
-  "&:hover": { borderColor: "#0F4C8A", bgcolor: "rgba(23, 88, 186, 0.04)" },
+  whiteSpace: "nowrap",
 } as const;
 
 export default function AdminReviewsListCard({
@@ -37,6 +23,7 @@ export default function AdminReviewsListCard({
 }: UnifiedListGridCardProps<AdminReviewsListItem>) {
   const router = useRouter();
   const typeLabel = formTypePersian[data.type] ?? data.type;
+  const base = `/admin-reviews/${data.id}`;
 
   return (
     <div
@@ -46,23 +33,57 @@ export default function AdminReviewsListCard({
       <InfoRow label="نام" value={data.name} bold />
       <InfoRow label="نوع" value={typeLabel} bold />
 
-      <div className="mt-1 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
+      <div className="mt-1 grid grid-cols-1 sm:grid-cols-3 gap-2 w-full">
         <Button
           type="button"
           variant="contained"
           disableElevation
-          onClick={() => router.push(`/admin-reviews/${data.id}/form`)}
-          sx={primaryBtnSx}
+          onClick={() => router.push(`${base}/form`)}
+          sx={{
+            ...btnBase,
+            bgcolor: "#1758BA",
+            color: "#fff",
+            "&.MuiButtonBase-root:hover": {
+              bgcolor: "#0F4C8A",
+              boxShadow: "none",
+            },
+          }}
         >
           رسیدگی به فرم
         </Button>
         <Button
           type="button"
           variant="outlined"
-          onClick={() => router.push(`/admin-reviews/${data.id}/report`)}
-          sx={outlinedBtnSx}
+          onClick={() => router.push(`${base}/report`)}
+          sx={{
+            ...btnBase,
+            color: "#0D7A6E",
+            borderColor: "#2CDFC9",
+            bgcolor: "rgba(44, 223, 201, 0.06)",
+            "&:hover": {
+              borderColor: "#1FB8A8",
+              bgcolor: "rgba(44, 223, 201, 0.12)",
+            },
+          }}
         >
-          رسیدگی به گزارش
+          خرده‌گزارش
+        </Button>
+        <Button
+          type="button"
+          variant="outlined"
+          onClick={() => router.push(`${base}/invitation`)}
+          sx={{
+            ...btnBase,
+            color: "#6B4FA0",
+            borderColor: "#C4B5FD",
+            bgcolor: "rgba(139, 92, 246, 0.06)",
+            "&:hover": {
+              borderColor: "#A78BFA",
+              bgcolor: "rgba(139, 92, 246, 0.1)",
+            },
+          }}
+        >
+          دعوتنامه
         </Button>
       </div>
     </div>

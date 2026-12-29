@@ -1,13 +1,13 @@
-"use client";
+'use client';
 
-import { Button, IconButton } from "@mui/material";
-import clsx from "clsx";
-import Link from "next/link";
-import { useParams } from "next/navigation";
-import { CodiconEye } from "@/../public/images/home-page/EyeIcon";
-import { useBuilderViewMode } from "@/context/BuilderViewModeContext";
-import SettingsDialog from "../SettingsDialog/SettingsDialog";
-import type { DesignerSidebarData } from "./DesignerSidebar";
+import Link from 'next/link';
+import clsx from 'clsx';
+import { useParams } from 'next/navigation';
+import { Button, IconButton } from '@mui/material';
+import SettingsDialog from '../SettingsDialog/SettingsDialog';
+import { CodiconEye } from '@/../public/images/home-page/EyeIcon';
+import type { DesignerSidebarData } from './DesignerSidebar';
+import { useBuilderViewMode } from '@/context/BuilderViewModeContext';
 
 const APP_SIDEBAR_WIDTH_PX = 440;
 
@@ -42,17 +42,17 @@ export default function BuilderMobileBottomBar({
 }: BuilderMobileBottomBarProps) {
   const { isAdminReview } = useBuilderViewMode();
   const { id } = useParams();
-  const previewFrom = "?from=builder";
+  const previewFrom = '?from=builder';
 
   if (isAdminReview || isDataCollection) return null;
 
   return (
     <div
       className={clsx(
-        "lg:hidden fixed bottom-0 left-0 z-50 bg-white border-t border-[#E8E8E8] px-4 py-3 flex items-center gap-2",
-        "right-0 md:right-[var(--app-sidebar-width)]",
+        'lg:hidden fixed bottom-0 left-0 z-50 bg-white border-t border-[#E8E8E8] px-4 py-3 flex items-center gap-2',
+        'right-0 md:right-[var(--app-sidebar-width)]',
       )}
-      style={{ ["--app-sidebar-width" as string]: `${APP_SIDEBAR_WIDTH_PX}px` }}
+      style={{ ['--app-sidebar-width' as string]: `${APP_SIDEBAR_WIDTH_PX}px` }}
     >
       <Button
         onClick={onPublish}
@@ -61,14 +61,14 @@ export default function BuilderMobileBottomBar({
         disabled={isPublishDisabled}
         fullWidth
         sx={{
-          backgroundColor: "#1758BA",
+          backgroundColor: '#1758BA',
           fontWeight: 700,
           fontSize: 15,
-          borderRadius: "10px",
+          borderRadius: '10px',
           height: 48,
-          boxShadow: "none",
+          boxShadow: 'none',
           flex: 1,
-          "&:hover": { backgroundColor: "#134a9e" },
+          '&:hover': { backgroundColor: '#134a9e' },
         }}
       >
         {publishLabel}
@@ -91,10 +91,10 @@ export default function BuilderMobileBottomBar({
           sx={{
             height: 48,
             width: 48,
-            borderRadius: "10px",
-            backgroundColor: "#F7F7FF",
+            borderRadius: '10px',
+            backgroundColor: '#F7F7FF',
             flexShrink: 0,
-            border: "none",
+            border: 'none',
           }}
         >
           <CodiconEye color="#1758BA" />

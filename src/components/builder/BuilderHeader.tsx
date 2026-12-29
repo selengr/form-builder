@@ -1,15 +1,15 @@
-"use client";
+'use client';
 
-import { Button, IconButton } from "@mui/material";
-import Link from "next/link";
-import { useParams, useRouter, useSearchParams } from "next/navigation";
-import { useMemo } from "react";
-import { IoIosArrowForward } from "react-icons/io";
-import { CodiconEye } from "@/../public/images/home-page/EyeIcon";
-import { useBuilderViewMode } from "@/context/BuilderViewModeContext";
-import useDesigner from "@/hooks/useDesigner";
-import SettingsDialog from "../SettingsDialog/SettingsDialog";
-import type { DesignerSidebarData } from "./DesignerSidebar";
+import Link from 'next/link';
+import { useMemo } from 'react';
+import { useRouter, useParams, useSearchParams } from 'next/navigation';
+import { Button, IconButton } from '@mui/material';
+import { IoIosArrowForward } from 'react-icons/io';
+import useDesigner from '@/hooks/useDesigner';
+import { useBuilderViewMode } from '@/context/BuilderViewModeContext';
+import SettingsDialog from '../SettingsDialog/SettingsDialog';
+import { CodiconEye } from '@/../public/images/home-page/EyeIcon';
+import type { DesignerSidebarData } from './DesignerSidebar';
 
 interface BuilderHeaderProps {
   data: DesignerSidebarData;
@@ -47,14 +47,14 @@ export default function BuilderHeader({
   const { formName } = useDesigner();
 
   const formId = Array.isArray(id) ? id[0] : id;
-  const title = formTitle || formName || "پرسشنامه جدید";
+  const title = formTitle || formName || 'پرسشنامه جدید';
 
   const previewHref = useMemo(() => {
     const qs = searchParams.toString();
-    const editorPath = `/builder/${formId}${qs ? `?${qs}` : ""}`;
+    const editorPath = `/builder/${formId}${qs ? `?${qs}` : ''}`;
     const params = new URLSearchParams({
-      from: "TESTING",
-      source: "builder",
+      from: 'TESTING',
+      source: 'builder',
       back: editorPath,
     });
     return `/form/${formId}?${params.toString()}`;
@@ -67,10 +67,10 @@ export default function BuilderHeader({
           sx={{
             height: 32,
             width: 32,
-            padding: "6px",
-            border: "none",
-            borderRadius: "10px",
-            backgroundColor: "#F7F7FF",
+            padding: '6px',
+            border: 'none',
+            borderRadius: '10px',
+            backgroundColor: '#F7F7FF',
           }}
         >
           <CodiconEye color="#1758BA" className="p-0" />
@@ -96,14 +96,14 @@ export default function BuilderHeader({
           loading={isPublishing}
           disabled={isPublishDisabled}
           sx={{
-            backgroundColor: "#1758BA",
+            backgroundColor: '#1758BA',
             fontWeight: 500,
             fontSize: 14,
-            borderRadius: "12px",
+            borderRadius: '12px',
             height: { xs: 32, lg: 32 },
             minWidth: { xs: 125, lg: 132 },
-            boxShadow: "none",
-            "&:hover": { backgroundColor: "#134a9e" },
+            boxShadow: 'none',
+            '&:hover': { backgroundColor: '#134a9e' },
           }}
         >
           {publishLabel}
@@ -118,22 +118,14 @@ export default function BuilderHeader({
         dir="rtl"
         className="hidden lg:flex items-center justify-between w-full px-1 pb-3 pr-5 pt-1 shrink-0"
       >
-        <h1 className="text-[16px] font-bold text-[#161616] truncate max-w-[325px]">
-          {title}
-        </h1>
+        <h1 className="text-[16px] font-bold text-[#161616] truncate max-w-[325px]">{title}</h1>
         {actionButtons}
       </div>
 
-      <div
-        dir="rtl"
-        className="flex lg:hidden items-center justify-between w-full px-1 pb-3 shrink-0 relative"
-      >
+      <div dir="rtl" className="flex lg:hidden items-center justify-between w-full px-1 pb-3 shrink-0 relative">
         <button
           type="button"
-          onClick={() => {
-            if (isAdminReview) router.push("/admin-reviews");
-            else router.back();
-          }}
+          onClick={() => router.back()}
           className="flex items-center justify-center w-10 h-10 text-[#2A2A2A]"
           aria-label="بازگشت"
         >

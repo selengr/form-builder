@@ -1,18 +1,12 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useMemo, useState } from "react";
 import { MenuItem } from "../menuItem/MenuItem";
 import { STATIC_LINKS } from "@/constants/staticLinks";
-import { logMenuAclHintsOnce } from "@/lib/logMenuAclHints";
 import { IMenuListProps, IMenuItemData } from "@/types/menus";
-import { applyManagementMenuHierarchy } from "./buildManagementMenu";
 
 const MenuList: React.FC<IMenuListProps> = ({ menuLinks, onItemClick }) => {
   const [expandedMenus, setExpandedMenus] = useState<Set<string | number>>(
     new Set(),
   );
-
-  useEffect(() => {
-    logMenuAclHintsOnce(menuLinks);
-  }, [menuLinks]);
 
   const sortedLinks = useMemo(() => {
     const serverLinks: IMenuItemData[] =
@@ -37,7 +31,52 @@ const MenuList: React.FC<IMenuListProps> = ({ menuLinks, onItemClick }) => {
 
     const byOrder = (a: IMenuItemData, b: IMenuItemData) => a.order - b.order;
 
-    const linksWithHierarchy = applyManagementMenuHierarchy(serverLinks);
+    const langMap = new Map(serverLinks.map((i) => [i.langId, i]));
+
+    const managementMaster = langMap.get("acl.psya.management.master");
+    const assessmentsItem = langMap.get("acl.psya.packaging.master");
+    const surveyItem = langMap.get("acl.psya.survey.master");
+    const dataCollection = langMap.get(
+      "acl.psya.admin.data-collection.master",
+    );
+    const userreportsItem = langMap.get("acl.psya.userreports.master");
+    const adminPackagingRequestItem = langMap.get(
+      "acl.psya.admin.packagingRequest.master",
+    );
+    const dataCollectionFormulasItem = langMap.get(
+      "acl.psya.admin.data-collection.formulas.master",
+    );
+
+    const linksWithHierarchy = serverLinks
+      .map((item) => {
+        if (managementMaster && item.id === managementMaster.id) {
+          const children = (
+            [
+              assessmentsItem,
+              surveyItem,
+              userreportsItem,
+              dataCollection,
+              dataCollectionFormulasItem,
+              adminPackagingRequestItem,
+            ].filter(Boolean) as IMenuItemData[]
+          ).sort(byOrder);
+
+          return { ...item, children };
+        }
+        return item;
+      })
+      .filter((item) => {
+        if (!managementMaster) return true;
+
+        return ![
+          assessmentsItem?.id,
+          surveyItem?.id,
+          userreportsItem?.id,
+          dataCollection?.id,
+          dataCollectionFormulasItem?.id,
+          adminPackagingRequestItem?.id,
+        ].includes(item.id);
+      });
 
     return [
       ...linksWithHierarchy.sort(byOrder),

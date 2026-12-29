@@ -10,6 +10,12 @@ export default async function AdminReviewFormPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
+  const formBuilderId = Number(id);
+
+  if (!Number.isFinite(formBuilderId)) {
+    return <AdminReviewFormError message="شناسه فرم نامعتبر است" />;
+  }
+
   const response = await getAdminFormAction(id);
 
   if (!response.success) {
@@ -18,6 +24,7 @@ export default async function AdminReviewFormPage({
 
   return (
     <AdminReviewFormBuilderWrapper
+      formBuilderId={formBuilderId}
       data={response.data as Record<string, unknown>}
     />
   );

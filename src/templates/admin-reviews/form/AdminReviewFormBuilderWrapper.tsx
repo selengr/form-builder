@@ -10,8 +10,10 @@ import AdminReviewFormBuilder from "./AdminReviewFormBuilder";
 
 export default function AdminReviewFormBuilderWrapper({
   data,
+  formBuilderId,
 }: {
   data: Record<string, unknown>;
+  formBuilderId: number;
 }) {
   const setElements = useActionElements();
   const {

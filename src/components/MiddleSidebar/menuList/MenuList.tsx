@@ -1,6 +1,7 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { MenuItem } from "../menuItem/MenuItem";
 import { STATIC_LINKS } from "@/constants/staticLinks";
+import { logMenuAclHintsOnce } from "@/lib/logMenuAclHints";
 import { IMenuListProps, IMenuItemData } from "@/types/menus";
 import { applyManagementMenuHierarchy } from "./buildManagementMenu";
 
@@ -8,6 +9,10 @@ const MenuList: React.FC<IMenuListProps> = ({ menuLinks, onItemClick }) => {
   const [expandedMenus, setExpandedMenus] = useState<Set<string | number>>(
     new Set(),
   );
+
+  useEffect(() => {
+    logMenuAclHintsOnce(menuLinks);
+  }, [menuLinks]);
 
   const sortedLinks = useMemo(() => {
     const serverLinks: IMenuItemData[] =

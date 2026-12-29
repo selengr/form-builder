@@ -74,11 +74,6 @@ export default function AdminReviewFormBuilderWrapper({
     setFormName,
   ]);
 
-  const formBuilderId = Number(data.id);
-  if (!Number.isFinite(formBuilderId)) {
-    return null;
-  }
-
   return (
     <AdminReviewFormBuilder
       data={data as DesignerSidebarData}

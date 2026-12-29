@@ -7,14 +7,16 @@ import AdminReviewDesigner from "./AdminReviewDesigner";
 
 interface AdminReviewFormBuilderProps {
   data: DesignerSidebarData;
+  formBuilderId: number;
 }
 
 const AdminReviewFormBuilder = memo(function AdminReviewFormBuilder({
   data,
+  formBuilderId,
 }: AdminReviewFormBuilderProps) {
   return (
     <DndContext>
-      <AdminReviewDesigner data={data} />
+      <AdminReviewDesigner data={data} formBuilderId={formBuilderId} />
     </DndContext>
   );
 });

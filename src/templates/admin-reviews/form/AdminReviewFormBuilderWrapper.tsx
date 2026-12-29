@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import type { DesignerSidebarData } from "@/components/builder/DesignerSidebar";
 import useActionDesigner from "@/hooks/useActionDesigner";
 import useActionElements from "@/hooks/useActionElements";
 import { idGenerator } from "@/lib/idGenerator";
@@ -71,5 +72,15 @@ export default function AdminReviewFormBuilderWrapper({
     setFormName,
   ]);
 
-  return <AdminReviewFormBuilder data={data} />;
+  const formBuilderId = Number(data.id);
+  if (!Number.isFinite(formBuilderId)) {
+    return null;
+  }
+
+  return (
+    <AdminReviewFormBuilder
+      data={data as DesignerSidebarData}
+      formBuilderId={formBuilderId}
+    />
+  );
 }

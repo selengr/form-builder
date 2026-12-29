@@ -7,15 +7,18 @@ import DesignerSidebar from "@/components/builder/DesignerSidebar";
 import useDesigner from "@/hooks/useDesigner";
 import LogicBoard from "@/templates/builder/logic/LogicBoard";
 import { DesignerTabsNew } from "@/templates/builder/TabComponent";
-import AdminReviewBuilderHeader from "./AdminReviewBuilderHeader";
+import AdminReviewFormHandlingPanel from "./AdminReviewFormHandlingPanel";
+import AdminReviewFormTopBar from "./AdminReviewFormTopBar";
 import AdminReviewKanbanBoard from "./AdminReviewKanbanBoard";
 
 interface AdminReviewDesignerProps {
   data: DesignerSidebarData;
+  formBuilderId: number;
 }
 
 const AdminReviewDesigner = memo(function AdminReviewDesigner({
   data,
+  formBuilderId,
 }: AdminReviewDesignerProps) {
   const [selectedTab, setSelectedTab] = useState(1);
   const { formName } = useDesigner();
@@ -47,9 +50,9 @@ const AdminReviewDesigner = memo(function AdminReviewDesigner({
   };
 
   return (
-    <div className="w-full h-full flex flex-col px-2 lg:px-4 pt-2">
+    <div className="w-full h-full flex flex-col px-2 lg:px-4 pt-2 min-h-0">
       <CreateFieldDialog />
-      <AdminReviewBuilderHeader formTitle={formTitle} />
+      <AdminReviewFormTopBar formTitle={formTitle} />
 
       <div className="lg:hidden shrink-0 px-10">
         <DesignerTabsNew
@@ -84,6 +87,8 @@ const AdminReviewDesigner = memo(function AdminReviewDesigner({
           />
         </div>
       </div>
+
+      <AdminReviewFormHandlingPanel formBuilderId={formBuilderId} />
     </div>
   );
 });

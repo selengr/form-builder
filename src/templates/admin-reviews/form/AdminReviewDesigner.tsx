@@ -4,6 +4,7 @@ import { memo, useEffect, useState } from "react";
 import CreateFieldDialog from "@/components/builder/CreateFieldDialog";
 import type { DesignerSidebarData } from "@/components/builder/DesignerSidebar";
 import useDesigner from "@/hooks/useDesigner";
+import type { BuilderLogChangeStatusItem } from "@/templates/builder/logChangeStatus";
 import AdminReviewFormHandlingSidebar from "./AdminReviewFormHandlingSidebar";
 import AdminReviewFormTopBar from "./AdminReviewFormTopBar";
 import AdminReviewKanbanBoard from "./AdminReviewKanbanBoard";
@@ -11,10 +12,12 @@ import AdminReviewKanbanBoard from "./AdminReviewKanbanBoard";
 interface AdminReviewDesignerProps {
   data: DesignerSidebarData;
   formBuilderId: number;
+  logChangeStatusList: BuilderLogChangeStatusItem[];
 }
 
 const AdminReviewDesigner = memo(function AdminReviewDesigner({
   formBuilderId,
+  logChangeStatusList,
 }: AdminReviewDesignerProps) {
   const { formName } = useDesigner();
   const [formTitle, setFormTitle] = useState("");
@@ -28,7 +31,10 @@ const AdminReviewDesigner = memo(function AdminReviewDesigner({
       <CreateFieldDialog />
       <AdminReviewFormTopBar formTitle={formTitle} />
 
-      <AdminReviewFormHandlingSidebar formBuilderId={formBuilderId}>
+      <AdminReviewFormHandlingSidebar
+        formBuilderId={formBuilderId}
+        logChangeStatusList={logChangeStatusList}
+      >
         <AdminReviewKanbanBoard />
       </AdminReviewFormHandlingSidebar>
     </div>

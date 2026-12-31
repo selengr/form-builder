@@ -100,6 +100,13 @@ export function hasBuilderReviewLogs(
   return Array.isArray(list) && list.length > 0;
 }
 
+export function filterFormLogChangeStatusList(
+  list: BuilderLogChangeStatusItem[] | undefined | null,
+): BuilderLogChangeStatusItem[] {
+  if (!Array.isArray(list)) return [];
+  return list.filter((item) => item.msgType?.trim().toUpperCase() === "FORM");
+}
+
 export function statusChangeAccent(newStatus?: string): string {
   switch (newStatus) {
     case "READY_TO_PUBLISH":

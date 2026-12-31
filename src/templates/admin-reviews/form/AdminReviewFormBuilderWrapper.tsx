@@ -6,7 +6,15 @@ import useActionDesigner from "@/hooks/useActionDesigner";
 import useActionElements from "@/hooks/useActionElements";
 import { idGenerator } from "@/lib/idGenerator";
 import type { FormElementInstance } from "@/types/FormElements";
+import type { BuilderLogChangeStatusItem } from "@/templates/builder/logChangeStatus";
 import AdminReviewFormBuilder from "./AdminReviewFormBuilder";
+
+function parseLogChangeStatusList(
+  raw: unknown,
+): BuilderLogChangeStatusItem[] {
+  if (!Array.isArray(raw)) return [];
+  return raw as BuilderLogChangeStatusItem[];
+}
 
 export default function AdminReviewFormBuilderWrapper({
   data,
@@ -74,10 +82,13 @@ export default function AdminReviewFormBuilderWrapper({
     setFormName,
   ]);
 
+  const logChangeStatusList = parseLogChangeStatusList(data.logChangeStatusList);
+
   return (
     <AdminReviewFormBuilder
       data={data as DesignerSidebarData}
       formBuilderId={formBuilderId}
+      logChangeStatusList={logChangeStatusList}
     />
   );
 }

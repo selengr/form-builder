@@ -1,10 +1,12 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { BUILDER_SIDEBAR_WIDTH } from "@/constants/builderSidebar";
+import type { BuilderLogChangeStatusItem } from "@/templates/builder/logChangeStatus";
 import AdminReviewFormHandlingCards from "./AdminReviewFormHandlingCards";
 import AdminReviewFormHandlingDialog from "./AdminReviewFormHandlingDialog";
-import AdminReviewHandlingTitle from "./AdminReviewHandlingTitle";
+import AdminReviewFormHistoryPanel from "./AdminReviewFormHistoryPanel";
+import AdminReviewSidebarTabs from "./AdminReviewSidebarTabs";
 import { useAdminReviewFormHandling } from "./useAdminReviewFormHandling";
 
 const SIDEBAR_BOX_CLASS =
@@ -20,7 +22,7 @@ function HandlingSidebarBox({
   return (
     <div className={`${SIDEBAR_BOX_CLASS} ${className}`}>
       <div
-        className="flex flex-col gap-2 p-2 overflow-y-auto flex-1"
+        className="flex flex-col gap-2 p-2 overflow-y-auto flex-1 max-h-[min(70vh,520px)]"
         style={{ scrollbarWidth: "thin" }}
       >
         {children}
@@ -31,11 +33,15 @@ function HandlingSidebarBox({
 
 export default function AdminReviewFormHandlingSidebar({
   formBuilderId,
+  logChangeStatusList,
   children,
 }: {
   formBuilderId: number;
+  logChangeStatusList: BuilderLogChangeStatusItem[];
   children: ReactNode;
 }) {
+  const [sidebarTab, setSidebarTab] = useState(0);
+
   const {
     pending,
     activeAction,
@@ -45,18 +51,25 @@ export default function AdminReviewFormHandlingSidebar({
     handleConfirm,
   } = useAdminReviewFormHandling(formBuilderId);
 
-  const cards = (
-    <AdminReviewFormHandlingCards pending={pending} onSelect={openDialog} />
-  );
+  const sidebarBody =
+    sidebarTab === 0 ? (
+      <AdminReviewFormHandlingCards pending={pending} onSelect={openDialog} />
+    ) : (
+      <AdminReviewFormHistoryPanel logChangeStatusList={logChangeStatusList} />
+    );
 
   return (
     <>
       <div className="flex flex-1 min-h-0 w-full flex-col lg:flex-row gap-3">
         <div className="lg:hidden shrink-0 w-full flex flex-col gap-2">
           <div className="px-10">
-            <AdminReviewHandlingTitle variant="mobile" />
+            <AdminReviewSidebarTabs
+              variant="mobile"
+              value={sidebarTab}
+              onChange={setSidebarTab}
+            />
           </div>
-          <HandlingSidebarBox className="mx-0">{cards}</HandlingSidebarBox>
+          <HandlingSidebarBox className="mx-0">{sidebarBody}</HandlingSidebarBox>
         </div>
 
         <div
@@ -69,9 +82,13 @@ export default function AdminReviewFormHandlingSidebar({
         <div className={`hidden lg:flex flex-col shrink-0 ${BUILDER_SIDEBAR_WIDTH}`}>
           <div className={`${BUILDER_SIDEBAR_WIDTH} sticky top-4 flex flex-col`}>
             <div className="px-10 shrink-0">
-              <AdminReviewHandlingTitle variant="sidebar" />
+              <AdminReviewSidebarTabs
+                variant="sidebar"
+                value={sidebarTab}
+                onChange={setSidebarTab}
+              />
             </div>
-            <HandlingSidebarBox>{cards}</HandlingSidebarBox>
+            <HandlingSidebarBox>{sidebarBody}</HandlingSidebarBox>
           </div>
         </div>
       </div>

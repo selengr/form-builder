@@ -46,6 +46,7 @@ const MenuList: React.FC<IMenuListProps> = ({ menuLinks, onItemClick }) => {
     const dataCollectionFormulasItem = langMap.get(
       "acl.psya.admin.data-collection.formulas.master",
     );
+    const adminReviewsItem = langMap.get("acl.psya.admin.reviews.master");
 
     const linksWithHierarchy = serverLinks
       .map((item) => {
@@ -58,6 +59,7 @@ const MenuList: React.FC<IMenuListProps> = ({ menuLinks, onItemClick }) => {
               dataCollection,
               dataCollectionFormulasItem,
               adminPackagingRequestItem,
+              adminReviewsItem,
             ].filter(Boolean) as IMenuItemData[]
           ).sort(byOrder);
 
@@ -75,6 +77,7 @@ const MenuList: React.FC<IMenuListProps> = ({ menuLinks, onItemClick }) => {
           dataCollection?.id,
           dataCollectionFormulasItem?.id,
           adminPackagingRequestItem?.id,
+          adminReviewsItem?.id,
         ].includes(item.id);
       });
 

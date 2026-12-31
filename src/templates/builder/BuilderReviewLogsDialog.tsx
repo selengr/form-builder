@@ -12,6 +12,7 @@ import {
 } from "@mui/material";
 import { IoArrowBack } from "react-icons/io5";
 
+import ReviewLogTypeIcon from "./ReviewLogTypeIcon";
 import {
   BuilderLogChangeStatusItem,
   formatLogChangeAtDate,
@@ -46,15 +47,17 @@ function LogChangeEntry({
   isLast: boolean;
 }) {
   const meta = getLogChangeMsgTypeMeta(log.msgType);
-  const Icon = meta.icon;
   const dateLabel = formatLogChangeAtDate(log.atDate);
   const accent = statusChangeAccent(log.newStatus);
   const comment = log.adminReviewsComment?.trim();
 
   return (
     <Box
+      dir="rtl"
       sx={{
         display: "flex",
+        flexDirection: "row",
+        direction: "rtl",
         gap: 1.5,
         position: "relative",
         pb: isLast ? 0 : 2.5,
@@ -69,22 +72,8 @@ function LogChangeEntry({
           alignItems: "center",
         }}
       >
-        <Box
-          title={meta.label}
-          aria-label={meta.label}
-          sx={{
-            width: 42,
-            height: 42,
-            borderRadius: "12px",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            bgcolor: meta.softBg,
-            color: meta.accent,
-            zIndex: 1,
-          }}
-        >
-          <Icon size={21} />
+        <Box aria-label={meta.label}>
+          <ReviewLogTypeIcon msgType={log.msgType} />
         </Box>
         {!isLast ? (
           <Box
@@ -118,7 +107,8 @@ function LogChangeEntry({
             sx={{
               position: "absolute",
               top: 10,
-              left: 10,
+              right: 10,
+              left: "auto",
               height: 24,
               fontWeight: 600,
               fontSize: 11,
@@ -151,7 +141,13 @@ function LogChangeEntry({
             تغییر وضعیت
           </Typography>
 
-          <Stack direction="row" flexWrap="wrap" alignItems="center" gap={0.75}>
+          <Stack
+            direction="row"
+            flexWrap="wrap"
+            alignItems="center"
+            gap={0.75}
+            sx={{ direction: "rtl" }}
+          >
             <Chip
               size="small"
               label={getLogChangeStatusLabel(log.lastStatus)}
@@ -163,7 +159,7 @@ function LogChangeEntry({
             />
             <IoArrowBack
               size={14}
-              style={{ color: accent, flexShrink: 0, transform: "rotate(180deg)" }}
+              style={{ color: accent, flexShrink: 0 }}
               aria-hidden
             />
             <Chip
@@ -228,19 +224,25 @@ export default function BuilderReviewLogsDialog({
 
   return (
     <Dialog open={open} onClose={onClose} dir="rtl" sx={dialogSx}>
-      <Box sx={{ display: "flex", justifyContent: "flex-start", alignItems: "center" }}>
+      <Box
+        dir="rtl"
+        sx={{ display: "flex", justifyContent: "flex-start", alignItems: "center" }}
+      >
         <IconButton aria-label="بستن" onClick={onClose} sx={{ m: 1, mt: 1.5 }}>
           <CgClose color="#404040" size="1.5rem" />
         </IconButton>
       </Box>
 
       <DialogContent
+        dir="rtl"
         sx={{
           px: 3,
           pt: 0,
           pb: 3,
           maxHeight: "min(480px, 62vh)",
           overflowY: "auto",
+          direction: "rtl",
+          textAlign: "right",
         }}
       >
         <Typography
@@ -250,7 +252,7 @@ export default function BuilderReviewLogsDialog({
           textAlign="center"
           sx={{ mb: formName ? 0.5 : 2 }}
         >
-          تاریخچه رسیدگی
+          تاریخچه
         </Typography>
         {formName ? (
           <Typography

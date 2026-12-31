@@ -28,6 +28,7 @@ import {
   getBuilderCardStatusLabel,
 } from './builderCardStatus';
 import { hasBuilderReviewLogs } from './logChangeStatus';
+import ReviewLogTypeIcon from './ReviewLogTypeIcon';
 // actions
 import { changeFormStatusAction } from '@actions/builder/changeFormStatusAction';
 import { duplicateFormAction } from '@actions/builder/duplicateFormAction';
@@ -200,14 +201,13 @@ export default function ListCard({ data }: UnifiedListGridCardProps<BuilderListI
               <IconButton
                 onClick={() => setOpenReviewLogsDialog(true)}
                 disabled={loading}
-                aria-label="تاریخچه رسیدگی"
-                title="تاریخچه رسیدگی">
-                <Image
-                  src="/api/images?folder=menu&file=ic_user-reports.svg"
-                  alt=""
-                  width={24}
-                  height={24}
-                  unoptimized
+                aria-label="تاریخچه"
+                title="تاریخچه"
+                sx={{ p: 0.75 }}>
+                <ReviewLogTypeIcon
+                  msgType={reviewLogs[0]?.msgType ?? 'FORM'}
+                  boxSize={30}
+                  iconSize={17}
                 />
               </IconButton>
             ) : null}

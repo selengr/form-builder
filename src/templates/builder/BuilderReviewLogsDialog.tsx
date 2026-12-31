@@ -61,6 +61,10 @@ export default function BuilderReviewLogsDialog({
           overflowY: "auto",
           direction: "rtl",
           textAlign: "right",
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "stretch",
+          "&.MuiDialogContent-root": { direction: "rtl" },
         }}
       >
         <Typography
@@ -83,9 +87,7 @@ export default function BuilderReviewLogsDialog({
           </Typography>
         ) : null}
 
-        <Box sx={{ width: "100%", direction: "rtl", textAlign: "right" }}>
-          <LogChangeStatusListView logs={logs} density="modal" />
-        </Box>
+        <LogChangeStatusListView logs={logs} density="modal" />
       </DialogContent>
     </Dialog>
   );

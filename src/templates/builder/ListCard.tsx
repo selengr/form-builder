@@ -202,13 +202,8 @@ export default function ListCard({ data }: UnifiedListGridCardProps<BuilderListI
                 onClick={() => setOpenReviewLogsDialog(true)}
                 disabled={loading}
                 aria-label="تاریخچه"
-                title="تاریخچه"
-                sx={{ p: 0.75 }}>
-                <ReviewLogTypeIcon
-                  msgType={reviewLogs[0]?.msgType ?? 'FORM'}
-                  boxSize={30}
-                  iconSize={17}
-                />
+                title="تاریخچه">
+                <ReviewLogTypeIcon msgType={reviewLogs[0]?.msgType ?? 'FORM'} size={24} />
               </IconButton>
             ) : null}
 

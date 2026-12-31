@@ -55,44 +55,15 @@ function LogChangeEntry({
     <Box
       dir="rtl"
       sx={{
-        display: "flex",
-        flexDirection: "row",
-        direction: "rtl",
-        gap: 1.5,
         position: "relative",
-        pb: isLast ? 0 : 2.5,
+        pb: isLast ? 0 : 2,
+        pr: 1.5,
+        mr: 0.5,
+        borderRight: isLast ? "none" : "2px solid #DDE1E6",
       }}
     >
       <Box
         sx={{
-          width: 42,
-          flexShrink: 0,
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "center",
-        }}
-      >
-        <Box aria-label={meta.label}>
-          <ReviewLogTypeIcon msgType={log.msgType} />
-        </Box>
-        {!isLast ? (
-          <Box
-            sx={{
-              flex: 1,
-              width: 2,
-              mt: 0.75,
-              borderRadius: 4,
-              bgcolor: "#DDE1E6",
-              minHeight: 20,
-            }}
-          />
-        ) : null}
-      </Box>
-
-      <Box
-        sx={{
-          flex: 1,
-          minWidth: 0,
           borderRadius: "16px",
           border: "1px solid #DDE1E6",
           bgcolor: "#FAFAFA",
@@ -107,8 +78,7 @@ function LogChangeEntry({
             sx={{
               position: "absolute",
               top: 10,
-              right: 10,
-              left: "auto",
+              left: 10,
               height: 24,
               fontWeight: 600,
               fontSize: 11,
@@ -119,27 +89,34 @@ function LogChangeEntry({
           />
         ) : null}
 
-        <Stack spacing={1} sx={{ pt: dateLabel ? 3.25 : 0 }}>
-          {log.msgType?.toUpperCase() === "CUSTOM_SMS" ? (
-            <Typography
-              component="span"
-              sx={{
-                fontWeight: 700,
-                fontSize: 12,
-                color: meta.accent,
-                letterSpacing: 0.4,
-                textTransform: "uppercase",
-                textDecoration: "underline",
-                textUnderlineOffset: 3,
-              }}
-            >
-              {log.msgType}
+        <Stack spacing={1.25} sx={{ pt: dateLabel ? 3.25 : 0 }}>
+          <Stack
+            direction="row"
+            alignItems="center"
+            gap={1}
+            sx={{ direction: "rtl", justifyContent: "flex-start" }}
+          >
+            <ReviewLogTypeIcon msgType={log.msgType} size={24} />
+            {log.msgType?.toUpperCase() === "CUSTOM_SMS" ? (
+              <Typography
+                component="span"
+                sx={{
+                  fontWeight: 700,
+                  fontSize: 12,
+                  color: meta.accent,
+                  letterSpacing: 0.4,
+                  textTransform: "uppercase",
+                  textDecoration: "underline",
+                  textUnderlineOffset: 3,
+                }}
+              >
+                {log.msgType}
+              </Typography>
+            ) : null}
+            <Typography variant="body2" sx={{ fontWeight: 700, color: "#161616", fontSize: 13 }}>
+              تغییر وضعیت
             </Typography>
-          ) : null}
-
-          <Typography variant="body2" sx={{ fontWeight: 700, color: "#161616", fontSize: 13 }}>
-            تغییر وضعیت
-          </Typography>
+          </Stack>
 
           <Stack
             direction="row"
@@ -157,11 +134,7 @@ function LogChangeEntry({
                 border: "1px solid #DDE1E6",
               }}
             />
-            <IoArrowBack
-              size={14}
-              style={{ color: accent, flexShrink: 0 }}
-              aria-hidden
-            />
+            <IoArrowBack size={14} style={{ color: accent, flexShrink: 0 }} aria-hidden />
             <Chip
               size="small"
               label={getLogChangeStatusLabel(log.newStatus)}
@@ -177,7 +150,6 @@ function LogChangeEntry({
           {comment ? (
             <Box
               sx={{
-                mt: 0.5,
                 p: 1.5,
                 borderRadius: "12px",
                 bgcolor: "#fff",
@@ -270,7 +242,7 @@ export default function BuilderReviewLogsDialog({
             رویدادی ثبت نشده است.
           </Typography>
         ) : (
-          <Stack spacing={0}>
+          <Stack spacing={0} sx={{ direction: "rtl" }}>
             {sorted.map((log, index) => (
               <LogChangeEntry
                 key={log.id}

@@ -6,6 +6,7 @@ import { toast } from 'sonner';
 import { useRouter } from 'next/navigation';
 import { Button, IconButton } from '@mui/material';
 import { AiOutlinePieChart } from 'react-icons/ai';
+import { LuScrollText } from 'react-icons/lu';
 import React, { useCallback, useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 // components
@@ -22,12 +23,12 @@ import TrashIcon from '@/../public/images/home-page/trash.svg';
 // constants
 import { formTypePersian } from '@/constants/formDictionaries';
 import BuilderReviewLogsDialog from './BuilderReviewLogsDialog';
-import { debugLogChangeStatusList } from './debugLogChangeStatusList';
 import {
   builderStatusActsAsCreate,
   builderStatusHidesEditControls,
   getBuilderCardStatusLabel,
 } from './builderCardStatus';
+import { hasBuilderReviewLogs } from './logChangeStatus';
 // actions
 import { changeFormStatusAction } from '@actions/builder/changeFormStatusAction';
 import { duplicateFormAction } from '@actions/builder/duplicateFormAction';
@@ -139,6 +140,8 @@ export default function ListCard({ data }: UnifiedListGridCardProps<BuilderListI
   const actsAsCreate = builderStatusActsAsCreate(data.status);
   const showSettingsEdit = !actsAsCreate && !hideEditControls;
   const showBuilderEditLink = actsAsCreate && !isPackaging;
+  const reviewLogs = data.logChangeStatusList ?? [];
+  const showReviewLogsButton = hasBuilderReviewLogs(reviewLogs);
 
   return (
     <>
@@ -194,28 +197,23 @@ export default function ListCard({ data }: UnifiedListGridCardProps<BuilderListI
           </button>
 
           <div className="flex gap-2 flex-wrap items-center justify-end">
-            <IconButton
-              onClick={() => {
-                debugLogChangeStatusList('کلیک آیکن لاگ', data as Record<string, unknown>);
-                setOpenReviewLogsDialog(true);
-              }}
-              disabled={loading}
-              aria-label="لاگ رسیدگی"
-              title="لاگ رسیدگی"
-              sx={{
-                bgcolor: '#F7F7FF',
-                borderRadius: '10px',
-                width: 40,
-                height: 40,
-              }}>
-              <Image
-                src="/api/images?folder=menu&file=ic_user-reports.svg"
-                alt=""
-                width={22}
-                height={22}
-                unoptimized
-              />
-            </IconButton>
+            {showReviewLogsButton ? (
+              <IconButton
+                onClick={() => setOpenReviewLogsDialog(true)}
+                disabled={loading}
+                aria-label="تاریخچه رسیدگی"
+                title="تاریخچه رسیدگی"
+                sx={{
+                  bgcolor: '#E8F1FC',
+                  borderRadius: '10px',
+                  width: 40,
+                  height: 40,
+                  border: '1px solid #C5D9F5',
+                  '&:hover': { bgcolor: '#DCEBFA' },
+                }}>
+                <LuScrollText size={21} color="#1758BA" />
+              </IconButton>
+            ) : null}
 
             {data.status !== 'PUBLISH' && (
               <IconButton
@@ -268,6 +266,7 @@ export default function ListCard({ data }: UnifiedListGridCardProps<BuilderListI
         open={openReviewLogsDialog}
         onClose={() => setOpenReviewLogsDialog(false)}
         formName={data.name}
+        logs={reviewLogs}
       />
 
       <ConfirmDialog

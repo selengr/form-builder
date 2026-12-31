@@ -5,7 +5,6 @@ import {
 } from '@/components/unified-list-grid';
 import { applySearchValue } from '@/components/unified-list-grid/utils/searchBoxList';
 import { BuilderListItem } from './types';
-import { debugLogChangeStatusListForPage } from './debugLogChangeStatusList';
 
 export const builderListFetcher: UnifiedListGridFetcher<BuilderListItem> = async ({
   pageParam,
@@ -36,12 +35,9 @@ export const builderListFetcher: UnifiedListGridFetcher<BuilderListItem> = async
     return { success: false, message: result.message };
   }
 
-  const rows = result.data as BuilderListItem[];
-  debugLogChangeStatusListForPage(rows as Record<string, unknown>[]);
-
   return {
     success: true,
-    data: rows,
+    data: result.data as BuilderListItem[],
     total: result.total,
   };
 };

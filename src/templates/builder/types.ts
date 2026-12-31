@@ -1,4 +1,5 @@
 import { TFormType } from '@/constants/formDictionaries';
+import type { BuilderLogChangeStatusItem } from './logChangeStatus';
 
 export interface BuilderListItem {
   id: string;
@@ -17,6 +18,7 @@ export interface BuilderListItem {
     responseLimitation: string | null;
   };
   questionListSize: number;
+  logChangeStatusList?: BuilderLogChangeStatusItem[];
 }
 
 export const BUILDER_LIST_QUERY_KEY = 'builder_list';

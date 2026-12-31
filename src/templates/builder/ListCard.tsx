@@ -6,7 +6,6 @@ import { toast } from 'sonner';
 import { useRouter } from 'next/navigation';
 import { Button, IconButton } from '@mui/material';
 import { AiOutlinePieChart } from 'react-icons/ai';
-import { LuScrollText } from 'react-icons/lu';
 import React, { useCallback, useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 // components
@@ -202,16 +201,14 @@ export default function ListCard({ data }: UnifiedListGridCardProps<BuilderListI
                 onClick={() => setOpenReviewLogsDialog(true)}
                 disabled={loading}
                 aria-label="تاریخچه رسیدگی"
-                title="تاریخچه رسیدگی"
-                sx={{
-                  bgcolor: '#E8F1FC',
-                  borderRadius: '10px',
-                  width: 40,
-                  height: 40,
-                  border: '1px solid #C5D9F5',
-                  '&:hover': { bgcolor: '#DCEBFA' },
-                }}>
-                <LuScrollText size={21} color="#1758BA" />
+                title="تاریخچه رسیدگی">
+                <Image
+                  src="/api/images?folder=menu&file=ic_user-reports.svg"
+                  alt=""
+                  width={24}
+                  height={24}
+                  unoptimized
+                />
               </IconButton>
             ) : null}
 

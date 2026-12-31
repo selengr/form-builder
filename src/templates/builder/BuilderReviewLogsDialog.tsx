@@ -1,12 +1,12 @@
 "use client";
 
+import { CgClose } from "react-icons/cg";
 import {
   Box,
-  Button,
   Chip,
   Dialog,
-  DialogActions,
   DialogContent,
+  IconButton,
   Stack,
   Typography,
 } from "@mui/material";
@@ -20,6 +20,23 @@ import {
   sortLogChangeStatusList,
   statusChangeAccent,
 } from "./logChangeStatus";
+
+const dialogSx = {
+  overflow: "hidden",
+  scrollbarWidth: "none",
+  "& .MuiPaper-root": {
+    borderRadius: "24px",
+    margin: "10px",
+    width: "100%",
+    maxWidth: "520px",
+    overflow: "hidden",
+    direction: "rtl",
+  },
+  "& .MuiDialog-container": {
+    backdropFilter: "blur(4px)",
+    backgroundColor: "hsl(0deg 0% 100% / 50%)",
+  },
+} as const;
 
 function LogChangeEntry({
   log,
@@ -45,7 +62,7 @@ function LogChangeEntry({
     >
       <Box
         sx={{
-          width: 44,
+          width: 42,
           flexShrink: 0,
           display: "flex",
           flexDirection: "column",
@@ -56,31 +73,28 @@ function LogChangeEntry({
           title={meta.label}
           aria-label={meta.label}
           sx={{
-            width: 44,
-            height: 44,
-            borderRadius: "14px",
+            width: 42,
+            height: 42,
+            borderRadius: "12px",
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
             bgcolor: meta.softBg,
             color: meta.accent,
-            border: `2px solid ${meta.accent}22`,
-            boxShadow: `0 6px 16px ${meta.accent}18`,
             zIndex: 1,
           }}
         >
-          <Icon size={22} />
+          <Icon size={21} />
         </Box>
         {!isLast ? (
           <Box
             sx={{
               flex: 1,
-              width: 3,
+              width: 2,
               mt: 0.75,
               borderRadius: 4,
-              bgcolor: "linear-gradient(180deg, #DDE4F0 0%, #EEF2F8 100%)",
-              background: "linear-gradient(180deg, #C5D4EA 0%, #E8EEF6 100%)",
-              minHeight: 24,
+              bgcolor: "#DDE1E6",
+              minHeight: 20,
             }}
           />
         ) : null}
@@ -90,22 +104,11 @@ function LogChangeEntry({
         sx={{
           flex: 1,
           minWidth: 0,
-          borderRadius: "18px",
-          border: "1px solid #E3E8F0",
-          bgcolor: "#FAFBFE",
+          borderRadius: "16px",
+          border: "1px solid #DDE1E6",
+          bgcolor: "#FAFAFA",
           p: 2,
           position: "relative",
-          overflow: "hidden",
-          boxShadow: "0 8px 24px rgba(23, 88, 186, 0.06)",
-          "&::before": {
-            content: '""',
-            position: "absolute",
-            top: 0,
-            right: 0,
-            left: 0,
-            height: 4,
-            background: `linear-gradient(90deg, ${meta.accent}, ${accent})`,
-          },
         }}
       >
         {dateLabel ? (
@@ -114,57 +117,48 @@ function LogChangeEntry({
             label={dateLabel}
             sx={{
               position: "absolute",
-              top: 12,
-              left: 12,
-              height: 26,
-              fontWeight: 700,
+              top: 10,
+              left: 10,
+              height: 24,
+              fontWeight: 600,
               fontSize: 11,
               bgcolor: "#fff",
-              border: "1px solid #E0E6EF",
-              color: "#4A5568",
+              border: "1px solid #DDE1E6",
+              color: "#525252",
             }}
           />
         ) : null}
 
-        <Stack spacing={1} sx={{ pt: dateLabel ? 3.5 : 0.5 }}>
+        <Stack spacing={1} sx={{ pt: dateLabel ? 3.25 : 0 }}>
           {log.msgType?.toUpperCase() === "CUSTOM_SMS" ? (
             <Typography
               component="span"
               sx={{
-                fontWeight: 800,
-                fontSize: 13,
+                fontWeight: 700,
+                fontSize: 12,
                 color: meta.accent,
-                letterSpacing: 0.5,
+                letterSpacing: 0.4,
                 textTransform: "uppercase",
                 textDecoration: "underline",
-                textUnderlineOffset: 4,
+                textUnderlineOffset: 3,
               }}
             >
               {log.msgType}
             </Typography>
           ) : null}
 
-          <Typography
-            variant="body2"
-            sx={{ fontWeight: 700, color: "#1A202C", fontSize: 13 }}
-          >
+          <Typography variant="body2" sx={{ fontWeight: 700, color: "#161616", fontSize: 13 }}>
             تغییر وضعیت
           </Typography>
 
-          <Stack
-            direction="row"
-            flexWrap="wrap"
-            alignItems="center"
-            gap={0.75}
-            sx={{ mt: 0.25 }}
-          >
+          <Stack direction="row" flexWrap="wrap" alignItems="center" gap={0.75}>
             <Chip
               size="small"
               label={getLogChangeStatusLabel(log.lastStatus)}
               sx={{
                 fontWeight: 600,
-                bgcolor: "#F1F4F9",
-                border: "1px solid #DCE3EE",
+                bgcolor: "#F4F4F4",
+                border: "1px solid #DDE1E6",
               }}
             />
             <IoArrowBack
@@ -177,9 +171,9 @@ function LogChangeEntry({
               label={getLogChangeStatusLabel(log.newStatus)}
               sx={{
                 fontWeight: 700,
-                bgcolor: `${accent}14`,
+                bgcolor: `${accent}12`,
                 color: accent,
-                border: `1px solid ${accent}44`,
+                border: `1px solid ${accent}33`,
               }}
             />
           </Stack>
@@ -187,29 +181,24 @@ function LogChangeEntry({
           {comment ? (
             <Box
               sx={{
-                mt: 1,
+                mt: 0.5,
                 p: 1.5,
                 borderRadius: "12px",
                 bgcolor: "#fff",
-                border: "1px dashed #CBD5E1",
+                border: "1px solid #DDE1E6",
               }}
             >
               <Typography
                 variant="caption"
-                sx={{
-                  display: "block",
-                  fontWeight: 800,
-                  color: "#64748B",
-                  mb: 0.5,
-                }}
+                sx={{ display: "block", fontWeight: 700, color: "#6F6F6F", mb: 0.5 }}
               >
                 پیام ادمین
               </Typography>
               <Typography
                 variant="body2"
                 sx={{
-                  color: "#334155",
-                  lineHeight: 1.7,
+                  color: "#393939",
+                  lineHeight: 1.65,
                   whiteSpace: "pre-wrap",
                   wordBreak: "break-word",
                 }}
@@ -238,54 +227,44 @@ export default function BuilderReviewLogsDialog({
   const sorted = sortLogChangeStatusList(logs);
 
   return (
-    <Dialog
-      open={open}
-      onClose={onClose}
-      dir="rtl"
-      fullWidth
-      maxWidth="sm"
-      PaperProps={{
-        sx: {
-          borderRadius: "22px",
-          overflow: "hidden",
-          maxHeight: "90vh",
-        },
-      }}
-    >
-      <Box
-        sx={{
-          px: 3,
-          pt: 2.5,
-          pb: 2,
-          background: "linear-gradient(135deg, #1758BA 0%, #2D7CE8 55%, #5B9BF5 100%)",
-          color: "#fff",
-        }}
-      >
-        <Typography fontWeight={800} fontSize={18}>
-          تاریخچه رسیدگی
-        </Typography>
-        {formName ? (
-          <Typography variant="body2" sx={{ mt: 0.5, opacity: 0.92 }}>
-            {formName}
-          </Typography>
-        ) : null}
+    <Dialog open={open} onClose={onClose} dir="rtl" sx={dialogSx}>
+      <Box sx={{ display: "flex", justifyContent: "flex-start", alignItems: "center" }}>
+        <IconButton aria-label="بستن" onClick={onClose} sx={{ m: 1, mt: 1.5 }}>
+          <CgClose color="#404040" size="1.5rem" />
+        </IconButton>
       </Box>
 
       <DialogContent
         sx={{
-          px: 2.5,
-          py: 2.5,
-          maxHeight: "min(440px, 52vh)",
+          px: 3,
+          pt: 0,
+          pb: 3,
+          maxHeight: "min(480px, 62vh)",
           overflowY: "auto",
         }}
       >
-        {sorted.length === 0 ? (
+        <Typography
+          fontSize="20px"
+          fontWeight={700}
+          color="#161616"
+          textAlign="center"
+          sx={{ mb: formName ? 0.5 : 2 }}
+        >
+          تاریخچه رسیدگی
+        </Typography>
+        {formName ? (
           <Typography
             variant="body2"
             color="text.secondary"
             textAlign="center"
-            sx={{ py: 3 }}
+            sx={{ mb: 2.5, fontWeight: 600 }}
           >
+            {formName}
+          </Typography>
+        ) : null}
+
+        {sorted.length === 0 ? (
+          <Typography variant="body2" color="text.secondary" textAlign="center" sx={{ py: 2 }}>
             رویدادی ثبت نشده است.
           </Typography>
         ) : (
@@ -300,25 +279,6 @@ export default function BuilderReviewLogsDialog({
           </Stack>
         )}
       </DialogContent>
-
-      <DialogActions sx={{ justifyContent: "center", pb: 2.5, px: 3, pt: 0 }}>
-        <Button
-          variant="contained"
-          disableElevation
-          onClick={onClose}
-          fullWidth
-          sx={{
-            borderRadius: "12px",
-            maxWidth: 280,
-            fontWeight: 700,
-            bgcolor: "#1758BA",
-            boxShadow: "none",
-            py: 1.1,
-          }}
-        >
-          بستن
-        </Button>
-      </DialogActions>
     </Dialog>
   );
 }

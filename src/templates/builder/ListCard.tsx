@@ -22,6 +22,7 @@ import TrashIcon from '@/../public/images/home-page/trash.svg';
 // constants
 import { formTypePersian } from '@/constants/formDictionaries';
 import BuilderReviewLogsDialog from './BuilderReviewLogsDialog';
+import { debugLogChangeStatusList } from './debugLogChangeStatusList';
 import {
   builderStatusActsAsCreate,
   builderStatusHidesEditControls,
@@ -195,11 +196,7 @@ export default function ListCard({ data }: UnifiedListGridCardProps<BuilderListI
           <div className="flex gap-2 flex-wrap items-center justify-end">
             <IconButton
               onClick={() => {
-                console.group('[builder-review-logs] کلیک لاگ — دادهٔ همین کارت');
-                console.log('formId:', data.id);
-                console.log('کلیدها:', Object.keys(data as object));
-                console.log('payload خام:', data);
-                console.groupEnd();
+                debugLogChangeStatusList('کلیک آیکن لاگ', data as Record<string, unknown>);
                 setOpenReviewLogsDialog(true);
               }}
               disabled={loading}

@@ -5,6 +5,7 @@ import {
 } from '@/components/unified-list-grid';
 import { applySearchValue } from '@/components/unified-list-grid/utils/searchBoxList';
 import { BuilderListItem } from './types';
+import { debugLogChangeStatusListForPage } from './debugLogChangeStatusList';
 
 export const builderListFetcher: UnifiedListGridFetcher<BuilderListItem> = async ({
   pageParam,
@@ -36,14 +37,7 @@ export const builderListFetcher: UnifiedListGridFetcher<BuilderListItem> = async
   }
 
   const rows = result.data as BuilderListItem[];
-  if (typeof window !== 'undefined' && rows.length > 0) {
-    console.groupCollapsed('[builder-list-card] /form/main-list — ردیف‌های صفحه (برای دیباگ فیلد لاگ)');
-    console.log('تعداد:', rows.length);
-    console.log('کلیدهای ردیف اول:', Object.keys(rows[0] as object));
-    console.log('ردیف اول (خام):', rows[0]);
-    console.log('همهٔ ردیف‌ها:', rows);
-    console.groupEnd();
-  }
+  debugLogChangeStatusListForPage(rows as Record<string, unknown>[]);
 
   return {
     success: true,

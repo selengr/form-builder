@@ -35,9 +35,19 @@ export const builderListFetcher: UnifiedListGridFetcher<BuilderListItem> = async
     return { success: false, message: result.message };
   }
 
+  const rows = result.data as BuilderListItem[];
+  if (typeof window !== 'undefined' && rows.length > 0) {
+    console.groupCollapsed('[builder-list-card] /form/main-list — ردیف‌های صفحه (برای دیباگ فیلد لاگ)');
+    console.log('تعداد:', rows.length);
+    console.log('کلیدهای ردیف اول:', Object.keys(rows[0] as object));
+    console.log('ردیف اول (خام):', rows[0]);
+    console.log('همهٔ ردیف‌ها:', rows);
+    console.groupEnd();
+  }
+
   return {
     success: true,
-    data: result.data as BuilderListItem[],
+    data: rows,
     total: result.total,
   };
 };

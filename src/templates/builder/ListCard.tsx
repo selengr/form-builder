@@ -194,7 +194,14 @@ export default function ListCard({ data }: UnifiedListGridCardProps<BuilderListI
 
           <div className="flex gap-2 flex-wrap items-center justify-end">
             <IconButton
-              onClick={() => setOpenReviewLogsDialog(true)}
+              onClick={() => {
+                console.group('[builder-review-logs] کلیک لاگ — دادهٔ همین کارت');
+                console.log('formId:', data.id);
+                console.log('کلیدها:', Object.keys(data as object));
+                console.log('payload خام:', data);
+                console.groupEnd();
+                setOpenReviewLogsDialog(true);
+              }}
               disabled={loading}
               aria-label="لاگ رسیدگی"
               title="لاگ رسیدگی"

@@ -14,8 +14,7 @@ export default function ReviewLogTypeIcon({
   size = 24,
   color = "#424242",
 }: ReviewLogTypeIconProps) {
-  const meta = getLogChangeMsgTypeMeta(msgType);
-  const Icon = meta.icon;
+  const Icon = getLogChangeMsgTypeMeta(msgType).icon;
 
-  return <Icon size={size} color={color} aria-hidden title={meta.label} />;
+  return <Icon size={size} color={color} aria-hidden />;
 }

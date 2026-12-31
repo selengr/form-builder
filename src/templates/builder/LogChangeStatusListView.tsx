@@ -36,20 +36,24 @@ function LogChangeEntry({
     <Box
       dir="rtl"
       sx={{
+        width: "100%",
         position: "relative",
         pb: isLast ? 0 : compact ? 1.5 : 2,
         pr: compact ? 1 : 1.5,
-        mr: compact ? 0.25 : 0.5,
-        borderRight: isLast ? "none" : "2px solid #DDE1E6",
+        borderInlineEnd: isLast ? "none" : "2px solid #DDE1E6",
+        boxSizing: "border-box",
       }}
     >
       <Box
         sx={{
+          width: "100%",
           borderRadius: compact ? "14px" : "16px",
           border: "1px solid #DDE1E6",
           bgcolor: "#FAFAFA",
           p: compact ? 1.25 : 2,
           position: "relative",
+          direction: "rtl",
+          textAlign: "right",
         }}
       >
         {dateLabel ? (
@@ -59,7 +63,8 @@ function LogChangeEntry({
             sx={{
               position: "absolute",
               top: compact ? 8 : 10,
-              left: compact ? 8 : 10,
+              right: compact ? 8 : 10,
+              left: "auto",
               height: compact ? 22 : 24,
               fontWeight: 600,
               fontSize: compact ? 10 : 11,
@@ -70,12 +75,19 @@ function LogChangeEntry({
           />
         ) : null}
 
-        <Stack spacing={compact ? 1 : 1.25} sx={{ pt: dateLabel ? (compact ? 2.75 : 3.25) : 0 }}>
+        <Stack
+          spacing={compact ? 1 : 1.25}
+          sx={{
+            width: "100%",
+            pt: dateLabel ? (compact ? 2.75 : 3.25) : 0,
+            alignItems: "flex-start",
+          }}
+        >
           <Stack
             direction="row"
             alignItems="center"
             gap={compact ? 0.75 : 1}
-            sx={{ direction: "rtl", justifyContent: "flex-start" }}
+            sx={{ width: "100%", direction: "rtl", justifyContent: "flex-start" }}
           >
             <ReviewLogTypeIcon msgType={log.msgType} size={iconSize} />
             {log.msgType?.toUpperCase() === "CUSTOM_SMS" ? (
@@ -107,7 +119,7 @@ function LogChangeEntry({
             flexWrap="wrap"
             alignItems="center"
             gap={0.5}
-            sx={{ direction: "rtl" }}
+            sx={{ width: "100%", direction: "rtl", justifyContent: "flex-start" }}
           >
             <Chip
               size="small"
@@ -205,7 +217,7 @@ export default function LogChangeStatusListView({
   }
 
   return (
-    <Stack spacing={0} sx={{ direction: "rtl" }}>
+    <Stack spacing={0} sx={{ width: "100%", direction: "rtl", alignItems: "stretch" }}>
       {sorted.map((log, index) => (
         <LogChangeEntry
           key={log.id}

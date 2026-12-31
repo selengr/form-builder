@@ -83,7 +83,9 @@ export default function BuilderReviewLogsDialog({
           </Typography>
         ) : null}
 
-        <LogChangeStatusListView logs={logs} density="modal" />
+        <Box sx={{ width: "100%", direction: "rtl", textAlign: "right" }}>
+          <LogChangeStatusListView logs={logs} density="modal" />
+        </Box>
       </DialogContent>
     </Dialog>
   );

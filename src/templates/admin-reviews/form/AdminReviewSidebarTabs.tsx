@@ -48,6 +48,7 @@ export default function AdminReviewSidebarTabs({
           },
           "& .MuiTabs-flexContainer": {
             display: "flex",
+            flexDirection: "row-reverse",
             justifyContent: "space-between",
             width: "100%",
           },

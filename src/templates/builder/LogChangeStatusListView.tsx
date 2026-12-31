@@ -1,7 +1,6 @@
 "use client";
 
 import { Box, Chip, Typography } from "@mui/material";
-import { IoArrowBack } from "react-icons/io5";
 
 import ReviewLogTypeIcon from "./ReviewLogTypeIcon";
 import {
@@ -136,22 +135,6 @@ function LogChangeEntry({
           >
             <Chip
               size="small"
-              label={getLogChangeStatusLabel(log.lastStatus)}
-              sx={{
-                fontWeight: 600,
-                height: compact ? 24 : undefined,
-                fontSize: compact ? 11 : undefined,
-                bgcolor: "#F4F4F4",
-                border: "1px solid #DDE1E6",
-              }}
-            />
-            <IoArrowBack
-              size={compact ? 12 : 14}
-              style={{ color: accent, flexShrink: 0 }}
-              aria-hidden
-            />
-            <Chip
-              size="small"
               label={getLogChangeStatusLabel(log.newStatus)}
               sx={{
                 fontWeight: 700,
@@ -166,6 +149,7 @@ function LogChangeEntry({
 
           {comment ? (
             <Box
+              dir="rtl"
               sx={{
                 width: "100%",
                 boxSizing: "border-box",
@@ -178,8 +162,10 @@ function LogChangeEntry({
             >
               <Typography
                 variant="caption"
+                component="div"
                 sx={{
-                  display: "block",
+                  width: "100%",
+                  textAlign: "right",
                   fontWeight: 700,
                   color: "#6F6F6F",
                   mb: 0.5,
@@ -190,7 +176,10 @@ function LogChangeEntry({
               </Typography>
               <Typography
                 variant="body2"
+                component="div"
                 sx={{
+                  width: "100%",
+                  textAlign: "right",
                   color: "#393939",
                   lineHeight: 1.6,
                   fontSize: compact ? 12 : 14,

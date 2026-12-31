@@ -11,6 +11,10 @@ export const formStatusPersian: Record<string, string> = {
   PUBLISH: 'انتشار یافته',
   UN_PUBLISH: 'عدم انتشار',
   READY_TO_PUBLISH: 'آماده برای انتشار',
+  ADMIN_PROCESSING: 'در انتظار بررسی ادمین',
+  NOT_APPROVED: 'رد',
+  REJECTED: 'رد',
+  REVISION: 'ایجاد شده',
 };
 
 export type TFormType =

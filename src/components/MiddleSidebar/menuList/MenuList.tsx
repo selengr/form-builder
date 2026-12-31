@@ -1,9 +1,17 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
+import { usePathname } from "next/navigation";
 import { MenuItem } from "../menuItem/MenuItem";
 import { STATIC_LINKS } from "@/constants/staticLinks";
 import { IMenuListProps, IMenuItemData } from "@/types/menus";
 
+function pathMatchesMenuHref(pathname: string, href: string): boolean {
+  if (!href || href === "#") return false;
+  if (pathname === href) return true;
+  return pathname.startsWith(`${href}/`);
+}
+
 const MenuList: React.FC<IMenuListProps> = ({ menuLinks, onItemClick }) => {
+  const pathname = usePathname();
   const [expandedMenus, setExpandedMenus] = useState<Set<string | number>>(
     new Set(),
   );
@@ -87,6 +95,25 @@ const MenuList: React.FC<IMenuListProps> = ({ menuLinks, onItemClick }) => {
     ];
   }, [menuLinks]);
 
+  useEffect(() => {
+    const management = sortedLinks.find(
+      (item) => item.langId === "acl.psya.management.master",
+    );
+    if (!management?.children?.length) return;
+
+    const childActive = management.children.some((child) =>
+      pathMatchesMenuHref(pathname, child.link),
+    );
+    if (!childActive) return;
+
+    setExpandedMenus((prev) => {
+      if (prev.has(management.id)) return prev;
+      const next = new Set(prev);
+      next.add(management.id);
+      return next;
+    });
+  }, [pathname, sortedLinks]);
+
   const handleToggle = (id: string | number) => {
     setExpandedMenus((prev) => {
       const newSet = new Set(prev);
@@ -108,9 +135,8 @@ const MenuList: React.FC<IMenuListProps> = ({ menuLinks, onItemClick }) => {
           hasChildren={!!item.children?.length}
           isExpanded={expandedMenus.has(item.id)}
           onToggle={() => handleToggle(item.id)}
-        >
-          {item.children}
-        </MenuItem>
+          children={item.children}
+        />
       ))}
     </>
   );

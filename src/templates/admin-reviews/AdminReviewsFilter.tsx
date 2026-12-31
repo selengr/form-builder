@@ -27,7 +27,7 @@ const FORM_TYPES = [
 
 const FORM_BUILDER_STATUSES = [
   { value: "ALL", label: "همه" },
-  { value: "ADMIN_PROCESSING", label: "در حال رسیدگی" },
+  { value: "ADMIN_PROCESSING", label: "در انتظار بررسی ادمین" },
   { value: "REVISION", label: "نیاز به بازبینی" },
   { value: "CREATE", label: "ایجاد شده" },
   { value: "READY_TO_PUBLISH", label: "آماده انتشار" },

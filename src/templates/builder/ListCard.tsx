@@ -20,7 +20,13 @@ import EditIcon from '@/../public/images/home-page/edit-2.svg';
 import CopyIcon from '@/../public/images/home-page/copy.svg';
 import TrashIcon from '@/../public/images/home-page/trash.svg';
 // constants
-import { formStatusPersian, formTypePersian } from '@/constants/formDictionaries';
+import { formTypePersian } from '@/constants/formDictionaries';
+import BuilderReviewLogsDialog from './BuilderReviewLogsDialog';
+import {
+  builderStatusActsAsCreate,
+  builderStatusHidesEditControls,
+  getBuilderCardStatusLabel,
+} from './builderCardStatus';
 // actions
 import { changeFormStatusAction } from '@actions/builder/changeFormStatusAction';
 import { duplicateFormAction } from '@actions/builder/duplicateFormAction';
@@ -32,6 +38,7 @@ export default function ListCard({ data }: UnifiedListGridCardProps<BuilderListI
   const queryClient = useQueryClient();
   const [loading, setLoading] = useState(false);
   const [openConfirmDialog, setOpenConfirmDialog] = useState(false);
+  const [openReviewLogsDialog, setOpenReviewLogsDialog] = useState(false);
 
   const invalidateList = () => {
     queryClient.invalidateQueries({ queryKey: [BUILDER_LIST_QUERY_KEY] });
@@ -127,6 +134,10 @@ export default function ListCard({ data }: UnifiedListGridCardProps<BuilderListI
   };
 
   const isPackaging = data?.type === 'PACKAGING';
+  const hideEditControls = builderStatusHidesEditControls(data.status);
+  const actsAsCreate = builderStatusActsAsCreate(data.status);
+  const showSettingsEdit = !actsAsCreate && !hideEditControls;
+  const showBuilderEditLink = actsAsCreate && !isPackaging;
 
   return (
     <>
@@ -167,7 +178,11 @@ export default function ListCard({ data }: UnifiedListGridCardProps<BuilderListI
             value={data.formPublishSetting.capacityPublicLink ?? 0}
             bold
           />
-          <InfoRow label="وضعیت" value={formStatusPersian[data.status]} bold />
+          <InfoRow
+            label="وضعیت"
+            value={getBuilderCardStatusLabel(data.status)}
+            bold
+          />
         </div>
 
         <div className="flex flex-wrap gap-2 w-full justify-between">
@@ -178,6 +193,26 @@ export default function ListCard({ data }: UnifiedListGridCardProps<BuilderListI
           </button>
 
           <div className="flex gap-2 flex-wrap items-center justify-end">
+            <IconButton
+              onClick={() => setOpenReviewLogsDialog(true)}
+              disabled={loading}
+              aria-label="لاگ رسیدگی"
+              title="لاگ رسیدگی"
+              sx={{
+                bgcolor: '#F7F7FF',
+                borderRadius: '10px',
+                width: 40,
+                height: 40,
+              }}>
+              <Image
+                src="/api/images?folder=menu&file=ic_user-reports.svg"
+                alt=""
+                width={22}
+                height={22}
+                unoptimized
+              />
+            </IconButton>
+
             {data.status !== 'PUBLISH' && (
               <IconButton
                 onClick={() => setOpenConfirmDialog(true)}
@@ -198,7 +233,7 @@ export default function ListCard({ data }: UnifiedListGridCardProps<BuilderListI
               </IconButton>
             )}
 
-            {data.status !== 'CREATE' && (
+            {showSettingsEdit && (
               <SettingsDialog
                 data={data}
                 isBuilderCardId={data.id}
@@ -208,7 +243,7 @@ export default function ListCard({ data }: UnifiedListGridCardProps<BuilderListI
               />
             )}
 
-            {data.status === 'CREATE' && data.type !== 'PACKAGING' && (
+            {showBuilderEditLink && (
               <Link href={`/builder/${data.id}`}>
                 <IconButton disabled={loading} color="primary">
                   <Image src={EditIcon} alt="edit" width={24} height={24} unoptimized />
@@ -224,6 +259,12 @@ export default function ListCard({ data }: UnifiedListGridCardProps<BuilderListI
           </div>
         </div>
       </div>
+
+      <BuilderReviewLogsDialog
+        open={openReviewLogsDialog}
+        onClose={() => setOpenReviewLogsDialog(false)}
+        formName={data.name}
+      />
 
       <ConfirmDialog
         open={openConfirmDialog}

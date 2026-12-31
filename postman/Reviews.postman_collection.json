@@ -2,6 +2,7 @@
 	"info": {
 		"_postman_id": "fb220327-5c9e-4331-862c-fed7952229e3",
 		"name": "Reviews",
+		"description": "admin-reviews / رسیدگی. handling-form-status statusEnum: READY_TO_PUBLISH | NOT_APPROVED | REVISION (همان بادی برای هر سه).",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
 	},
 	"item": [
@@ -83,8 +84,56 @@
 					"_postman_previewlanguage": "json",
 					"header": [
 						{
+							"key": "transfer-encoding",
+							"value": "chunked"
+						},
+						{
+							"key": "Vary",
+							"value": "Origin"
+						},
+						{
+							"key": "Vary",
+							"value": "Access-Control-Request-Method"
+						},
+						{
+							"key": "Vary",
+							"value": "Access-Control-Request-Headers"
+						},
+						{
 							"key": "Content-Type",
 							"value": "application/json"
+						},
+						{
+							"key": "Date",
+							"value": "Sat, 26 Dec 2026 13:57:13 GMT"
+						},
+						{
+							"key": "Cache-Control",
+							"value": "no-cache, no-store, max-age=0, must-revalidate"
+						},
+						{
+							"key": "Pragma",
+							"value": "no-cache"
+						},
+						{
+							"key": "Expires",
+							"value": "0"
+						},
+						{
+							"key": "X-Content-Type-Options",
+							"value": "nosniff"
+						},
+						{
+							"key": "X-Frame-Options",
+							"value": "DENY"
+						},
+						{
+							"key": "X-XSS-Protection",
+							"value": "0"
+						},
+						{
+							"key": "Referrer-Policy",
+							"value": "no-referrer"
 						}
 					],
 					"cookie": [],
@@ -171,6 +220,7 @@
 		{
 			"name": "تغییر وضعیت فرم",
 			"request": {
+				"description": "POST body همیشه: formBuilderId, statusEnum, adminReviewComment.\n\nstatusEnum:\n- READY_TO_PUBLISH — تایید / آماده انتشار\n- NOT_APPROVED — عدم تایید\n- REVISION — نیاز به اصلاح",
 				"auth": {
 					"type": "bearer",
 					"bearer": [
@@ -249,6 +299,28 @@
 				}
 			},
 			"response": []
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"id": "b90cb3fc-a2cd-403c-b450-c42736a805cd",
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"id": "a82223fd-c1f7-48ca-8975-345c6945ebcd",
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
 		}
 	]
 }

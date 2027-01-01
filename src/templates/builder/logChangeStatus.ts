@@ -107,6 +107,16 @@ export function filterFormLogChangeStatusList(
   return list.filter((item) => item.msgType?.trim().toUpperCase() === "FORM");
 }
 
+export function filterSoloReportLogChangeStatusList(
+  list: BuilderLogChangeStatusItem[] | undefined | null,
+): BuilderLogChangeStatusItem[] {
+  if (!Array.isArray(list)) return [];
+  return list.filter((item) => {
+    const t = item.msgType?.trim().toUpperCase();
+    return t === "SOLO_REPORT" || t === "REPORT";
+  });
+}
+
 export function statusChangeAccent(newStatus?: string): string {
   switch (newStatus) {
     case "READY_TO_PUBLISH":

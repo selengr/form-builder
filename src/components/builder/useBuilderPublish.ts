@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { useParams, useSearchParams } from 'next/navigation';
 import useDesigner from '@/hooks/useDesigner';
 import { usePublishForm } from '@/app/(builder)/builder/_hook/usePublishForm';
+import { builderFormIsEditable } from '@/templates/builder/builderCardStatus';
 
 interface UseBuilderPublishOptions {
   isSurvey?: boolean;
@@ -38,11 +39,11 @@ export function useBuilderPublish(data?: { typeEnum?: string }) {
 
   const handlePublish = () => setOpenConfirm(true);
 
-  const isPublishDisabled =
-    publishMutation.isPending || formSetting.formStatus !== 'CREATE';
+  const canPublish = builderFormIsEditable(formSetting.formStatus);
 
-  const publishLabel =
-    formSetting.formStatus === 'CREATE' ? 'ثبت نهایی' : 'منتشر شده';
+  const isPublishDisabled = publishMutation.isPending || !canPublish;
+
+  const publishLabel = canPublish ? 'ثبت نهایی' : 'منتشر شده';
 
   return {
     openConfirm,

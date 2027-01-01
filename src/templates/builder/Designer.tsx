@@ -26,6 +26,7 @@ import LogicFormPanel from "./logic/LogicFormPanel";
 import type { LogicFormState } from "./logic/types";
 import { useLogicItems } from "./logic/useLogicItems";
 import { DesignerTabsNew } from "./TabComponent";
+import { builderFormIsEditable } from "./builderCardStatus";
 
 const ELEMENTS = [
   FormElements.TEXT_FIELD,
@@ -59,7 +60,8 @@ const Designer = memo(function Designer({ data }: DesignerProps) {
   );
 
   const publish = useBuilderPublish(data);
-  const isDisabled = isAdminReview || formSetting.formStatus !== "CREATE";
+  const isDisabled =
+    isAdminReview || !builderFormIsEditable(formSetting.formStatus);
   const isQuestionnaireTab = selectedTab === 1;
   const isLogicFormOpen = logicFormState !== null;
 

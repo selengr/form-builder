@@ -34,6 +34,7 @@ import {
 } from "@/types/FormElements";
 // action
 import { changeOrMoveQuestionPositionAction } from "../../../../actions/builder/questionPosition";
+import { builderFormIsEditable } from "../builderCardStatus";
 import QuestionGroup from "./QuestionGroup";
 
 const KanbanBoard = memo(function KanbanBoard() {
@@ -355,7 +356,9 @@ const KanbanBoard = memo(function KanbanBoard() {
             key={group}
             group={group}
             questions={itemsByGroup[group]}
-            disabled={isAdminReview || formSetting.formStatus !== "CREATE"}
+            disabled={
+              isAdminReview || !builderFormIsEditable(formSetting.formStatus)
+            }
           />
         ))}
       </div>
